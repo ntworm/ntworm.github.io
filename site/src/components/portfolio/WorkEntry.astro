@@ -287,6 +287,10 @@ const summaryParts = summary && highlight && highlightIndex >= 0
   }
 
   .work-entry__media img { object-fit: cover; }
+  /* Tool covers carry the product name at the left edge: keep it in the 4:3 crop. */
+  .work-entry--archive:is([data-work-id="aafton"], [data-work-id="phaseslip"], [data-work-id="rc-surface"], [data-work-id="rc-setlist"]) .work-entry__media img {
+    object-position: left center;
+  }
 
   .work-entry--featured .work-entry__media img {
     display: block;
