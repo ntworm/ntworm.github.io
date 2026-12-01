@@ -34,10 +34,17 @@
   "ableton-mcp-server": [
     {
       "file": "1.jpg",
-      "w": 1200,
-      "h": 630,
+      "w": 1600,
+      "h": 900,
       "type": "image",
-      "ar": "1200/630"
+      "ar": "1600/900"
+    },
+    {
+      "file": "2.jpg",
+      "w": 1600,
+      "h": 1000,
+      "type": "image",
+      "ar": "1600/1000"
     }
   ],
   "aguas-passadas": [
