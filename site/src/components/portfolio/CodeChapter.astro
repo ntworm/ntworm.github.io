@@ -291,12 +291,12 @@ const SPLATS = [
               <span class="tool-card__year mono">{t.year}{t.status && <span class="tool-card__status"> · {t.status}</span>}</span>
               <h3 class="tool-card__name">
                 {t.href ? (
-                  <a href={t.href} rel="noopener">{t.title} <span aria-hidden="true">↗</span></a>
+                  <a href={t.href} rel="noopener">{t.title}</a>
                 ) : (
                   t.title
                 )}
               </h3>
-              <span class="tool-card__role mono">{t.role}</span>
+              {!t.status && <span class="tool-card__role mono">{t.role}</span>}
               <p class="tool-card__desc">{t.desc}</p>
               <div class="tool-card__actions" aria-label={copy.projectActions(t.title)}>
                 <a href={t.href}>{copy.viewProject} <span aria-hidden="true">→</span></a>
@@ -583,7 +583,6 @@ const SPLATS = [
     transition: border-color var(--d-fast) var(--ease-out);
   }
   .tool-card:hover { border-color: var(--accent-amber); }
-  .tool-card[data-featured="true"] { border-color: var(--accent-amber); }
   .tool-card__media {
     display: flex;
     align-items: center;
