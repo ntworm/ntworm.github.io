@@ -3,14 +3,14 @@ title: "PhaseSlip"
 year: 2026
 role: "Author"
 country: "Palmas, Tocantins, Brazil"
-type: "Ableton Live extension"
+type: "Phase alignment for multi-mic recordings"
 production: "In development"
 tags: ["code", "ableton", "tool", "post-production", "phase"]
 ---
 
 ## PhaseSlip
 
-An extension for <a class="entity-link" href="https://www.ableton.com" target="_blank" rel="noopener noreferrer">Ableton Live</a> 12 that lines up the phase of clips recorded by more than one microphone at once, such as the boom and the lavalier on the same line of dialogue, so the voice stays full when both play together.
+A tool that lines up the phase of clips recorded by more than one microphone at once, such as the boom and the lavalier on the same line of dialogue, so the voice stays full when both play together. It works on the clips themselves, inside the session, with versions for <a class="entity-link" href="https://www.ableton.com" target="_blank" rel="noopener noreferrer">Ableton Live</a> 12, for LUNA, for hosts with ARA 2, and as a standalone app.
 
 ## Why I built it
 
@@ -20,11 +20,15 @@ PhaseSlip does the measuring and leaves the decision to the ear. It compares eve
 
 ## How it works
 
-Select a passage, right-click the tracks, and choose *PhaseSlip: Align phase*. A panel opens with every track and starts measuring on its own. You listen to the original against the aligned version, review the clips it is unsure about one at a time, adjust by hand where you disagree, and apply. When the engine has doubts, it says so in plain words, for example that two readings fit and you should listen to both.
+In Live, select a passage, right-click the tracks, and choose *PhaseSlip: Align phase*. A panel opens with every track and starts measuring on its own. You listen to the original against the aligned version, review the clips it is unsure about one at a time, adjust by hand where you disagree, and apply. When the engine has doubts, it says so in plain words, for example that two readings fit and you should listen to both. The same panel opens in every version.
 
-It works beyond dialogue too: two mics on a guitar amp, a drum with two mics, a stereo pair that has to move together. It always checks the low end, so no correction takes the bass out of the mix, and every apply can be undone with Live's own undo.
+It works beyond dialogue too: two mics on a guitar amp, a drum with two mics, a stereo pair that has to move together. It always checks the low end, so no correction takes the bass out of the mix, and every apply can be undone with the host's own undo.
+
+## The engine
+
+The measuring engine is also written in C++, for the plugin. On the 1,200 recording pairs of the test corpus it gives the same result as the original engine, 2.4 times faster.
 
 ## Status
 
-- **Host**: Ableton Live 12 Suite, Windows and macOS
-- **Stage**: in development; versions for other hosts are on the way
+- **Versions**: Ableton Live 12 extension; LUNA add-on; ARA 2 plugin in VST3 and AU; standalone app for Windows and macOS
+- **Stage**: in development, not released yet

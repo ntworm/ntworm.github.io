@@ -1,13 +1,13 @@
 ---
 role: "Autor"
 country: "Palmas, Tocantins, Brasil"
-type: "Extensão para Ableton Live"
+type: "Alinhamento de fase para gravações com vários microfones"
 production: "Em desenvolvimento"
 ---
 
 ## PhaseSlip
 
-Uma extensão para o <a class="entity-link" href="https://www.ableton.com" target="_blank" rel="noopener noreferrer">Ableton Live</a> 12 que alinha a fase de clips gravados por mais de um microfone ao mesmo tempo, como o boom e a lapela na mesma fala, para que a voz continue cheia quando os dois tocam juntos.
+Uma ferramenta que alinha a fase de clips gravados por mais de um microfone ao mesmo tempo, como o boom e a lapela na mesma fala, para que a voz continue cheia quando os dois tocam juntos. Ela trabalha nos próprios clips, dentro da sessão, com versões para o <a class="entity-link" href="https://www.ableton.com" target="_blank" rel="noopener noreferrer">Ableton Live</a> 12, para o LUNA, para programas com ARA 2 e como aplicativo standalone.
 
 ## Por que construí
 
@@ -17,11 +17,15 @@ A PhaseSlip faz a medição e deixa a decisão para o ouvido. Ela compara cada c
 
 ## Como funciona
 
-Selecione um trecho, clique com o botão direito nas faixas e escolha *PhaseSlip: Align phase*. Um painel abre com todas as faixas e começa a medir sozinho. Você ouve o original contra a versão alinhada, revisa um a um os clips em que ela tem dúvida, ajusta à mão onde discordar e aplica. Quando o motor tem dúvida, ele diz em palavras simples, por exemplo que duas leituras cabem e vale ouvir as duas.
+No Live, selecione um trecho, clique com o botão direito nas faixas e escolha *PhaseSlip: Align phase*. Um painel abre com todas as faixas e começa a medir sozinho. Você ouve o original contra a versão alinhada, revisa um a um os clips em que ela tem dúvida, ajusta à mão onde discordar e aplica. Quando o motor tem dúvida, ele diz em palavras simples, por exemplo que duas leituras cabem e vale ouvir as duas. O mesmo painel abre em todas as versões.
 
-Ela serve além do diálogo: dois microfones num amplificador de guitarra, uma bateria com dois microfones, um par estéreo que precisa se mover junto. Ela sempre confere o grave, para que nenhuma correção tire o grave da mixagem, e toda aplicação se desfaz com o desfazer do próprio Live.
+Ela serve além do diálogo: dois microfones num amplificador de guitarra, uma bateria com dois microfones, um par estéreo que precisa se mover junto. Ela sempre confere o grave, para que nenhuma correção tire o grave da mixagem, e toda aplicação se desfaz com o desfazer do próprio programa.
+
+## O motor
+
+O motor de medição também foi escrito em C++, para o plugin. Nos 1.200 pares de gravações do corpus de teste ele dá o mesmo resultado do motor original, 2,4 vezes mais rápido.
 
 ## Situação
 
-- **Programa**: Ableton Live 12 Suite, Windows e macOS
-- **Etapa**: em desenvolvimento; versões para outros programas a caminho
+- **Versões**: extensão para Ableton Live 12; add-on para LUNA; plugin ARA 2 em VST3 e AU; aplicativo standalone para Windows e macOS
+- **Etapa**: em desenvolvimento, ainda sem lançamento

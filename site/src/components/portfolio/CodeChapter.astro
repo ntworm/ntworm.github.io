@@ -43,13 +43,42 @@ const GH_REPOS = [
 
 const TOOLS = [
   {
+    slug: 'aafton',
+    title: 'AAFton',
+    year: '2026',
+    status: { en: '1.0 · on sale', pt: '1.0 · à venda' },
+    role: { en: 'Author', pt: 'Autor' },
+    desc: {
+      en: 'A Windows and macOS app that opens AAF sessions from DaVinci Resolve, Premiere Pro, Media Composer and Pro Tools in Ableton Live 12, with every clip placed to the sample, and writes the Live set back to AAF for the mix. US$30 on Gumroad, with a free 10-day trial.',
+      pt: 'Aplicativo para Windows e macOS que abre no Ableton Live 12 sessões AAF do DaVinci Resolve, do Premiere Pro, do Media Composer e do Pro Tools, com cada clip no sample certo, e devolve o set do Live em AAF para a mixagem. US$30 no Gumroad, com teste grátis de 10 dias.',
+    },
+    img: '/work/aafton/2.png',
+    href: '/work/aafton',
+    source: 'https://gabworm.gumroad.com/l/imubtk',
+    sourceLabel: { en: 'Gumroad', pt: 'Gumroad' },
+  },
+  {
+    slug: 'phaseslip',
+    title: 'PhaseSlip',
+    year: '2026',
+    status: { en: 'in development', pt: 'em desenvolvimento' },
+    role: { en: 'Author', pt: 'Autor' },
+    desc: {
+      en: 'Lines up the phase of clips recorded by more than one microphone, such as the boom and the lavalier on the same line, so the voice stays full. Versions for Ableton Live, LUNA, hosts with ARA 2 (VST3 and AU) and a standalone app, on one engine.',
+      pt: 'Alinha a fase de clips gravados por mais de um microfone, como o boom e a lapela na mesma fala, para que a voz continue cheia. Versões para Ableton Live, LUNA, programas com ARA 2 (VST3 e AU) e um aplicativo standalone, sobre o mesmo motor.',
+    },
+    img: '/work/phaseslip/1.png',
+    href: '/work/phaseslip',
+  },
+  {
     slug: 'rc-surface',
     title: 'RC Surface',
     year: '2026',
+    status: { en: '2.1', pt: '2.1' },
     role: { en: 'Author', pt: 'Autor' },
     desc: {
-      en: 'An Ableton Live extension that turns a phone browser into a wireless MIDI and sensor controller, with performance pads, XY controls, knobs, faders, and a mapping editor. Source-available under PolyForm Noncommercial 1.0.0.',
-      pt: 'Extensão para Ableton Live que transforma o navegador do celular em controlador MIDI sem fio e de sensores, com pads de performance, controles XY, knobs, faders e editor de mapeamentos. Código-fonte disponível sob PolyForm Noncommercial 1.0.0.',
+      en: 'An Ableton Live extension that turns a phone browser into a wireless MIDI and sensor controller, with performance pads, XY controls, knobs, faders and a mapping editor. Pads can jump to the Set’s locators, and a show can run on the phone’s own hotspot. Source-available under PolyForm Noncommercial 1.0.0.',
+      pt: 'Extensão para Ableton Live que transforma o navegador do celular em controlador MIDI sem fio e de sensores, com pads de performance, controles XY, knobs, faders e editor de mapeamentos. Pads podem saltar para os locators do Set, e um show pode rodar no hotspot do próprio celular. Código-fonte disponível sob PolyForm Noncommercial 1.0.0.',
     },
     img: '/work/rc-surface/1.jpg',
     href: '/work/rc-surface',
@@ -59,10 +88,11 @@ const TOOLS = [
     slug: 'rc-setlist',
     title: 'RC Setlist',
     year: '2026',
+    status: { en: '1.4', pt: '1.4' },
     role: { en: 'Author', pt: 'Autor' },
     desc: {
-      en: 'An Ableton Live extension that turns Arrangement locators into a show setlist, with synchronized lyrics, tempo and click feedback, guarded transport, and operator and stage views on the local network. Source-available under PolyForm Noncommercial 1.0.0.',
-      pt: 'Extensão para Ableton Live que organiza locators do Arrangement em setlist, com letras sincronizadas, andamento e click, transporte protegido e telas para operação e palco na rede local. Código-fonte disponível sob PolyForm Noncommercial 1.0.0.',
+      en: 'An Ableton Live extension that turns Arrangement locators into a show setlist, with synchronized lyrics, tempo and click, a transport lock, operator and stage views on the local network, and a second computer that follows the first. A standalone app is in development. Source-available under PolyForm Noncommercial 1.0.0.',
+      pt: 'Extensão para Ableton Live que organiza locators do Arrangement em setlist, com letras sincronizadas, andamento e click, trava do transporte, telas para operação e palco na rede local e um segundo computador que segue o primeiro. Um aplicativo standalone está em desenvolvimento. Código-fonte disponível sob PolyForm Noncommercial 1.0.0.',
     },
     img: '/work/rc-setlist/1.jpg',
     href: '/work/rc-setlist',
@@ -121,6 +151,8 @@ const TOOLS = [
 const tools = TOOLS.map((tool) => ({
   ...tool,
   role: tool.role[locale],
+  status: tool.status?.[locale],
+  sourceLabel: tool.sourceLabel?.[locale],
   desc: tool.desc[locale],
   href: localizePath(tool.href, locale),
 }));
@@ -224,13 +256,13 @@ const SPLATS = [
         {locale === 'pt' ? (
         <p class="code__intro">
           Do navegador ao Ableton Live: projetos para controlar, organizar e experimentar música
-          e performance audiovisual. Ferramentas com código-fonte disponível, projetos abertos
+          e performance audiovisual. Ferramentas à venda e com código-fonte disponível, projetos abertos
           e sistemas generativos, feitos a partir de situações reais de palco e estúdio.
         </p>
         ) : (
         <p class="code__intro">
           From the browser to Ableton Live: projects for controlling, organizing, and exploring
-          music and audiovisual performance. Source-available tools, open-source projects,
+          music and audiovisual performance. Tools for sale and source-available, open-source projects,
           and generative systems, shaped by real stage and studio situations.
         </p>
         )}
@@ -244,7 +276,7 @@ const SPLATS = [
       <h2 class="tools__heading">{copy.toolsHeading}</h2>
       <div class="tools__grid">
         {tools.map((t) => (
-          <article class="tool-card" data-tool={t.slug} data-featured={t.slug.startsWith('rc-') ? 'true' : undefined}>
+          <article class="tool-card" data-tool={t.slug} data-featured={t.status ? 'true' : undefined}>
             <div class="tool-card__media" aria-hidden="true">
               {t.img ? (
                 <img src={t.img} alt="" loading="lazy" width="800" height="450" />
@@ -255,7 +287,7 @@ const SPLATS = [
               )}
             </div>
             <div class="tool-card__body">
-              <span class="tool-card__year mono">{t.year}</span>
+              <span class="tool-card__year mono">{t.year}{t.status && <span class="tool-card__status"> · {t.status}</span>}</span>
               <h3 class="tool-card__name">
                 {t.href ? (
                   <a href={t.href} rel="noopener">{t.title} <span aria-hidden="true">↗</span></a>
@@ -268,7 +300,7 @@ const SPLATS = [
               <div class="tool-card__actions" aria-label={copy.projectActions(t.title)}>
                 <a href={t.href}>{copy.viewProject} <span aria-hidden="true">→</span></a>
                 {t.source && (
-                  <a href={t.source} rel="noopener">{copy.sourceCode} <span aria-hidden="true">↗</span></a>
+                  <a href={t.source} rel="noopener">{t.sourceLabel ?? copy.sourceCode} <span aria-hidden="true">↗</span></a>
                 )}
               </div>
             </div>
@@ -589,6 +621,7 @@ const SPLATS = [
     text-transform: uppercase;
     letter-spacing: 0.12em;
   }
+  .tool-card__status { color: var(--accent-amber); }
   .tool-card__name {
     font-family: var(--font-display);
     font-size: var(--t-h3);

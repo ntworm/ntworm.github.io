@@ -1,8 +1,8 @@
 ---
 role: "Autor"
 country: "Palmas, Tocantins, Brasil"
-type: "Conversor de sessões (aplicativo para Windows)"
-production: "Beta · US$30 no Gumroad"
+type: "Conversor de sessões (aplicativo para Windows e macOS)"
+production: "1.0 · US$30 no Gumroad"
 links:
   - url: "https://gabworm.gumroad.com/l/imubtk"
     label: "Comprar no Gumroad"
@@ -20,14 +20,23 @@ Passei anos no som de cinema e de séries: editando as camadas de ambiente de um
 
 O AAFton é a ponte que me faltava. A sessão do montador abre no Live do jeito que foi cortada, com os pares estéreo juntos, os fades no lugar, a mídia encontrada e o vídeo de referência alinhado ao timecode da sessão. Quando o trabalho termina, o set volta para a sala de mixagem como um AAF que ninguém precisa consertar. O som direto do gravador de campo também entra, organizado por diária.
 
+## O que ele faz
+
+- **AAF para o Live**: transforma um AAF num set do Live 12, com cada clip no sample certo
+- **Live para AAF**: devolve o set do Live em AAF para o montador e para a mixagem
+- **Collect**: copia para uma pasta só a mídia que a sessão usa
+- **Som direto**: coloca os arquivos do gravador da filmagem sob os clips do montador
+- **Reconform**: leva um set do Live para um novo corte da imagem
+- **Verify**: compara o início e o fim de cada clip de áudio na origem e no set do Live e escreve um relatório
+
 ## Feito para dar confiança
 
-Um conversor que desloca uma sessão em poucos samples é pior que nenhum: a fala escorrega da boca e ninguém percebe até a mixagem. Por isso o AAFton confere o próprio trabalho. Depois de cada conversão, ele compara onde cada clip começa e termina no original e no set do Live e aponta qualquer diferença; e quando algo da sessão não pode ser levado com exatidão, ele para e diz o quê, em vez de entregar um set que parece certo e não está.
+Um conversor que desloca uma sessão em poucos samples é pior que nenhum: a fala escorrega da boca e ninguém percebe até a mixagem. Por isso o AAFton confere o próprio trabalho com o Verify, e quando algo da sessão não pode ser levado com exatidão, ele para e diz o quê, em vez de entregar um set que parece certo e não está.
 
-Ele já rodou em sessões reais do Pro Tools e do Premiere Pro, de ida e de volta, com cada clip caindo exatamente onde começou, inclusive em sessões drop-frame, em que um atalho comum desliza mais de três segundos por hora.
+Quatro sessões reais do Pro Tools e uma do Premiere Pro foram ao Live e voltaram, conferidas arquivo por arquivo: cada clip comparado caiu com zero sample de desvio. O drop-frame de 29,97 é contado com exatidão, sem os 3,6 segundos por hora que um atalho comum desliza.
 
 ## Situação
 
-- **Roda em**: Windows 10 ou 11, 64 bits, com Ableton Live 12; ainda sem versão para Mac
-- **Licença**: US$30 por computador, com teste grátis de 10 dias, no Gumroad
-- **Etapa**: beta; confira toda sessão convertida contra a origem antes de entregar
+- **Versão**: 1.0
+- **Roda em**: Windows 10 ou 11 (64 bits) e macOS em Apple Silicon ou Intel, com Ableton Live 12
+- **Licença**: US$30 por computador, pagamento único, no Gumroad; o teste grátis é o produto completo por 10 dias

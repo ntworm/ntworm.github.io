@@ -443,13 +443,13 @@ test('homepage renders the complete Code structure once', () => {
     lowerPlacement: 1,
     cameraMotion: 2,
     github: 1,
-    tools: 6,
+    tools: 8,
     lower: 1,
     fxhash: 1,
     splats: 1,
   });
   assert.equal((code.match(/<a\b[^>]*class="tool-card__media"/g) ?? []).length, 0);
-  assert.equal((code.match(/<div\b[^>]*class="tool-card__media"[^>]*aria-hidden="true"/g) ?? []).length, 6);
+  assert.equal((code.match(/<div\b[^>]*class="tool-card__media"[^>]*aria-hidden="true"/g) ?? []).length, 8);
 });
 
 test('opening leads to the general panel and musical tools keep project-to-source discovery', () => {
@@ -464,8 +464,13 @@ test('opening leads to the general panel and musical tools keep project-to-sourc
 
     const cards = [...code.matchAll(/<article\b[^>]*class="tool-card"[^>]*>[\s\S]*?<\/article>/g)]
       .map((match) => match[0]);
-    assert.deepEqual(cards.slice(0, 2).map((card) => attr(card, 'data-tool')), ['rc-surface', 'rc-setlist']);
-    for (const card of cards.slice(0, 2)) {
+    assert.deepEqual(cards.slice(0, 4).map((card) => attr(card, 'data-tool')), ['aafton', 'phaseslip', 'rc-surface', 'rc-setlist']);
+    for (const card of cards.slice(0, 4)) {
+      assert.equal(attr(card, 'data-featured'), 'true');
+    }
+    const aafton = cards[0].match(/<div class="tool-card__actions"[^>]*>[\s\S]*?<\/div>/)?.[0] ?? '';
+    assert.deepEqual([...aafton.matchAll(/<a\b[^>]*>/g)].map((match) => attr(match[0], 'href')), [`${routePrefix}/work/aafton`, 'https://gabworm.gumroad.com/l/imubtk']);
+    for (const card of cards.slice(2, 4)) {
       const slug = attr(card, 'data-tool');
       assert.equal(attr(card, 'data-featured'), 'true');
       assert.match(card, /PolyForm Noncommercial 1\.0\.0/);
