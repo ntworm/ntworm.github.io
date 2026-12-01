@@ -157,6 +157,7 @@ function mediaStyle(dim?: { ar: string }) {
           'case__cover',
           `case__cover--${media.coverType}`,
           interactiveEmbed && 'case__cover--interactive',
+          data.tags?.includes('tool') && 'case__cover--tool',
         ]}
         style={`aspect-ratio:${coverAR};`}
         data-interactive-host={interactiveEmbed ? '' : undefined}
@@ -445,6 +446,8 @@ function mediaStyle(dim?: { ar: string }) {
     max-width: min(100%, 720px);
     max-height: 70vh;
   }
+  /* Tool covers are designed 16:9 boards: as wide as the gallery below them. */
+  .case__cover--tool { max-width: 100%; }
   .case__cover img,
   .case__cover video {
     width: 100%;
@@ -642,6 +645,10 @@ function mediaStyle(dim?: { ar: string }) {
     overflow: hidden;
     max-width: 100%;
     max-height: 70vh;
+  }
+  /* An odd last image takes the whole row instead of sitting alone in the left column. */
+  .case__gallery-item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
   .case__gallery-item img,
   .case__gallery-item video {
