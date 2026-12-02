@@ -114,7 +114,7 @@ function galleryStyle(dim?: { w: number; h: number }) {
 }
 ---
 <Layout title={data.title} description={description || (year === '' ? `${data.title} — ${role}` : `${data.title} — ${role} (${year})`)} image={media.cover} type="article" canonicalUrl={canonicalUrl} structuredData={structuredData}>
-  <article class="case wrap">
+  <article class:list={['case', 'wrap', leadPoster && 'case--poster']}>
     <header class="case__header">
       <span class="eyebrow case__act">{act}</span>
       <h1 class="case__title">{data.title}</h1>
@@ -284,27 +284,42 @@ function galleryStyle(dim?: { w: number; h: number }) {
     <div class="case__sections" data-case-sections hidden></div>
     <script is:inline>
       (() => {
-        const body = document.querySelector('.case__body');
-        const target = document.querySelector('[data-case-sections]');
-        if (!body || !target) return;
-        const kids = Array.from(body.children);
-        const sections = [];
-        let current = null;
-        for (const el of kids) {
-          if (el.tagName === 'H2') { current = [el]; sections.push(current); }
-          else if (current) current.push(el);
-        }
-        const first = sections.findIndex((sec) => sec.some((el) => el.tagName === 'FIGURE'));
-        if (first < 0) return;
-        for (const sec of sections.slice(first)) {
+        // Split the text into sections at each visible h2.
+        const splitSections = (body) => {
+          const titled = body.classList.contains('case__body--titled');
+          const sections = [];
+          Array.from(body.children).forEach((el, i) => {
+            const opens = el.tagName === 'H2' && !(titled && i === 0);
+            if (opens) sections.push([el]);
+            else if (sections.length > 0) sections[sections.length - 1].push(el);
+          });
+          return sections;
+        };
+        // On a poster page every titled section leaves the narrow text column
+        // and the sections sit side by side across the page; elsewhere only
+        // the sections from the first screenshot on move, as text|image rows.
+        const firstMoved = (sections, poster) => {
+          if (poster) return sections.length > 0 ? 0 : -1;
+          return sections.findIndex((sec) => sec.some((el) => el.tagName === 'FIGURE'));
+        };
+        const buildSection = (sec) => {
           const wrap = document.createElement('section');
           wrap.className = 'case__sec';
           const text = document.createElement('div');
           text.className = 'case__sec-text';
           wrap.append(text);
           sec.forEach((el) => (el.tagName === 'FIGURE' ? wrap : text).append(el));
-          target.append(wrap);
-        }
+          return wrap;
+        };
+        const body = document.querySelector('.case__body');
+        const target = document.querySelector('[data-case-sections]');
+        if (!body || !target) return;
+        const poster = Boolean(target.closest('.case--poster'));
+        const sections = splitSections(body);
+        const first = firstMoved(sections, poster);
+        if (first < 0) return;
+        target.classList.toggle('case__sections--cols', poster);
+        sections.slice(first).forEach((sec) => target.append(buildSection(sec)));
         target.hidden = false;
       })();
     </script>
@@ -679,15 +694,12 @@ function galleryStyle(dim?: { w: number; h: number }) {
     flex-direction: column;
     gap: var(--s-3);
   }
-  /* Poster first: the official poster stands beside the facts at the top
-     of the side column, next to the title. */
+  /* Film one-sheet: when the cover is the official (portrait) poster, the
+     top of the page reads like a film's one-sheet: poster on the left, the
+     title over the text and the facts on the right of it, then the trailer
+     across the whole width and the festival laurels in one row below. The
+     wrappers dissolve (display: contents) so every piece sits on one grid. */
   .case__lead { display: block; }
-  .case__lead--poster {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    gap: var(--s-5);
-    align-items: start;
-  }
   .case__poster {
     margin: 0;
     background: var(--bg-noir);
@@ -695,9 +707,39 @@ function galleryStyle(dim?: { w: number; h: number }) {
     overflow: hidden;
   }
   .case__poster img { width: 100%; height: 100%; object-fit: contain; display: block; }
-  .case__lead--poster .case__meta dl { grid-template-columns: 1fr; }
-  @media (max-width: 640px) {
-    .case__lead--poster { grid-template-columns: 1fr; }
+  @media (min-width: 1101px) {
+    .case--poster {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 3fr);
+      grid-template-areas:
+        "poster header header"
+        "poster main meta";
+      grid-template-rows: auto 1fr;
+      column-gap: var(--s-7);
+      align-items: start;
+    }
+    .case--poster > * { grid-column: 1 / -1; }
+    .case--poster .case__layout,
+    .case--poster .case__media,
+    .case--poster .case__lead,
+    .case--poster .case__primary { display: contents; }
+    .case--poster .case__poster { grid-area: poster; }
+    .case--poster > .case__header { grid-area: header; margin-bottom: var(--s-5); align-self: end; }
+    .case--poster .case__main { grid-area: main; }
+    .case--poster .case__meta { grid-area: meta; margin: 0; padding: 0; border: 0; }
+    .case--poster .case__meta dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .case.case--poster .case__trailer,
+    .case.case--poster .case__cover--video,
+    .case.case--poster .case__seasons {
+      grid-column: 1 / -1;
+      margin: var(--s-8) 0 0;
+    }
+    /* Laurels are small marks: one low row, not a wall of posters. */
+    .case.case--poster .case__gallery { --row: 230px; margin-top: var(--s-8); }
+    .case.case--poster .case__gallery::after { display: none; }
+  }
+  @media (max-width: 1100px) {
+    .case--poster .case__poster { max-width: 420px; }
   }
 
   /* Sections that carry a screenshot leave the side column and run the
@@ -714,6 +756,15 @@ function galleryStyle(dim?: { w: number; h: number }) {
     line-height: 1.65;
   }
   :global(.case__sections[hidden]) { display: none; }
+  @media (min-width: 1101px) {
+    :global(.case__sections--cols) {
+      grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+      column-gap: var(--s-8);
+      align-items: start;
+    }
+    :global(.case__sections--cols .case__sec) { display: block; }
+  }
+  :global(.case__sec-text > ul) { margin: 0 0 var(--s-4); padding-left: 1.2em; }
   :global(.case__sec > figure) { margin: var(--s-2) 0 0; }
   :global(.case__sec > figure img) { width: 100%; height: auto; display: block; border: 1px solid var(--muted-graphite); cursor: zoom-in; }
   :global(.case__sec-text > h2) { font-size: clamp(1.6rem, 2.2vw, 2.25rem); margin: 0 0 var(--s-3); }
