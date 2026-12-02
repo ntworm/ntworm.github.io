@@ -57,10 +57,6 @@ const dimsMap = (dimensionsData as Record<string, Array<{ file: string; w: numbe
 const dimFor = (filename: string) => dimsMap.find((d) => d.file === filename);
 const fallbackAR = '16 / 9';
 
-// Split gallery: first 2 before body, rest after. Interleaves visuals with
-// the prose instead of dumping the gallery at the end.
-const splitIdx = 2;
-
 // Optional frontmatter `seasons:` array (e.g. for TV projects with multiple
 // season posters that should render side-by-side at equal size). When
 // present, replaces the cover and excludes the listed images from the
@@ -68,19 +64,26 @@ const splitIdx = 2;
 const seasons = data.seasons ?? null;
 const seasonFiles = new Set((seasons ?? []).map((s) => s.img));
 
-const galleryItems = media.gallery
-  .map((src, i) => {
-    const filename = src.split('/').pop() ?? '';
-    return { src, type: media.galleryTypes[i], filename, dim: dimFor(filename), visualIndex: i + 1 };
-  })
-  .filter((g) => !seasonFiles.has(g.filename));
-const galleryTop = galleryItems.slice(0, splitIdx);
-const galleryBottom = galleryItems.slice(splitIdx);
-
 const coverFilename = media.cover?.split('/').pop() ?? '';
 const coverDim = dimFor(coverFilename);
 const coverAR = coverDim ? `${coverDim.w} / ${coverDim.h}` : fallbackAR;
 const showCover = !seasons && !data.youtubeId && media.cover;
+// The side column holds one primary visual. When a trailer already plays
+// there, the cover image (usually the poster) joins the gallery below
+// instead of stacking under the trailer.
+const coverInAside = Boolean(showCover && (!media.trailer || interactiveEmbed));
+const galleryPool = [
+  ...(showCover && !coverInAside && media.cover ? [{ src: media.cover, type: 'image' as const }] : []),
+  ...media.gallery.map((src, i) => ({ src, type: media.galleryTypes[i] })),
+];
+// Every visual that is not the primary one sits in one gallery after the
+// text and the facts, in justified rows, opening full size on click.
+const galleryItems = galleryPool
+  .map((g, i) => {
+    const filename = g.src.split('/').pop() ?? '';
+    return { ...g, filename, dim: dimFor(filename), visualIndex: i + 1 };
+  })
+  .filter((g) => !seasonFiles.has(g.filename));
 
 // Optional mini-catalog of sub-pieces (fxhashPieces). When present, render
 // as a 2-col grid of cards at the bottom of the case page. Each card
@@ -104,6 +107,13 @@ const structuredData = {
 function mediaStyle(dim?: { ar: string }) {
   return dim ? `aspect-ratio:${dim.ar};` : '';
 }
+
+// Justified gallery rows: each item grows in proportion to its width/height
+// ratio, so every image in a row shares one height and none is cropped.
+function galleryStyle(dim?: { w: number; h: number }) {
+  const ratio = dim && dim.h > 0 ? dim.w / dim.h : 16 / 9;
+  return `--r:${ratio.toFixed(4)};aspect-ratio:${dim ? `${dim.w} / ${dim.h}` : '16 / 9'};`;
+}
 ---
 <Layout title={data.title} description={description || (year === '' ? `${data.title} — ${role}` : `${data.title} — ${role} (${year})`)} image={media.cover} type="article" canonicalUrl={canonicalUrl} structuredData={structuredData}>
   <article class="case wrap">
@@ -113,8 +123,36 @@ function mediaStyle(dim?: { ar: string }) {
     </header>
 
 
-    <div class:list={["case__layout", hideGallery && !showCover && !data.youtubeId && !media.trailer && !seasons && "case__layout--text"]}>
-    <div class="case__media">
+    <div class="case__layout">
+    <div class="case__main">
+    <div class:list={["case__body", bodyRepeatsTitle && "case__body--titled"]}>
+      <Content />
+    </div>
+
+    {youtubeShorts.length > 0 && (
+      <section class="case__shorts" aria-label={t('case.shorts')}>
+        <span class="eyebrow">{t('case.shorts')}</span>
+        <div class="case__shorts-grid">
+          {youtubeShorts.map((v) => (
+            <figure class="case__short">
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${v.id}?rel=0`}
+                title={`${v.title} \u2014 YouTube`}
+                loading="lazy"
+                allow="encrypted-media; picture-in-picture; fullscreen"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              ></iframe>
+              <figcaption>{v.title}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
+
+    </div>
+
+    <aside class="case__media">
     <section class="case__meta" aria-label={t('case.metadata')}>
       <dl>
         {year && (<div class="case__fact"><dt>{t('case.year')}</dt><dd>{year}</dd></div>)}
@@ -181,7 +219,7 @@ function mediaStyle(dim?: { ar: string }) {
     )}
 
     <section class:list={['case__primary', interactiveEmbed && 'case__primary--split']}>
-    {showCover && (
+    {coverInAside && (
       <figure
         class:list={[
           'case__cover',
@@ -234,66 +272,33 @@ function mediaStyle(dim?: { ar: string }) {
       </figure>
     )}
 
-    {!hideGallery && galleryTop.length > 0 && (
-      <section class="case__gallery case__gallery--top" aria-label={t('case.visuals')}>
-        {galleryTop.map((m) => (
-          <figure class="case__gallery-item" style={mediaStyle(m.dim)}>
-            {m.type === 'video' ? (
-              <video src={m.src} controls preload="metadata" width={m.dim?.w} height={m.dim?.h} />
-            ) : (
-              <img src={m.src} alt={`${data.title} \u2014 ${t('case.visual')} ${m.visualIndex}`} loading="lazy" width={m.dim?.w} height={m.dim?.h} />
-            )}
-          </figure>
-        ))}
-      </section>
-    )}
-
     </section>
+    </aside>
+    </div>
 
-    {!hideGallery && galleryBottom.length > 0 && (
-      <section class="case__gallery case__gallery--bottom" aria-label={t('case.moreVisuals')}>
-        {galleryBottom.map((m) => (
-          <figure class="case__gallery-item" style={mediaStyle(m.dim)}>
+    {!hideGallery && galleryItems.length > 0 && (
+      <section class="case__gallery" aria-label={t('case.visuals')} data-lightbox-group>
+        {galleryItems.map((m) => (
+          <figure class="case__gallery-item" style={galleryStyle(m.dim)}>
             {m.type === 'video' ? (
               <video src={m.src} controls preload="metadata" width={m.dim?.w} height={m.dim?.h} />
             ) : (
-              <img src={m.src} alt={`${data.title} \u2014 ${t('case.visual')} ${m.visualIndex}`} loading="lazy" width={m.dim?.w} height={m.dim?.h} />
+              <button class="case__zoom" type="button" data-lightbox-src={m.src}>
+                <img src={m.src} alt={`${data.title} \u2014 ${t('case.visual')} ${m.visualIndex}`} loading="lazy" width={m.dim?.w} height={m.dim?.h} />
+              </button>
             )}
           </figure>
         ))}
       </section>
     )}
 
-    </div>
-
-    <div class="case__main">
-    <div class:list={["case__body", bodyRepeatsTitle && "case__body--titled"]}>
-      <Content />
-    </div>
-
-    {youtubeShorts.length > 0 && (
-      <section class="case__shorts" aria-label={t('case.shorts')}>
-        <span class="eyebrow">{t('case.shorts')}</span>
-        <div class="case__shorts-grid">
-          {youtubeShorts.map((v) => (
-            <figure class="case__short">
-              <iframe
-                src={`https://www.youtube-nocookie.com/embed/${v.id}?rel=0`}
-                title={`${v.title} \u2014 YouTube`}
-                loading="lazy"
-                allow="encrypted-media; picture-in-picture; fullscreen"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen
-              ></iframe>
-              <figcaption>{v.title}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-    )}
-
-    </div>
-    </div>
+    <dialog class="case__lightbox" data-lightbox aria-label={t('case.visuals')}>
+      <img data-lightbox-img alt={t('case.visual')} />
+      <button type="button" class="case__lightbox-btn case__lightbox-prev mono" data-lightbox-prev aria-label="Previous">&larr;</button>
+      <button type="button" class="case__lightbox-btn case__lightbox-next mono" data-lightbox-next aria-label="Next">&rarr;</button>
+      <button type="button" class="case__lightbox-btn case__lightbox-close mono" data-lightbox-close autofocus aria-label="Close">&times;</button>
+      <p class="case__lightbox-count mono" data-lightbox-count></p>
+    </dialog>
 
     {fxhashPieces.length > 0 && (
       <section class="case__catalog" aria-label={t('case.catalog')}>
@@ -618,17 +623,21 @@ function mediaStyle(dim?: { ar: string }) {
   }
   .case__links a:hover { color: var(--fg-bone); border-bottom-color: var(--accent-amber); }
 
-  /* Two columns on wide screens: the text on the left, every visual of the
-     case on the right, so the reader gets words and images on the same
-     screen instead of scrolling past a stack of full-width media first. */
+  /* Case pages use more of a wide screen than the rest of the site. */
+  :global(body:has(.case)) { --max-width: 1640px; }
+
+  /* Two columns on wide screens: the text on the left; the facts and the one
+     primary visual (trailer, video or cover) on the right, held in view while
+     the text scrolls. Every other visual goes to the gallery under both. */
   .case__layout {
     display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    /* The text keeps a reading measure (about 75 characters); the visual
+       column takes all the remaining width. */
+    grid-template-columns: minmax(0, min(46rem, 58%)) minmax(0, 1fr);
     grid-template-areas: "main media";
-    gap: var(--s-7);
+    gap: var(--s-8);
     align-items: start;
   }
-  .case__layout--text { grid-template-columns: minmax(0, 1fr); grid-template-areas: "main"; }
   .case__main { grid-area: main; min-width: 0; }
   .case__media {
     grid-area: media;
@@ -636,6 +645,14 @@ function mediaStyle(dim?: { ar: string }) {
     display: flex;
     flex-direction: column;
     gap: var(--s-3);
+  }
+  /* Held in view only when it fits the screen (the script sets is-sticky);
+     a taller column scrolls with the page so nothing in it is cut off. */
+  @media (min-width: 1101px) {
+    .case__media.is-sticky {
+      position: sticky;
+      top: calc(var(--s-9) + var(--s-2));
+    }
   }
   .case__media > *,
   .case__media .case__primary > * { margin: 0; }
@@ -646,25 +663,19 @@ function mediaStyle(dim?: { ar: string }) {
     max-height: none;
     margin: 0;
   }
-  .case__media .case__gallery {
-    grid-template-columns: 1fr;
-    margin: 0;
+  /* A tall poster must not push the column past one screen. */
+  .case__media .case__cover--image:not(.case__cover--tool):not(.case__cover--interactive) {
+    max-height: 62vh;
+    width: auto;
+    margin-inline: auto;
   }
-  .case__media .case__gallery-item { width: 100%; max-height: none; }
   .case__media .case__seasons { margin: 0; }
   .case__main .case__shorts { padding-top: var(--s-6); }
   @media (max-width: 1100px) {
     .case__layout { display: flex; flex-direction: column; gap: var(--s-5); }
-    .case__media { display: contents; }
-    .case__main { order: 1; }
-    .case__gallery--bottom { order: 2; }
-    .case__media .case__gallery { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 640px) {
-    .case__media .case__gallery { grid-template-columns: 1fr; }
+    .case__media { order: -1; }
   }
   .case__body {
-    max-width: 70ch;
     font-size: var(--t-body);
     line-height: 1.65;
   }
@@ -690,36 +701,33 @@ function mediaStyle(dim?: { ar: string }) {
     .case__media .case__meta { order: -1; }
   }
   .case__body :global(figure) { margin: var(--s-4) 0 var(--s-5); }
-  .case__body :global(figure img) { width: 100%; height: auto; display: block; border: 1px solid var(--muted-graphite); }
-  .case__body :global(p) { margin-bottom: var(--s-4); }
+  .case__body :global(figure img) { width: 100%; height: auto; display: block; border: 1px solid var(--muted-graphite); cursor: zoom-in; }
+  .case__body :global(p) { margin-bottom: var(--s-4); max-width: none; }
   /* <em> in case bodies stays plain italic — project mentions get amber
      through .entity-link wrapping (see global.css), not via a blanket
      em→amber rule. Otherwise plain emphasized text (e.g. "what to leave
      out" on A.I. AM) reads amber even when it isn't a project link. */
 
-  /* Gallery: each item's container sizes to its own image's natural AR
-     (inline style="aspect-ratio:W/H"). Capped at max-height 70vh so a
-     tall portrait cover doesn't dominate. Grid uses align-items:start
-     so mismatched-row heights don't stretch siblings. */
+  /* Gallery: justified rows. Each item grows by its own width/height ratio
+     (--r), so all images in a row share one height and none is cropped. The
+     ::after filler keeps a short last row at the base height. */
   .case__gallery {
-    margin: var(--s-7) 0;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    --row: clamp(180px, 22vw, 340px);
+    margin: var(--s-9) 0 0;
+    padding-top: var(--s-6);
+    border-top: 1px solid var(--muted-graphite);
+    display: flex;
+    flex-wrap: wrap;
     gap: var(--s-3);
-    align-items: center;
-    justify-items: center;
   }
+  .case__gallery::after { content: ""; flex: 9999 1 0; }
   .case__gallery-item {
     margin: 0;
+    flex: var(--r) 1 calc(var(--r) * var(--row));
+    min-width: 0;
     background: var(--bg-noir);
     border: 1px solid var(--muted-graphite);
     overflow: hidden;
-    max-width: 100%;
-    max-height: 70vh;
-  }
-  /* An odd last image takes the whole row instead of sitting alone in the left column. */
-  .case__gallery-item:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
   }
   .case__gallery-item img,
   .case__gallery-item video {
@@ -728,9 +736,68 @@ function mediaStyle(dim?: { ar: string }) {
     object-fit: contain;
     display: block;
   }
-  @media (max-width: 640px) {
-    .case__gallery { grid-template-columns: 1fr; }
+  .case__zoom {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
   }
+  .case__zoom img { transition: filter 240ms var(--ease-out); }
+  .case__zoom:hover img, .case__zoom:focus-visible img { filter: brightness(1.12); }
+  .case__zoom:focus-visible { outline: 2px solid var(--accent-amber); outline-offset: -2px; }
+  @media (max-width: 640px) {
+    .case__gallery { --row: 140px; }
+  }
+
+  /* Lightbox: one image at full size over a dark field. */
+  .case__lightbox {
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: var(--s-7) var(--s-9);
+    border: 0;
+    background: rgba(8, 8, 9, 0.96);
+    color: var(--fg-bone);
+  }
+  .case__lightbox[open] { display: flex; align-items: center; justify-content: center; }
+  .case__lightbox::backdrop { background: rgba(8, 8, 9, 0.8); }
+  .case__lightbox img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border: 1px solid var(--muted-graphite);
+  }
+  .case__lightbox-btn {
+    position: absolute;
+    background: none;
+    border: 0;
+    color: var(--fg-muted);
+    font-size: 1.6rem;
+    padding: var(--s-3);
+    cursor: pointer;
+  }
+  .case__lightbox-btn:hover, .case__lightbox-btn:focus-visible { color: var(--accent-amber); }
+  .case__lightbox-prev { left: var(--s-4); top: 50%; transform: translateY(-50%); }
+  .case__lightbox-next { right: var(--s-4); top: 50%; transform: translateY(-50%); }
+  .case__lightbox-close { right: var(--s-4); top: var(--s-4); }
+  .case__lightbox-count {
+    position: absolute;
+    left: 50%;
+    bottom: var(--s-3);
+    transform: translateX(-50%);
+    color: var(--fg-muted);
+    font-size: var(--t-eyebrow);
+    letter-spacing: 0.12em;
+    margin: 0;
+  }
+  .case__lightbox[data-single] .case__lightbox-prev,
+  .case__lightbox[data-single] .case__lightbox-next,
+  .case__lightbox[data-single] .case__lightbox-count { display: none; }
 
   .case__nav {
     margin-top: var(--s-9);
@@ -952,6 +1019,74 @@ function mediaStyle(dim?: { ar: string }) {
         if (label) label.textContent = initialLabel;
       });
     });
+
+    const aside = document.querySelector<HTMLElement>('.case__media');
+    if (aside) {
+      const fitSticky = () => {
+        const top = parseFloat(getComputedStyle(document.documentElement).fontSize) * 7;
+        aside.classList.toggle('is-sticky', aside.offsetHeight + top < window.innerHeight);
+      };
+      fitSticky();
+      const observer = new ResizeObserver(fitSticky);
+      observer.observe(aside);
+      window.addEventListener('resize', fitSticky);
+      cleanups.push(() => { observer.disconnect(); window.removeEventListener('resize', fitSticky); });
+    }
+
+    // Lightbox: gallery images and screenshots in the text open full size;
+    // arrows and the keyboard step through them, Esc or a click outside closes.
+    const box = document.querySelector<HTMLDialogElement>('[data-lightbox]');
+    const boxImg = box?.querySelector<HTMLImageElement>('[data-lightbox-img]');
+    if (box && boxImg) {
+      const sources: Array<{ src: string; alt: string; el: HTMLElement }> = [];
+      document.querySelectorAll<HTMLButtonElement>('[data-lightbox-src]').forEach((btn) => {
+        sources.push({ src: btn.dataset.lightboxSrc ?? '', alt: btn.querySelector('img')?.alt ?? '', el: btn });
+      });
+      document.querySelectorAll<HTMLImageElement>('.case__body figure img').forEach((img) => {
+        sources.push({ src: img.currentSrc || img.src, alt: img.alt, el: img });
+      });
+      const count = box.querySelector<HTMLElement>('[data-lightbox-count]');
+      let index = 0;
+      let opener: HTMLElement | null = null;
+      const show = (i: number) => {
+        index = (i + sources.length) % sources.length;
+        boxImg.src = sources[index].src;
+        boxImg.alt = sources[index].alt;
+        if (count) count.textContent = `${index + 1} / ${sources.length}`;
+      };
+      const open = (i: number, from: HTMLElement) => {
+        opener = from;
+        box.toggleAttribute('data-single', sources.length < 2);
+        show(i);
+        box.showModal();
+      };
+      const onKey = (event: KeyboardEvent) => {
+        if (!box.open) return;
+        if (event.key === 'ArrowRight') show(index + 1);
+        if (event.key === 'ArrowLeft') show(index - 1);
+      };
+      const onBoxClick = (event: MouseEvent) => {
+        const target = event.target as HTMLElement;
+        if (target.closest('[data-lightbox-prev]')) show(index - 1);
+        else if (target.closest('[data-lightbox-next]')) show(index + 1);
+        else if (target === box || target.closest('[data-lightbox-close]')) box.close();
+      };
+      const onClose = () => { boxImg.removeAttribute('src'); opener?.focus(); };
+      sources.forEach((s, i) => {
+        const handler = () => open(i, s.el);
+        s.el.addEventListener('click', handler);
+        cleanups.push(() => s.el.removeEventListener('click', handler));
+      });
+      box.addEventListener('click', onBoxClick);
+      box.addEventListener('close', onClose);
+      document.addEventListener('keydown', onKey);
+      cleanups.push(() => {
+        box.removeEventListener('click', onBoxClick);
+        box.removeEventListener('close', onClose);
+        document.removeEventListener('keydown', onKey);
+        if (box.open) box.close();
+      });
+    }
 
     disposeCaseMedia = () => {
       cleanups.splice(0).forEach((cleanup) => cleanup());

@@ -10,7 +10,7 @@ Public case-study media lives in one folder per project slug under `site/public/
 - Gallery: every remaining supported media file, excluding the cover and dedicated trailer, stays in natural-sort order.
 - Ignored files: `.gitkeep`, unsupported extensions, and non-media files such as `links.txt` are ignored.
 - Rendering: `site/src/pages/work/[slug].astro` renders the dedicated trailer above the main project media. It renders the cover unless a YouTube embed or `seasons` presentation replaces it.
-- Split gallery: the first two gallery items render before the project prose; the remaining gallery items render after the project prose. Gallery videos expose controls, while the dedicated trailer currently autoplays muted and loops.
+- Layout: the text sits on the left; the facts and one primary visual (trailer, YouTube video, seasons or cover) sit on the right. When a trailer exists, the cover image joins the gallery. Every other gallery item renders after the project prose, in justified rows under the text and facts, and gallery images and inline text figures open in a lightbox. Gallery videos expose controls, while the dedicated trailer currently autoplays muted and loops.
 - Special cases: season images replace the ordinary cover and are removed from the gallery. Kakofoni Orquestra hides its discovered gallery, and an `interactiveEmbed` uses the split cover-and-metadata layout.
 
 ## Supported formats

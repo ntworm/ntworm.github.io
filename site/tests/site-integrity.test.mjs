@@ -419,8 +419,8 @@ test('public identity, chapter links, and media documentation match verified sit
   assert.match(mediaReadme, /site\/src\/pages\/work\/\[slug\]\.astro/);
   assert.match(mediaReadme, /first image[\s\S]*cover/i);
   assert.match(mediaReadme, /first video[\s\S]*trailer/i);
-  assert.match(mediaReadme, /first two gallery items[\s\S]*before the project prose/i);
-  assert.match(mediaReadme, /remaining gallery items[\s\S]*after the project prose/i);
+  assert.match(mediaReadme, /one primary visual[\s\S]*right/i);
+  assert.match(mediaReadme, /other gallery item[\s\S]*after the project prose/i);
   assert.match(mediaReadme, /non-media files[\s\S]*links\.txt[\s\S]*ignored/i);
   assert.match(mediaReadme, /\| o-compositor \| 1\.jpg \| trailer\.mp4 \| 2\.jpg[^\n]*7\.jpg \|/);
   assert.match(mediaReadme, /\| el-tono-del-mar \| 2\.jpg \| trailer1\.mp4 \| 3\.jpg[^\n]*trailer2\.mp4[^\n]*trailermain\.mp4 \|/);
@@ -775,10 +775,9 @@ test('interactive Kakofoni case shows its artwork beside the text without galler
   assert.match(template, /entry\.id\s*===\s*'kakofoni-orquestra'\s*\|\|\s*data\.hideGallery\s*===\s*true/);
   // The artwork sits in the media column beside the text, and the metadata
   // in the facts strip beside the title (02/12/2026 layout).
-  assert.match(template, /<div class="case__media">/);
-  assert.match(template, /\.case__layout\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*7fr\)\s+minmax\(0,\s*5fr\)/s);
-  assert.match(template, /!hideGallery\s*&&\s*galleryTop\.length/);
-  assert.match(template, /!hideGallery\s*&&\s*galleryBottom\.length/);
+  assert.match(template, /<aside class="case__media">/);
+  assert.match(template, /\.case__layout\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*min\(46rem,\s*58%\)\)\s+minmax\(0,\s*1fr\)/s);
+  assert.match(template, /!hideGallery\s*&&\s*galleryItems\.length/);
 });
 
 test('interactive artwork receives global iframe sizing and fills the media column', () => {

@@ -499,7 +499,7 @@ test('homepage owns Code while the legacy Code route redirects to its chapter', 
 test('built case studies preserve accessible media fallbacks across optional case features', () => {
   const cases = builtCaseDocuments();
   const trailers = cases.filter(({ html }) => html.includes('class="case__trailer"'));
-  const galleries = cases.filter(({ html }) => html.includes('class="case__gallery '));
+  const galleries = cases.filter(({ html }) => /class="case__gallery[" ]/.test(html));
   const interactive = cases.filter(({ html }) => /<figure\b[^>]*\bdata-interactive-host\b/.test(html));
 
   assert.equal(cases.length, 35);
