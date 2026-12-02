@@ -765,7 +765,7 @@ test('Kakofoni case lazy-loads the live fxhash work and foregrounds the museum a
   assert.match(project, /FFT/);
 });
 
-test('interactive Kakofoni case uses a two-column artwork and metadata layout without gallery spill', () => {
+test('interactive Kakofoni case shows its artwork beside the text without gallery spill', () => {
   const schema = readFileSync(join(process.cwd(), 'src', 'content.config.ts'), 'utf8');
   const template = readFileSync(join(process.cwd(), 'src', 'pages', 'work', '[slug].astro'), 'utf8');
   const project = readFileSync(join(process.cwd(), 'src', 'content', 'projects', 'kakofoni-orquestra.md'), 'utf8');
@@ -773,17 +773,18 @@ test('interactive Kakofoni case uses a two-column artwork and metadata layout wi
   assert.match(schema, /hideGallery:\s*z\.boolean\(\)\.optional\(\)/);
   assert.match(project, /hideGallery:\s*true/);
   assert.match(template, /entry\.id\s*===\s*'kakofoni-orquestra'\s*\|\|\s*data\.hideGallery\s*===\s*true/);
-  assert.match(template, /case__primary--split/);
-  assert.match(template, /\.case__primary--split\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)\s+minmax\(280px,\s*0\.8fr\)/s);
+  // The artwork sits in the media column beside the text, and the metadata
+  // in the facts strip beside the title (02/12/2026 layout).
+  assert.match(template, /<div class="case__media">/);
+  assert.match(template, /\.case__layout\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*7fr\)\s+minmax\(0,\s*5fr\)/s);
   assert.match(template, /!hideGallery\s*&&\s*galleryTop\.length/);
   assert.match(template, /!hideGallery\s*&&\s*galleryBottom\.length/);
 });
 
-test('interactive artwork receives global iframe sizing and a capped balanced layout', () => {
+test('interactive artwork receives global iframe sizing and fills the media column', () => {
   const template = readFileSync(join(process.cwd(), 'src', 'pages', 'work', '[slug].astro'), 'utf8');
 
-  assert.match(template, /\.case__primary--split\s*\{[^}]*max-width:\s*820px;/s);
-  assert.match(template, /\.case__primary--split \.case__meta\s*\{[^}]*align-self:\s*stretch;/s);
+  assert.match(template, /\.case__media \.case__cover,[^{]*\{[^}]*width:\s*100%;/s);
   assert.match(template, /:global\(\.case__interactive-frame\)\s*\{[^}]*width:\s*100%;[^}]*height:\s*100%;/s);
   assert.match(template, /:global\(\.case__interactive-frame\.is-ready\)/);
 });
