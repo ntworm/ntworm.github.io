@@ -107,12 +107,14 @@ function mediaStyle(dim?: { ar: string }) {
 ---
 <Layout title={data.title} description={description || (year === '' ? `${data.title} — ${role}` : `${data.title} — ${role} (${year})`)} image={media.cover} type="article" canonicalUrl={canonicalUrl} structuredData={structuredData}>
   <article class="case wrap">
-    <div class="case__top">
     <header class="case__header">
       <span class="eyebrow case__act">{act}</span>
       <h1 class="case__title">{data.title}</h1>
     </header>
 
+
+    <div class:list={["case__layout", hideGallery && !showCover && !data.youtubeId && !media.trailer && !seasons && "case__layout--text"]}>
+    <div class="case__media">
     <section class="case__meta" aria-label={t('case.metadata')}>
       <dl>
         {year && (<div class="case__fact"><dt>{t('case.year')}</dt><dd>{year}</dd></div>)}
@@ -140,10 +142,6 @@ function mediaStyle(dim?: { ar: string }) {
         </div>
       )}
     </section>
-    </div>
-
-    <div class:list={["case__layout", hideGallery && !showCover && !data.youtubeId && !media.trailer && !seasons && "case__layout--text"]}>
-    <div class="case__media">
     {media.trailer && (
       <figure class="case__trailer">
         <video src={media.trailer} controls autoplay muted loop playsinline preload="metadata" data-case-motion-video />
@@ -678,18 +676,18 @@ function mediaStyle(dim?: { ar: string }) {
   /* The page title already names the work; a body that opens with the same
      name as a heading would repeat it. */
   .case__body--titled > :global(h2:first-child) { display: none; }
-  .case__top { margin-bottom: var(--s-7); }
-  .case__top .case__meta { margin-bottom: 0; }
+  .case__media .case__meta {
+    margin: 0 0 var(--s-2);
+    padding: 0 0 var(--s-4);
+    border-top: 0;
+  }
+  .case__media .case__meta dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   @media (min-width: 1101px) {
-    .case__top {
-      display: grid;
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      gap: var(--s-7);
-      align-items: end;
-    }
-    .case__top .case__header { margin: 0; max-width: none; }
-    .case__top .case__title { font-size: clamp(3rem, 5.2vw, 5.5rem); line-height: 0.95; }
-    .case__top .case__meta dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .case__header { margin-bottom: var(--s-6); }
+    .case__title { font-size: clamp(3rem, 5.2vw, 5.5rem); line-height: 0.95; margin-bottom: 0; }
+  }
+  @media (max-width: 1100px) {
+    .case__media .case__meta { order: -1; }
   }
   .case__body :global(figure) { margin: var(--s-4) 0 var(--s-5); }
   .case__body :global(figure img) { width: 100%; height: auto; display: block; border: 1px solid var(--muted-graphite); }
