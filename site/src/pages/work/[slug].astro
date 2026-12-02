@@ -718,7 +718,16 @@ function galleryStyle(dim?: { w: number; h: number }) {
       column-gap: var(--s-7);
       align-items: start;
     }
-    .case--poster > * { grid-column: 1 / -1; }
+    .case--poster > * { grid-column: 1 / -1; order: 2; }
+    /* Order: one-sheet, then the text sections, then trailer and laurels. */
+    .case--poster > .case__header,
+    .case--poster .case__poster,
+    .case--poster .case__main,
+    .case--poster .case__meta { order: 0; }
+    .case--poster > .case__sections { order: 1; margin-top: var(--s-8); }
+    .case--poster .case__trailer,
+    .case--poster .case__cover--video,
+    .case--poster .case__seasons { order: 2; }
     .case--poster .case__layout,
     .case--poster .case__media,
     .case--poster .case__lead,
@@ -757,12 +766,18 @@ function galleryStyle(dim?: { w: number; h: number }) {
   }
   :global(.case__sections[hidden]) { display: none; }
   @media (min-width: 1101px) {
-    :global(.case__sections--cols) {
-      grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
-      column-gap: var(--s-8);
-      align-items: start;
-    }
-    :global(.case__sections--cols .case__sec) { display: block; }
+    /* Poster pages: the longer text below the one-sheet reads like a printed
+       page, in three balanced columns under each full-width heading, so it
+       fills the width without long lines or empty corners. */
+    :global(.case__sections--cols) { display: block; columns: 3; column-gap: var(--s-8); }
+    :global(.case__sections--cols .case__sec),
+    :global(.case__sections--cols .case__sec-text) { display: contents; }
+    :global(.case__sections--cols h2) { column-span: all; margin: var(--s-8) 0 var(--s-4); }
+    :global(.case__sections--cols h2:first-child) { margin-top: 0; }
+    :global(.case__sections--cols p),
+    :global(.case__sections--cols li) { font-size: var(--t-body); line-height: 1.65; max-width: none; }
+    :global(.case__sections--cols li) { break-inside: avoid; }
+    :global(.case__sections--cols figure) { break-inside: avoid; margin: 0 0 var(--s-4); }
   }
   :global(.case__sec-text > ul) { margin: 0 0 var(--s-4); padding-left: 1.2em; }
   :global(.case__sec > figure) { margin: var(--s-2) 0 0; }
