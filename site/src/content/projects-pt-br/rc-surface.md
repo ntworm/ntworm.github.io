@@ -12,29 +12,34 @@ links:
 
 ## RC Surface
 
-Uma extensão para o <a class="entity-link" href="https://www.ableton.com" target="_blank" rel="noopener noreferrer">Ableton Live</a> 12, com código-fonte disponível sob a licença PolyForm Noncommercial 1.0.0. Ela transforma o navegador de um celular ou tablet em uma superfície de controle: pads, knobs, faders, pads XY, mixer, transporte e gravação de faixas. Cada controle pode mover um parâmetro do Live, tocar uma nota MIDI, disparar um clip da Session ou pular para um locator, e os sensores de movimento, o microfone e a câmera do celular podem ser mapeados do mesmo jeito. Nada é instalado no celular: ele abre a superfície lendo um QR code na rede local.
+Uma extensão para o <a class="entity-link" href="https://www.ableton.com" target="_blank" rel="noopener noreferrer">Ableton Live</a> 12, com código-fonte disponível sob a licença PolyForm Noncommercial 1.0.0. Ela roda dentro do Live, no SDK oficial de Extensions, e serve uma superfície de controle para o navegador de um celular ou tablet na rede local. O celular lê um QR code e abre a superfície; não há aplicativo para instalar. Cada controle pode mover um parâmetro do Live (**Bind**), tocar notas MIDI quantizadas (**Trigger Note**), disparar clips da Session (**Launch Clip**) ou levar o cursor a um locator (**Jump to Cue**), e todo o mapeamento é feito pelo celular, com o Live no palco.
 
-## As abas
+As páginas de performance cobrem o que se espera de um controlador. A **PERF** tem 12 pads com velocity e pressão em quatro modos (momentâneo, hold, toggle e burst), dois pads XY, um deles com física (atrito, quique e rastro), e oito moduladores de LFO e pulso quadrado sincronizados com o andamento do Live. A **MIX** tem oito knobs e oito faders de altura inteira, a **SNP** guarda 16 snapshots da superfície e faz morph entre eles, e a **SNS** transforma o acelerômetro, o giroscópio e a orientação 3D do celular em controles, com calibração de postura para que a posição de repouso da mão vire o centro. Acima das páginas, o **AUT** grava um gesto num pad XY e o repete em loop, sincronizado com o Live ou livre, e o **CFG** configura cada pad, modulador e pad XY um a um. O que diferencia o RC Surface são as três páginas abaixo.
 
-- **PERF**: 12 pads com velocity e pressão em quatro modos (momentâneo, hold, toggle, burst), dois pads XY (um estático, um com física), oito toggles de LFO e pulso quadrado sincronizados com o Live e slots de snapshot.
-- **MIX**: oito knobs e oito faders de altura inteira, cada um mapeado para qualquer coisa do Set.
-- **SNP**: 16 snapshots da superfície, chamados com tempo de morph.
-- **SNS**: acelerômetro, giroscópio e orientação 3D do celular, com calibração de postura.
-- **AUD**: análise ao vivo do microfone do celular, ou de uma entrada de interface no computador: doze descritores, como transientes e ataques de bumbo e caixa, e loudness com ponderação BS.1770. Só números saem do celular, nunca o áudio.
-- **VID**: rastreamento de uma mão pela câmera do celular (MediaPipe Hands), com entradas contínuas de X, Y, Z, palma e rosto e até 15 poses aprendidas que disparam qualquer coisa no Live.
-- **REC**: uma estação de gravação no celular. Cada faixa do Live tem ARM, SOLO, MUTE e volume próprios, e os grupos abrem no celular. Três vistas (Record, Arrangement, Clip) dividem uma barra de captura com pre-roll, número de passadas, marcadores de início e fim e click, para o músico armar, gravar e refazer takes sem ir até o computador.
+## Câmera (VID)
 
-Acima das abas ficam o **MAP**, para mapear qualquer controle ou sensor pelo celular com o Live no palco, o **TRN** para transporte e locators, o **AUT** para gravar e repetir gestos nos pads XY, sincronizados com o Live ou livres, e o **CFG** para configurar cada pad, toggle e pad XY.
+<figure><img src="/work/rc-surface/inline/vid.jpg" alt="A página VID: a imagem da câmera à esquerda, os cartões de poses aprendidas e as leituras do sinal à direita" width="1600" height="739" loading="lazy" /></figure>
 
-## Mapeamento
+A página VID transforma uma mão diante da câmera do celular em sinais de controle. Ela roda o MediaPipe Hands, do Google, no navegador, com o modelo embutido na extensão, então funciona numa rede local sem internet, e nenhuma imagem sai do celular. No celular, o rastreamento roda num worker em segundo plano, e o resto da superfície continua respondendo com a câmera ligada.
 
-Um controle pode mover um parâmetro do Live (**Bind**), tocar notas MIDI quantizadas (**Trigger Note**), disparar clips da Session (**Launch Clip**) ou levar o cursor a um dos locators do Set (**Jump to Cue**), de modo que uma fileira de pads funciona como uma fileira de marcadores de música.
+A página entrega sinais contínuos: a posição X e Y da palma, uma profundidade que sobe quando a mão chega perto, uma rotação do pulso e uma pinça com três eixos que ficam parados quando a pinça é solta, então a próxima pinça continua de onde a mão deixou. Além disso, ela aprende poses paradas: você mostra um formato de mão de três a seis vezes, testa, e a pose vira um gatilho para qualquer coisa no Live. Cabem até 15 poses. O rastreamento segue uma mão só, de propósito, para ser leve o bastante para rodar no celular durante um show.
 
-## Rede
+## Microfone (AUD)
 
-A aba Network escolhe o endereço que o celular alcança, reconhece o hotspot de um celular (iPhone ou Android) e lista cada endereço com o seu QR code, então um show pode rodar no hotspot do próprio celular. No Windows, ela instala a regra do firewall pelo painel quando falta. O computador cria o próprio certificado local; o celular instala uma vez por um QR code e depois abre a superfície sem aviso.
+<figure><img src="/work/rc-surface/inline/aud.jpg" alt="A página AUD: a linha do tempo da análise à esquerda e os doze cartões de detectores à direita" width="1600" height="739" loading="lazy" /></figure>
 
-## Situação
+A página AUD escuta o microfone do celular, ou, no computador, qualquer entrada que o navegador enxergue, como uma interface de áudio ou um loopback, e analisa o sinal em tempo real no navegador. A captura pede ao navegador para desligar o cancelamento de eco, a supressão de ruído e o ganho automático, para que o processamento de voz do celular não mude o sinal.
 
-- **Versão**: 2.1.1, para Live 12.4.5+ Suite com Extensions; REC, SYNC, Launch Clip e Jump to Cue precisam do AbletonOSC
-- **Licença**: código-fonte disponível, PolyForm Noncommercial 1.0.0
+Da análise saem doze detectores, cada um um valor de 0 a 1 que pode ser mapeado como qualquer controle, em quatro famílias: **ataques** (transientes, um detector de bumbo em 35–100 Hz e um de caixa em 1,5–8 kHz), **timbre** (brilho, centroide espectral e rolloff), **textura** (fluxo espectral, planicidade e espalhamento) e **bandas** (loudness de graves, médios e agudos, com ponderação K). Um medidor de loudness com ponderação ITU-R BS.1770 mostra o loudness momentâneo, de curto prazo e integrado. Só números vão para o Live, nunca o áudio. Uma palma, uma voz ou um instrumento acústico na sala podem então mexer num filtro, abrir um send ou disparar um clip.
+
+A extensão em si não consegue ouvir uma faixa do Live, porque o SDK de Extensions não dá acesso ao áudio. Para isso, o RC Surface vem com um dispositivo de Max for Live, o **RC Audio Sender**, que fica numa faixa de áudio, acompanha a altura do que ouve com o `fzero~` do Max e manda como notas MIDI para outra faixa.
+
+## Gravação (REC)
+
+<figure><img src="/work/rc-surface/inline/rec.jpg" alt="A página REC na vista Record: REC e STOP, pre-roll, passadas, início e fim, a régua de marcadores e uma linha por faixa do Live com ARM, SOLO, MUTE e volume" width="1280" height="592" loading="lazy" /></figure>
+
+A página REC é uma estação de gravação para o músico que grava a si mesmo, longe do computador. Ela lista as faixas do Live na ordem do Set, cada uma com **ARM**, **SOLO**, **MUTE** e fader de volume próprios; os grupos abrem no celular sem mudar nada no Live. O **ARM ALL** arma todas as faixas de uma vez, e **ARM MULTI** ou **ARM EXCLUSIVE** decidem se armar uma faixa desarma as outras.
+
+Uma barra de captura serve a três vistas. A **Record** prepara o take: pre-roll de 1, 2 ou 4 compassos, número de passadas (1, 2, 3 ou sem fim), início e fim tirados dos marcadores do Set, e o metrônomo. A **Arrangement** mostra os marcadores e os clips numa linha do tempo, com os takes de cada lane, e a **Clip** grava na Session. A segurança vem primeiro: a página nunca cria faixa nem marcador, abrir a página ou trocar de vista nunca arma nada nem dá play, e armar fica bloqueado com o transporte rodando, porque no Live isso começaria a gravar na hora. A REC lê o transporte pelo AbletonOSC.
+
+A parte de rede foi feita para o palco. A aba Network escolhe o endereço que o celular alcança, reconhece o hotspot de um celular (iPhone ou Android) e lista cada endereço com o seu QR code, então um show pode rodar no hotspot do próprio celular. O computador cria o próprio certificado local, que o celular instala uma vez por um QR code. A versão 2.1.1 roda no Live 12.4.5 Suite ou mais novo com Extensions; REC, sync, Launch Clip e Jump to Cue precisam do AbletonOSC. A licença é de código-fonte disponível, PolyForm Noncommercial 1.0.0.
