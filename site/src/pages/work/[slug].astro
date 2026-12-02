@@ -68,14 +68,12 @@ const coverFilename = media.cover?.split('/').pop() ?? '';
 const coverDim = dimFor(coverFilename);
 const coverAR = coverDim ? `${coverDim.w} / ${coverDim.h}` : fallbackAR;
 const showCover = !seasons && !data.youtubeId && media.cover;
-// The side column holds one primary visual. When a trailer already plays
-// there, the cover image (usually the poster) joins the gallery below
-// instead of stacking under the trailer.
-const coverInAside = Boolean(showCover && (!media.trailer || interactiveEmbed));
-const galleryPool = [
-  ...(showCover && !coverInAside && media.cover ? [{ src: media.cover, type: 'image' as const }] : []),
-  ...media.gallery.map((src, i) => ({ src, type: media.galleryTypes[i] })),
-];
+// A portrait cover is the official poster: it opens the side column next to
+// the facts, beside the title, and any trailer plays under both. Other
+// covers keep their place under the facts.
+const leadPoster = Boolean(showCover && !interactiveEmbed && media.coverType === 'image' && coverDim && coverDim.h > coverDim.w);
+const coverInAside = Boolean(showCover && !leadPoster);
+const galleryPool = media.gallery.map((src, i) => ({ src, type: media.galleryTypes[i] }));
 // Every visual that is not the primary one sits in one gallery after the
 // text and the facts, in justified rows, opening full size on click.
 const galleryItems = galleryPool
@@ -153,6 +151,12 @@ function galleryStyle(dim?: { w: number; h: number }) {
     </div>
 
     <aside class="case__media">
+    <div class:list={['case__lead', leadPoster && 'case__lead--poster']}>
+    {leadPoster && (
+      <figure class="case__poster" style={`aspect-ratio:${coverAR};`}>
+        <img src={media.cover} alt={`${data.title} — ${t('work.cover')}`} loading="eager" width={coverDim?.w} height={coverDim?.h} />
+      </figure>
+    )}
     <section class="case__meta" aria-label={t('case.metadata')}>
       <dl>
         {year && (<div class="case__fact"><dt>{t('case.year')}</dt><dd>{year}</dd></div>)}
@@ -180,6 +184,7 @@ function galleryStyle(dim?: { w: number; h: number }) {
         </div>
       )}
     </section>
+    </div>
     {media.trailer && (
       <figure class="case__trailer">
         <video src={media.trailer} controls autoplay muted loop playsinline preload="metadata" data-case-motion-video />
@@ -275,6 +280,34 @@ function galleryStyle(dim?: { w: number; h: number }) {
     </section>
     </aside>
     </div>
+
+    <div class="case__sections" data-case-sections hidden></div>
+    <script is:inline>
+      (() => {
+        const body = document.querySelector('.case__body');
+        const target = document.querySelector('[data-case-sections]');
+        if (!body || !target) return;
+        const kids = Array.from(body.children);
+        const sections = [];
+        let current = null;
+        for (const el of kids) {
+          if (el.tagName === 'H2') { current = [el]; sections.push(current); }
+          else if (current) current.push(el);
+        }
+        const first = sections.findIndex((sec) => sec.some((el) => el.tagName === 'FIGURE'));
+        if (first < 0) return;
+        for (const sec of sections.slice(first)) {
+          const wrap = document.createElement('section');
+          wrap.className = 'case__sec';
+          const text = document.createElement('div');
+          text.className = 'case__sec-text';
+          wrap.append(text);
+          sec.forEach((el) => (el.tagName === 'FIGURE' ? wrap : text).append(el));
+          target.append(wrap);
+        }
+        target.hidden = false;
+      })();
+    </script>
 
     {!hideGallery && galleryItems.length > 0 && (
       <section class="case__gallery" aria-label={t('case.visuals')} data-lightbox-group>
@@ -646,14 +679,50 @@ function galleryStyle(dim?: { w: number; h: number }) {
     flex-direction: column;
     gap: var(--s-3);
   }
-  /* Held in view only when it fits the screen (the script sets is-sticky);
-     a taller column scrolls with the page so nothing in it is cut off. */
-  @media (min-width: 1101px) {
-    .case__media.is-sticky {
-      position: sticky;
-      top: calc(var(--s-9) + var(--s-2));
-    }
+  /* Poster first: the official poster stands beside the facts at the top
+     of the side column, next to the title. */
+  .case__lead { display: block; }
+  .case__lead--poster {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--s-5);
+    align-items: start;
   }
+  .case__poster {
+    margin: 0;
+    background: var(--bg-noir);
+    border: 1px solid var(--muted-graphite);
+    overflow: hidden;
+  }
+  .case__poster img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .case__lead--poster .case__meta dl { grid-template-columns: 1fr; }
+  @media (max-width: 640px) {
+    .case__lead--poster { grid-template-columns: 1fr; }
+  }
+
+  /* Sections that carry a screenshot leave the side column and run the
+     full width: the text on the left at the same measure, the screenshot on
+     the right next to it. The inline script below moves them, from the first
+     section with a figure onwards. */
+  :global(.case__sections) { display: grid; gap: var(--s-8); margin-top: var(--s-8); }
+  :global(.case__sec) {
+    display: grid;
+    grid-template-columns: minmax(0, min(46rem, 58%)) minmax(0, 1fr);
+    gap: 0 var(--s-8);
+    align-items: start;
+    font-size: var(--t-body);
+    line-height: 1.65;
+  }
+  :global(.case__sections[hidden]) { display: none; }
+  :global(.case__sec > figure) { margin: var(--s-2) 0 0; }
+  :global(.case__sec > figure img) { width: 100%; height: auto; display: block; border: 1px solid var(--muted-graphite); cursor: zoom-in; }
+  :global(.case__sec-text > h2) { font-size: clamp(1.6rem, 2.2vw, 2.25rem); margin: 0 0 var(--s-3); }
+  :global(.case__sec-text > p) { margin: 0 0 var(--s-4); max-width: none; }
+  @media (max-width: 1100px) {
+    :global(.case__sec) { display: block; }
+    :global(.case__sec > figure) { margin: var(--s-4) 0 var(--s-5); }
+  }
+
   .case__media > *,
   .case__media .case__primary > * { margin: 0; }
   .case__media .case__cover,
@@ -1020,19 +1089,6 @@ function galleryStyle(dim?: { w: number; h: number }) {
       });
     });
 
-    const aside = document.querySelector<HTMLElement>('.case__media');
-    if (aside) {
-      const fitSticky = () => {
-        const top = parseFloat(getComputedStyle(document.documentElement).fontSize) * 7;
-        aside.classList.toggle('is-sticky', aside.offsetHeight + top < window.innerHeight);
-      };
-      fitSticky();
-      const observer = new ResizeObserver(fitSticky);
-      observer.observe(aside);
-      window.addEventListener('resize', fitSticky);
-      cleanups.push(() => { observer.disconnect(); window.removeEventListener('resize', fitSticky); });
-    }
-
     // Lightbox: gallery images and screenshots in the text open full size;
     // arrows and the keyboard step through them, Esc or a click outside closes.
     const box = document.querySelector<HTMLDialogElement>('[data-lightbox]');
@@ -1042,7 +1098,7 @@ function galleryStyle(dim?: { w: number; h: number }) {
       document.querySelectorAll<HTMLButtonElement>('[data-lightbox-src]').forEach((btn) => {
         sources.push({ src: btn.dataset.lightboxSrc ?? '', alt: btn.querySelector('img')?.alt ?? '', el: btn });
       });
-      document.querySelectorAll<HTMLImageElement>('.case__body figure img').forEach((img) => {
+      document.querySelectorAll<HTMLImageElement>('.case__body figure img, .case__sec figure img').forEach((img) => {
         sources.push({ src: img.currentSrc || img.src, alt: img.alt, el: img });
       });
       const count = box.querySelector<HTMLElement>('[data-lightbox-count]');
