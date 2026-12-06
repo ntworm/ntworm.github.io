@@ -98,7 +98,7 @@ export function calculateShowFocus(positions, bounds) {
 
 export const SHOW_EFFECT_ORDER = Object.freeze(['fixed', 'spots', 'fog', 'zones', 'lines', 'expand']);
 
-const SEGMENT_SECONDS = Object.freeze({ fixed: 12, spots: 16, glitch: 14, fog: 15, zones: 13, grid: 12, lines: 14, expand: 13 });
+const SEGMENT_SECONDS = Object.freeze({ fixed: 12, spots: 24, glitch: 14, fog: 15, zones: 13, grid: 12, lines: 14, expand: 13 });
 const FADE_SECONDS = Object.freeze({ fixed: 2.4, spots: 2.4, glitch: 3.5, fog: 3.2, zones: 2.2, grid: 2.4, lines: 2.2, expand: 2.2 });
 // The rest leaves the older effects (dissolve, tint, zoom) and the background layer alone for a moment.
 const REST_SECONDS = 5;
@@ -107,9 +107,9 @@ const START_DELAY_SECONDS = 3;
 const ZONE_TINTS = Object.freeze([[0.2, 0.85, 1], [1, 0.62, 0.12], [1, 0.18, 0.62]]);
 const FOG_COLORS = Object.freeze([[0.2, 0.34, 1], [0.55, 0.22, 0.95], [0.1, 0.8, 0.75]]);
 const SPOT_RIGS = Object.freeze([
-  { x: -1.7, z: 0.6, speed: 0.55, col: [1, 0.55, 0.12] },
-  { x: 0.1, z: -1.9, speed: -0.42, col: [0.1, 0.35, 1] },
-  { x: 1.7, z: 0.8, speed: 0.36, col: [0.55, 0.18, 1] },
+  { x: -1.7, z: 0.6, speed: 0.16, col: [1, 0.55, 0.12], aimX: -0.9 },
+  { x: 0.1, z: -1.9, speed: -0.13, col: [0.1, 0.35, 1], aimX: 0.1 },
+  { x: 1.7, z: 0.8, speed: 0.11, col: [0.55, 0.18, 1], aimX: 1.0 },
 ]);
 
 function emptyFrame() {
@@ -153,20 +153,22 @@ const EFFECT_FRAMES = Object.freeze({
     frame.dim = 0.62 * amount;
   },
   spots(frame, amount, time, scene) {
-    frame.spotAmt = amount * (0.82 + 0.18 * Math.sin(time * 2.4));
+    frame.spotAmt = amount;
     frame.spotCone = 0.965;
     SPOT_RIGS.forEach((rig, rigIndex) => {
       const key = ['A', 'B', 'C'][rigIndex];
       const position = scene.at([rig.x, scene.up * 2.6, rig.z]);
       const sweep = time * rig.speed + scene.state.phase + rigIndex * 2.1;
       const aim = scene.at([
-        0.9 * Math.sin(sweep) + 0.35 * Math.sin(sweep * 2.3 + rigIndex),
+        rig.aimX + 0.5 * Math.sin(sweep) + 0.2 * Math.sin(sweep * 2.3 + rigIndex),
         -scene.up * (0.4 + 0.25 * Math.sin(sweep * 1.7)),
         0.9 * Math.sin(sweep * 0.5 + 1.3) + 0.3 * Math.cos(sweep * 1.9),
       ]);
       frame[`spotPos${key}`] = position;
       frame[`spotDir${key}`] = normalize(aim.map((value, axis) => value - position[axis]));
-      frame[`spotCol${key}`] = [...rig.col];
+      // One colour at a time: each lamp fades in, holds and fades out in turn.
+      const turn = 0.5 + 0.5 * Math.cos(2 * Math.PI * (time / SEGMENT_SECONDS.spots - rigIndex / 3));
+      frame[`spotCol${key}`] = rig.col.map((value) => value * turn ** 3);
     });
     frame.dim = 0.68 * amount;
   },

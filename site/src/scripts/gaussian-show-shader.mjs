@@ -158,7 +158,10 @@ export const SHOW_GLSL_COLOR = `
       showSpot(particleNormalized, uShowSpotPosA, uShowSpotDirA, uShowSpotColA)
       + showSpot(particleNormalized, uShowSpotPosB, uShowSpotDirB, uShowSpotColB)
       + showSpot(particleNormalized, uShowSpotPosC, uShowSpotDirC, uShowSpotColC)
-    ) * uShowSpotAmt * 1.9;
+    ) * uShowSpotAmt * 1.3;
+    // A light haze over the whole scene, so the beams read as shafts in the air.
+    vColor.rgb = mix(vColor.rgb, vec3(0.1, 0.1, 0.13), 0.12 * uShowSpotAmt);
+    vColor.rgb += showLight * 0.05;
   }
   vColor.rgb += (particleBaseColor * 1.4 + 0.015) * showLight;
   if (showFogDensity > 0.001) {
