@@ -96,7 +96,7 @@ export function calculateShowFocus(positions, bounds) {
   return { center: densestPoint(samples), spread: samples.map(quartileSpread) };
 }
 
-export const SHOW_EFFECT_ORDER = Object.freeze(['fixed', 'spots', 'glitch', 'fog', 'zones', 'lines', 'expand']);
+export const SHOW_EFFECT_ORDER = Object.freeze(['fixed', 'spots', 'fog', 'zones', 'lines', 'expand']);
 
 const SEGMENT_SECONDS = Object.freeze({ fixed: 12, spots: 16, glitch: 14, fog: 15, zones: 13, grid: 12, lines: 14, expand: 13 });
 const FADE_SECONDS = Object.freeze({ fixed: 2.4, spots: 2.4, glitch: 3.5, fog: 3.2, zones: 2.2, grid: 2.4, lines: 2.2, expand: 2.2 });

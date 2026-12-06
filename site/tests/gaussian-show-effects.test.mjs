@@ -52,10 +52,10 @@ test('effects fade in and out and rest between two of them', () => {
 
 test('forcing an effect loops it and keeps the old effects out of the way', () => {
   const autopilot = createGaussianShowAutopilot(5);
-  autopilot.force('glitch');
+  autopilot.force('spots');
   const frames = run(autopilot, 40);
-  assert.ok(frames.every((frame) => frame.effect === 'glitch'));
-  assert.ok(frames.some((frame) => frame.glitchAmt > 0.79));
+  assert.ok(frames.every((frame) => frame.effect === 'spots'));
+  assert.ok(frames.some((frame) => frame.spotAmt > 0.6));
 });
 
 test('directional lights stay inside the capture and point at it', () => {

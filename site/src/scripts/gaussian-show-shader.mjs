@@ -71,7 +71,7 @@ export const SHOW_GLSL_POSITION = `
   float showGuard = mix(smoothstep(1.1, 1.8, length(showFocusUnit * vec3(1.0, 0.7, 1.0))), 1.0, uShowFrontAllow);
   vec3 showGlitchOffset = vec3(0.0);
   float showGlitchEnv = 0.0;
-  float showGlitchAmount = max(uShowGlitchAmt, uShowBgAmt * 0.16);
+  float showGlitchAmount = uShowGlitchAmt;
   if (showGlitchAmount > 0.001) {
     // Every piece runs its own slow cycle: it glides out, holds, glides back.
     vec3 showCell = floor(showFocusUnit * vec3(1.5, 1.5, 1.5));
