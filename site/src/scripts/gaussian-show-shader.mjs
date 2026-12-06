@@ -42,6 +42,7 @@ uniform vec3 uShowLineDir;
 uniform float uShowExpandAmt;
 uniform float uShowExpandR;
 uniform float uShowBgAmt;
+uniform float uShowFrontAllow;
 uniform float uShowBgTime;
 uniform vec3 uShowBgRayPos;
 uniform vec3 uShowBgRayDir;
@@ -65,6 +66,9 @@ export const SHOW_GLSL_POSITION = `
   vec3 showSpan = max(uParticleBoundsMax - uParticleBoundsMin, vec3(0.0001));
   vec3 showUnit = (particleLocalPos - uParticleBoundsMin) / showSpan;
   vec3 showFocusUnit = (showUnit * 2.0 - 1.0 - uShowFocusCenter) / max(uShowFocusSpread, vec3(0.05));
+  // The subject (the front of the scene, where the camera turns) is never undone:
+  // except for the brief moments the loop opens it (uShowFrontAllow).
+  float showGuard = mix(smoothstep(1.1, 1.8, length(showFocusUnit * vec3(1.0, 0.7, 1.0))), 1.0, uShowFrontAllow);
   vec3 showGlitchOffset = vec3(0.0);
   float showGlitchEnv = 0.0;
   float showGlitchAmount = max(uShowGlitchAmt, uShowBgAmt * 0.16);
@@ -94,7 +98,8 @@ export const SHOW_GLSL_POSITION = `
     vec3 showSlide = vec3((particleHash(showRow * 1.7 + showRowSlot * 2.9) - 0.5) * 1.0 * uShowFocusSpread.x * showSpan.x, 0.0, 0.0);
     float showSlideKind = step(0.5, uShowGlitchKind) * step(0.05, uShowGlitchAmt);
     showGlitchOffset = mix(showDisplace * showGlitchEnv, showSlide * showRowOn * showRowGlide, showSlideKind);
-    showGlitchEnv = mix(showGlitchEnv, showRowOn * showRowGlide, showSlideKind);
+    showGlitchEnv = mix(showGlitchEnv, showRowOn * showRowGlide, showSlideKind) * showGuard;
+    showGlitchOffset *= showGuard;
   }
 `;
 
@@ -116,7 +121,7 @@ export const SHOW_GLSL_VIEW = `
   if (uShowFogAmt > 0.001) {
     float showFogDistance = length(particleNormalized - uShowFogCenter);
     float showFogNoise = clamp(0.3 + particleFlowNoise * 0.9, 0.0, 1.0);
-    showFogDensity = exp(-pow(showFogDistance / uShowFogRadius, 1.7) * 1.6) * showFogNoise * uShowFogAmt * showZoneMask;
+    showFogDensity = exp(-pow(showFogDistance / uShowFogRadius, 1.7) * 1.6) * showFogNoise * uShowFogAmt * showZoneMask * showGuard;
     cam.xyz += particleDrift * showFogDensity * 0.06;
   }
 
@@ -126,14 +131,14 @@ export const SHOW_GLSL_VIEW = `
     float showLinesA = 1.0 - smoothstep(0.05, 0.2, abs(showCoord - uShowLinePos));
     float showLinesB = 1.0 - smoothstep(0.05, 0.2, abs(showCoord - uShowLinePos + 1.1));
     float showLinesC = 1.0 - smoothstep(0.05, 0.2, abs(showCoord - uShowLinePos + 2.3));
-    showLineMask = clamp(showLinesA + showLinesB * 0.8 + showLinesC * 0.6, 0.0, 1.0) * uShowLineAmt;
+    showLineMask = clamp(showLinesA + showLinesB * 0.8 + showLinesC * 0.6, 0.0, 1.0) * uShowLineAmt * showGuard;
     cam.xyz += particleDrift * showLineMask * 0.05;
   }
   float showExpandFront = 0.0;
   if (uShowExpandAmt > 0.001) {
     float showExpandDistance = length(showFocusUnit * vec3(0.8, 1.0, 0.8));
     float showExpandOffset = (showExpandDistance - uShowExpandR) / 0.22;
-    showExpandFront = exp(-showExpandOffset * showExpandOffset) * uShowExpandAmt;
+    showExpandFront = exp(-showExpandOffset * showExpandOffset) * uShowExpandAmt * showGuard;
     cam.xyz += particleDrift * showExpandFront * 0.07;
   }
 `;

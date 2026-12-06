@@ -128,14 +128,18 @@ function emptyFrame() {
     zoneLimit: 0,
     fixedCol2: [0.1, 0.35, 1],
     gridAmt: 0, lineAmt: 0, linePos: 0, lineDir: [1, 0, 0], expandAmt: 0, expandR: 0,
-    bgAmt: 1, bgTime: 0, bgRayPos: [0, 0, 0], bgRayDir: [0, 1, 0],
+    bgAmt: 1, frontAllow: 0, bgTime: 0, bgRayPos: [0, 0, 0], bgRayDir: [0, 1, 0],
     focusCenter: [0, 0, 0], focusSpread: [0.4, 0.4, 0.4],
   };
 }
 
+// Attack, decay to a sustain, release: no effect ever switches on or off at once.
+const DECAY_SECONDS = 1.6;
+const SUSTAIN_LEVEL = 0.8;
 const envelope = (effect, time) => {
-  const fade = FADE_SECONDS[effect];
-  return ease(clamp(time / fade, 0, 1)) * ease(clamp((SEGMENT_SECONDS[effect] - time) / fade, 0, 1));
+  const attack = FADE_SECONDS[effect];
+  const rise = time < attack ? ease(clamp(time / attack, 0, 1)) : 1 - (1 - SUSTAIN_LEVEL) * ease(clamp((time - attack) / DECAY_SECONDS, 0, 1));
+  return rise * ease(clamp((SEGMENT_SECONDS[effect] - time) / attack, 0, 1));
 };
 
 /** Fills the frame of one effect. `scene` holds the focus, `up` and the state drawn when it began. */
@@ -155,7 +159,11 @@ const EFFECT_FRAMES = Object.freeze({
       const key = ['A', 'B', 'C'][rigIndex];
       const position = scene.at([rig.x, scene.up * 2.6, rig.z]);
       const sweep = time * rig.speed + scene.state.phase + rigIndex * 2.1;
-      const aim = scene.at([0.9 * Math.sin(sweep), -scene.up * 0.4, 0.9 * Math.sin(sweep * 0.5 + 1.3)]);
+      const aim = scene.at([
+        0.9 * Math.sin(sweep) + 0.35 * Math.sin(sweep * 2.3 + rigIndex),
+        -scene.up * (0.4 + 0.25 * Math.sin(sweep * 1.7)),
+        0.9 * Math.sin(sweep * 0.5 + 1.3) + 0.3 * Math.cos(sweep * 1.9),
+      ]);
       frame[`spotPos${key}`] = position;
       frame[`spotDir${key}`] = normalize(aim.map((value, axis) => value - position[axis]));
       frame[`spotCol${key}`] = [...rig.col];
@@ -224,8 +232,11 @@ const EFFECT_STARTS = Object.freeze({
 
 /** The background layer never stops: sparks, a slow wave, a sweeping beam and a faint glitch. */
 function backgroundFrame(frame, time, scene) {
-  const position = scene.at([2.2 * Math.sin(time * 0.13), scene.up * 2.8, -1.2 * Math.cos(time * 0.11)]);
-  const aim = scene.at([1.2 * Math.sin(time * 0.29 + 1), -scene.up * 0.3, 1.2 * Math.cos(time * 0.21)]);
+  const position = scene.at([2.2 * Math.sin(time * 0.13) + 0.6 * Math.sin(time * 0.41), scene.up * 2.8, -1.2 * Math.cos(time * 0.11)]);
+  const aim = scene.at([1.2 * Math.sin(time * 0.29 + 1) + 0.4 * Math.sin(time * 0.73), -scene.up * 0.3, 1.2 * Math.cos(time * 0.21) + 0.3 * Math.cos(time * 0.57)]);
+  // Every 23 s the front zone opens for a moment, with its own short envelope.
+  const pulse = time % 23;
+  frame.frontAllow = pulse < 1.8 ? Math.sin((Math.PI * pulse) / 1.8) ** 2 * 0.85 : 0;
   frame.bgAmt = 1 - 0.45 * frame.occupied;
   frame.bgTime = time;
   frame.bgRayPos = position;
@@ -335,6 +346,7 @@ const SHOW_UNIFORM_TABLE = Object.freeze([
   ['uShowExpandAmt', 'expandAmt', 1, 0, [0, 1]],
   ['uShowExpandR', 'expandR', 1, 0],
   ['uShowBgAmt', 'bgAmt', 1, 1, [0, 1]],
+  ['uShowFrontAllow', 'frontAllow', 1, 0, [0, 1]],
   ['uShowBgTime', 'bgTime', 1, 0, [0, Infinity]],
   ['uShowBgRayPos', 'bgRayPos', 3, [0, 0, 0]],
   ['uShowBgRayDir', 'bgRayDir', 3, [0, 1, 0]],
