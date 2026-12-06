@@ -122,3 +122,16 @@ test('the show uniform controller skips uniforms the compiler dropped', () => {
   assert.deepEqual(written.find(([name]) => name === 'uShowDim'), ['uShowDim', 0.85]);
   assert.equal(createGaussianShowUniformController({}).active, false);
 });
+
+test('the smoke of the show is a finite column of round points around the subject', async () => {
+  const { createShowSmokeData } = await import('../src/scripts/gaussian-show-smoke.mjs');
+  const bounds = { min: [-2, -1, -3], max: [2, 1, 3] };
+  const focus = { center: [0, 0, 0], spread: [0.3, 0.3, 0.3] };
+  const smoke = createShowSmokeData(bounds, focus, { points: 500 });
+  assert.equal(smoke.count, 500);
+  assert.equal(smoke.positions.length, 1500);
+  assert.ok(smoke.spacing > 0);
+  assert.ok([...smoke.positions].every(Number.isFinite));
+  assert.ok([...smoke.scales].every((value) => value > 0 && value < smoke.spacing));
+  assert.equal(createShowSmokeData(null, focus), null);
+});

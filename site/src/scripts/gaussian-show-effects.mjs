@@ -98,7 +98,7 @@ export function calculateShowFocus(positions, bounds) {
 
 export const SHOW_EFFECT_ORDER = Object.freeze(['fixed', 'spots', 'fog', 'zones', 'lines', 'expand']);
 
-const SEGMENT_SECONDS = Object.freeze({ fixed: 12, spots: 24, glitch: 14, fog: 15, zones: 13, grid: 12, lines: 14, expand: 13 });
+const SEGMENT_SECONDS = Object.freeze({ fixed: 12, spots: 36, glitch: 14, fog: 15, zones: 13, grid: 12, lines: 14, expand: 13 });
 const FADE_SECONDS = Object.freeze({ fixed: 2.4, spots: 2.4, glitch: 3.5, fog: 3.2, zones: 2.2, grid: 2.4, lines: 2.2, expand: 2.2 });
 // The rest leaves the older effects (dissolve, tint, zoom) and the background layer alone for a moment.
 const REST_SECONDS = 5;
@@ -106,11 +106,14 @@ const START_DELAY_SECONDS = 3;
 
 const ZONE_TINTS = Object.freeze([[0.2, 0.85, 1], [1, 0.62, 0.12], [1, 0.18, 0.62]]);
 const FOG_COLORS = Object.freeze([[0.2, 0.34, 1], [0.55, 0.22, 0.95], [0.1, 0.8, 0.75]]);
+// Three lamps hung above the subject, far apart, each with its colour. They
+// take turns: one fades in, holds, fades out while the next one comes in.
 const SPOT_RIGS = Object.freeze([
-  { x: -1.7, z: 0.6, speed: 0.16, col: [1, 0.55, 0.12], aimX: -0.9 },
-  { x: 0.1, z: -1.9, speed: -0.13, col: [0.1, 0.35, 1], aimX: 0.1 },
-  { x: 1.7, z: 0.8, speed: 0.11, col: [0.55, 0.18, 1], aimX: 1.0 },
+  { x: -1.0, z: 0.5, speed: 0.09, col: [0.12, 0.32, 1], aimX: -0.6, start: 1 },
+  { x: 0.9, z: -0.7, speed: -0.08, col: [0.55, 0.16, 1], aimX: 0.5, start: 12 },
+  { x: 0.1, z: 1.0, speed: 0.07, col: [1, 0.14, 0.3], aimX: 0.1, start: 23 },
 ]);
+const SPOT_TURN = Object.freeze({ length: 13, fade: 3.5 });
 
 function emptyFrame() {
   return {
@@ -128,7 +131,8 @@ function emptyFrame() {
     zoneLimit: 0,
     fixedCol2: [0.1, 0.35, 1],
     gridAmt: 0, lineAmt: 0, linePos: 0, lineDir: [1, 0, 0], expandAmt: 0, expandR: 0,
-    bgAmt: 1, frontAllow: 0, bgTime: 0, bgRayPos: [0, 0, 0], bgRayDir: [0, 1, 0],
+    bgAmt: 1, frontAllow: 0, bgTime: 0, bgRayPos: [0, 0, 0], bgRayDir: [0, 1, 0], bgRayCol: [0.3, 0.42, 1],
+    smokeAmt: 1, smokeAmbient: 0.015,
     focusCenter: [0, 0, 0], focusSpread: [0.4, 0.4, 0.4],
   };
 }
@@ -154,23 +158,25 @@ const EFFECT_FRAMES = Object.freeze({
   },
   spots(frame, amount, time, scene) {
     frame.spotAmt = amount;
-    frame.spotCone = 0.965;
+    frame.spotCone = 0.995;
     SPOT_RIGS.forEach((rig, rigIndex) => {
       const key = ['A', 'B', 'C'][rigIndex];
-      const position = scene.at([rig.x, scene.up * 2.6, rig.z]);
+      const position = scene.at([rig.x, scene.up * 2.7, rig.z]);
+      // A slow sweep of the head, never a jump: two slow sines on each axis.
       const sweep = time * rig.speed + scene.state.phase + rigIndex * 2.1;
       const aim = scene.at([
-        rig.aimX + 0.5 * Math.sin(sweep) + 0.2 * Math.sin(sweep * 2.3 + rigIndex),
-        -scene.up * (0.4 + 0.25 * Math.sin(sweep * 1.7)),
-        0.9 * Math.sin(sweep * 0.5 + 1.3) + 0.3 * Math.cos(sweep * 1.9),
+        rig.aimX + 0.55 * Math.sin(sweep) + 0.2 * Math.sin(sweep * 2.3 + rigIndex),
+        -scene.up * (0.5 + 0.3 * Math.sin(sweep * 1.3)),
+        0.8 * Math.sin(sweep * 0.6 + 1.3) + 0.25 * Math.cos(sweep * 1.7),
       ]);
       frame[`spotPos${key}`] = position;
       frame[`spotDir${key}`] = normalize(aim.map((value, axis) => value - position[axis]));
-      // One colour at a time: each lamp fades in, holds and fades out in turn.
-      const turn = 0.5 + 0.5 * Math.cos(2 * Math.PI * (time / SEGMENT_SECONDS.spots - rigIndex / 3));
-      frame[`spotCol${key}`] = rig.col.map((value) => value * turn ** 3);
+      // One colour at a time: each lamp has its own turn with attack and release.
+      const local = time - rig.start;
+      const turn = ease(clamp(local / SPOT_TURN.fade, 0, 1)) * ease(clamp((SPOT_TURN.length - local) / SPOT_TURN.fade, 0, 1));
+      frame[`spotCol${key}`] = rig.col.map((value) => value * turn);
     });
-    frame.dim = 0.68 * amount;
+    frame.dim = 0.5 * amount;
   },
   glitch(frame, amount, time, scene) {
     frame.glitchAmt = amount;
@@ -243,6 +249,12 @@ function backgroundFrame(frame, time, scene) {
   frame.bgTime = time;
   frame.bgRayPos = position;
   frame.bgRayDir = normalize(aim.map((value, axis) => value - position[axis]));
+  // The background beam gives way while the lamps of the spots have their turn.
+  const beam = 0.55 * (1 - 0.9 * frame.spotAmt);
+  frame.bgRayCol = [0.3 * beam, 0.42 * beam, 1 * beam];
+  // The haze is always there; it breathes a little, slowly.
+  frame.smokeAmt = 0.9 + 0.1 * Math.sin(time * 0.05);
+  frame.up = scene.up;
   return frame;
 }
 
@@ -352,6 +364,15 @@ const SHOW_UNIFORM_TABLE = Object.freeze([
   ['uShowBgTime', 'bgTime', 1, 0, [0, Infinity]],
   ['uShowBgRayPos', 'bgRayPos', 3, [0, 0, 0]],
   ['uShowBgRayDir', 'bgRayDir', 3, [0, 1, 0]],
+  ['uShowBgRayCol', 'bgRayCol', 3, [0.3, 0.42, 1]],
+  ['uShowSmokeAmt', 'smokeAmt', 1, 1, [0, 1]],
+  ['uShowSmokeAmbient', 'smokeAmbient', 1, 0.05, [0, 1]],
+  ['uShowSmokeOpacity', 'smokeOpacity', 1, 0.05, [0, 1]],
+  ['uShowSmokeNear', 'smokeNear', 1, 1, [0, Infinity]],
+  ['uShowSmokeSpacing', 'smokeSpacing', 1, 0, [0, Infinity]],
+  ['uShowEye', 'eye', 3, [0, 0, 6]],
+  ['uShowUp', 'up', 1, -1],
+  ['uShowSmokeSolo', 'smokeSolo', 1, 0],
 ]);
 
 export const SHOW_UNIFORMS = Object.freeze([

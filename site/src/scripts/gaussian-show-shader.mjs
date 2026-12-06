@@ -46,14 +46,41 @@ uniform float uShowFrontAllow;
 uniform float uShowBgTime;
 uniform vec3 uShowBgRayPos;
 uniform vec3 uShowBgRayDir;
+uniform vec3 uShowBgRayCol;
+uniform float uShowSmokeAmt;
+uniform float uShowSmokeAmbient;
+uniform float uShowSmokeOpacity;
+uniform float uShowSmokeNear;
+uniform float uShowSmokeSpacing;
+uniform vec3 uShowEye;
+uniform float uShowUp;
+uniform float uShowSmokeSolo;
 
-vec3 showSpot(vec3 point, vec3 origin, vec3 direction, vec3 color) {
-  vec3 toPoint = point - origin;
+// Lights work in the space of the bounds scaled back to the true proportions
+// of the capture (iso), so a cone stays round and narrow on every axis.
+vec3 showSpot(vec3 point, vec3 origin, vec3 direction, vec3 color, vec3 iso) {
+  vec3 toPoint = (point - origin) * iso;
   float distanceToPoint = max(length(toPoint), 0.001);
-  float angle = dot(toPoint / distanceToPoint, normalize(direction));
+  float angle = dot(toPoint / distanceToPoint, normalize(direction * iso));
   float cone = smoothstep(uShowSpotCone, mix(uShowSpotCone, 1.0, 0.5), angle);
   float falloff = 1.0 / (1.0 + distanceToPoint * distanceToPoint * 0.5);
   return color * cone * falloff;
+}
+
+// The light one point of smoke gathers from one beam: inside the cone, with
+// the fall of the distance and the Henyey-Greenstein phase (g = 0.35), so a
+// beam that comes toward the camera glows more, as at a show. A small halo
+// shows the lamp itself in the haze.
+vec3 showBeam(vec3 point, vec3 origin, vec3 direction, vec3 color, vec3 eye, float cone, vec3 iso) {
+  vec3 toPoint = (point - origin) * iso;
+  float distanceToPoint = max(length(toPoint), 0.001);
+  vec3 ray = toPoint / distanceToPoint;
+  float halo = exp(-(distanceToPoint * distanceToPoint) / 0.02) * 0.5;
+  float along = dot(ray, normalize(direction * iso));
+  float beam = smoothstep(cone, mix(cone, 1.0, 0.2), along);
+  float falloff = 1.0 / (1.0 + distanceToPoint * distanceToPoint * 0.35);
+  float phase = min(pow(1.1225 / (1.1225 - 0.7 * dot(ray, eye)), 1.5), 3.0);
+  return color * (beam * falloff * phase + halo);
 }
 `;
 
@@ -63,7 +90,15 @@ vec3 showSpot(vec3 point, vec3 origin, vec3 direction, vec3 color) {
  * (CORROMPER), each piece on a step of the clock of its own.
  */
 export const SHOW_GLSL_POSITION = `
+  // The second splat object of the scene is the smoke (gaussian-show-smoke.mjs).
+  float showSmoke = step(0.5, float(transformIndex));
+  if (showSmoke > 0.5) {
+    // The haze rolls in place: each point drifts a little on a slow path of its own.
+    float showSmokeSeed = particleHash(float(index) * 0.73 + 3.0) * 6.2831853;
+    particleLocalPos += sin(vec3(0.11, 0.08, 0.09) * uShowBgTime + vec3(showSmokeSeed, showSmokeSeed * 1.7, showSmokeSeed * 2.3)) * uShowSmokeSpacing * 1.6;
+  }
   vec3 showSpan = max(uParticleBoundsMax - uParticleBoundsMin, vec3(0.0001));
+  vec3 showIso = showSpan / max(showSpan.x, max(showSpan.y, showSpan.z));
   vec3 showUnit = (particleLocalPos - uParticleBoundsMin) / showSpan;
   vec3 showFocusUnit = (showUnit * 2.0 - 1.0 - uShowFocusCenter) / max(uShowFocusSpread, vec3(0.05));
   // The subject (the front of the scene, where the camera turns) is never undone:
@@ -141,6 +176,8 @@ export const SHOW_GLSL_VIEW = `
     showExpandFront = exp(-showExpandOffset * showExpandOffset) * uShowExpandAmt * showGuard;
     cam.xyz += particleDrift * showExpandFront * 0.07;
   }
+  // The smoke takes none of the displacements of the capture.
+  if (showSmoke > 0.5) cam = viewTransform * vec4(particleLocalPos, 1.0);
 `;
 
 /** Runs on the colour of the splat, before the tone compression. */
@@ -155,13 +192,10 @@ export const SHOW_GLSL_COLOR = `
   }
   if (uShowSpotAmt > 0.001) {
     showLight += (
-      showSpot(particleNormalized, uShowSpotPosA, uShowSpotDirA, uShowSpotColA)
-      + showSpot(particleNormalized, uShowSpotPosB, uShowSpotDirB, uShowSpotColB)
-      + showSpot(particleNormalized, uShowSpotPosC, uShowSpotDirC, uShowSpotColC)
-    ) * uShowSpotAmt * 1.3;
-    // A light haze over the whole scene, so the beams read as shafts in the air.
-    vColor.rgb = mix(vColor.rgb, vec3(0.1, 0.1, 0.13), 0.12 * uShowSpotAmt);
-    vColor.rgb += showLight * 0.05;
+      showSpot(particleNormalized, uShowSpotPosA, uShowSpotDirA, uShowSpotColA, showIso)
+      + showSpot(particleNormalized, uShowSpotPosB, uShowSpotDirB, uShowSpotColB, showIso)
+      + showSpot(particleNormalized, uShowSpotPosC, uShowSpotDirC, uShowSpotColC, showIso)
+    ) * uShowSpotAmt * 0.7;
   }
   vColor.rgb += (particleBaseColor * 1.4 + 0.015) * showLight;
   if (showFogDensity > 0.001) {
@@ -191,8 +225,41 @@ export const SHOW_GLSL_COLOR = `
     float showWaveOffset = (showWaveD - showWavePhase * 2.2) / 0.1;
     float showWave = exp(-showWaveOffset * showWaveOffset) * (1.0 - showWavePhase);
     vColor.rgb += showSparkColor * (0.1 + particleBaseColor) * showWave * uShowBgAmt * 0.7;
-    float showRayAngle = dot(normalize(particleNormalized - uShowBgRayPos), normalize(uShowBgRayDir));
+    float showRayAngle = dot(normalize((particleNormalized - uShowBgRayPos) * showIso), normalize(uShowBgRayDir * showIso));
     float showRay = smoothstep(0.985, 0.998, showRayAngle);
     vColor.rgb += vec3(0.35, 0.45, 1.0) * (0.1 + particleBaseColor) * showRay * uShowBgAmt * 0.8;
+  }
+  if (showSmoke > 0.5) {
+    // A point of smoke has no colour of its own: it shows the light it gathers.
+    vec3 smokeEye = normalize((uShowEye - particleNormalized) * showIso);
+    vec3 smokeSum = showBeam(particleNormalized, uShowBgRayPos, uShowBgRayDir, uShowBgRayCol, smokeEye, 0.993, showIso);
+    if (uShowSpotAmt > 0.001) {
+      smokeSum += showBeam(particleNormalized, uShowSpotPosA, uShowSpotDirA, uShowSpotColA * uShowSpotAmt, smokeEye, uShowSpotCone, showIso);
+      smokeSum += showBeam(particleNormalized, uShowSpotPosB, uShowSpotDirB, uShowSpotColB * uShowSpotAmt, smokeEye, uShowSpotCone, showIso);
+      smokeSum += showBeam(particleNormalized, uShowSpotPosC, uShowSpotDirC, uShowSpotColC * uShowSpotAmt, smokeEye, uShowSpotCone, showIso);
+    }
+    // Rolls of smoke: low-frequency density that drifts slowly upward.
+    vec3 smokeFlow = showFocusUnit * 0.55 + vec3(0.0, -uShowUp * uShowBgTime * 0.025, uShowBgTime * 0.015);
+    float smokeNoise = (sin(dot(smokeFlow, vec3(2.1, 1.3, 1.7)))
+      + sin(dot(smokeFlow.yzx, vec3(1.9, 2.6, 1.1)) + 1.3)
+      + 0.5 * sin(dot(smokeFlow.zxy, vec3(4.3, 3.1, 3.7)) + 2.1)) / 2.5;
+    float smokeRing = length(showFocusUnit.xz) / 1.8;
+    float smokeHeight = showFocusUnit.y * uShowUp;
+    float smokeEdge = (1.0 - smoothstep(0.7, 1.0, smokeRing))
+      * smoothstep(-1.0, -0.5, smokeHeight) * (1.0 - smoothstep(2.4, 3.0, smokeHeight));
+    float smokeNear = smoothstep(uShowSmokeNear * 0.5, uShowSmokeNear * 1.2, cam.z);
+    float smokeDensity = clamp(0.55 + smokeNoise * 0.6, 0.0, 1.0) * smokeEdge * smokeNear;
+    float smokePeak = max(smokeSum.r, max(smokeSum.g, smokeSum.b));
+    float smokeLit = 1.0 - exp(-smokePeak);
+    vec3 smokeTint = smokePeak > 0.0001 ? smokeSum / smokePeak : vec3(1.0);
+    float smokeBody = uShowSmokeAmt * smokeDensity;
+    // The resting haze settles low and thins out upward, so its top never shows as a dome.
+    float smokeAmbient = uShowSmokeAmbient * (1.0 - smoothstep(0.0, 2.2, smokeHeight) * 0.85);
+    float smokeShow = smokeLit + smokeAmbient;
+    vec3 smokeGive = smokeTint * smokeLit + vec3(0.42, 0.46, 0.6) * smokeAmbient;
+    float smokeFade = clamp(smokeBody * smokeShow, 0.0, 1.0);
+    vColor = vec4(smokeGive * smokeBody / max(smokeFade, 0.0001), smokeFade * uShowSmokeOpacity);
+  } else if (uShowSmokeSolo > 0.5) {
+    vColor.a = 0.0;
   }
 `;

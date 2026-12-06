@@ -69,6 +69,7 @@ import { createPausableFrameLoop } from '../scripts/gaussian-frame-loop.mjs';
 import { createGaussianLodController } from '../scripts/gaussian-lod-controller.mjs';
 import { calculateParticleBounds, createGaussianLightAutopilot, createGaussianParticleAutopilot, createGaussianParticleUniformController, createGaussianWorldTransition, gaussianParticleProfile, installGaussianParticleShaderPatch } from '../scripts/gaussian-particle-effects.mjs';
 import { calculateShowFocus, createGaussianShowAutopilot, createGaussianShowUniformController } from '../scripts/gaussian-show-effects.mjs';
+import { createShowSmokeData } from '../scripts/gaussian-show-smoke.mjs';
 import { shouldDelayHeavyMedia, shouldLoadHeavyMediaForIntent, shouldUseGaussianWebGL } from '../scripts/heavy-media-policy.mjs';
 
 type SplatEntry = { src: string; preview: string; poster: string; label: string };
@@ -128,6 +129,7 @@ declare global {
       calculateShowFocus: typeof calculateShowFocus;
       createGaussianShowAutopilot: typeof createGaussianShowAutopilot;
       createGaussianShowUniformController: typeof createGaussianShowUniformController;
+      createShowSmokeData: typeof createShowSmokeData;
       gaussianParticleProfile: typeof gaussianParticleProfile;
       installGaussianParticleShaderPatch: typeof installGaussianParticleShaderPatch;
     };
@@ -142,7 +144,7 @@ declare global {
 const SPLAT_LIB = 'https://esm.sh/gsplat@1.2.9';
 window.__gsBgLifecycle = { createPausableFrameLoop };
 window.__gsBgMotion = { createGaussianAutopilot, damp, gaussianFocusPoint, gaussianFocusProximity, gaussianPointerLook, gaussianToggleHotspot, sampleGaussianCamera };
-window.__gsBgParticles = { calculateParticleBounds, createGaussianLightAutopilot, createGaussianParticleAutopilot, createGaussianParticleUniformController, createGaussianWorldTransition, calculateShowFocus, createGaussianShowAutopilot, createGaussianShowUniformController, gaussianParticleProfile, installGaussianParticleShaderPatch };
+window.__gsBgParticles = { calculateParticleBounds, createGaussianLightAutopilot, createGaussianParticleAutopilot, createGaussianParticleUniformController, createGaussianWorldTransition, calculateShowFocus, createGaussianShowAutopilot, createGaussianShowUniformController, createShowSmokeData, gaussianParticleProfile, installGaussianParticleShaderPatch };
 
 async function loadSplatEngine(): Promise<void> {
   if (window.__gsBgStart) return;
@@ -324,15 +326,20 @@ async function loadSplatEngine(): Promise<void> {
     "  const lightAutopilot = particleShaderActive ? particles.createGaussianLightAutopilot(particleSeed ^ 0x51f15e, stage.dataset.placement) : null;",
     "  const particleController = particleShaderActive ? particles.createGaussianParticleUniformController(renderer, particleBounds) : null;",
     "  const worldTransition = particleShaderActive ? particles.createGaussianWorldTransition() : null;",
-    "  const showAutopilot = particleShaderActive ? particles.createGaussianShowAutopilot(particleSeed ^ 0x2f6a9d, stage.dataset.placement, { focus: particles.calculateShowFocus(splatObject && splatObject.data.positions, particleBounds) }) : null;",
+    "  const showFocus = particleShaderActive ? particles.calculateShowFocus(splatObject && splatObject.data.positions, particleBounds) : null;",
+    "  const showAutopilot = particleShaderActive ? particles.createGaussianShowAutopilot(particleSeed ^ 0x2f6a9d, stage.dataset.placement, { focus: showFocus }) : null;",
+    "  // The smoke of the show: a second splat object the beams light up (gaussian-show-smoke.mjs).",
+    "  const smokeData = showAutopilot ? particles.createShowSmokeData(particleBounds, showFocus) : null;",
+    "  if (smokeData) scene.addObject(new SPLAT.Splat(new SPLAT.SplatData(smokeData.count, smokeData.positions, smokeData.rotations, smokeData.scales, smokeData.colors)));",
     "  const showController = particleShaderActive ? particles.createGaussianShowUniformController(renderer) : null;",
     "  let lastShowFrame = null;",
+    "  let smokeOpacity = Number(new URLSearchParams(window.location.search).get('gssmoke')) || 0.06;",
+    "  const smokeSolo = new URLSearchParams(window.location.search).has('gssmokesolo');",
     "  let occupiedSmooth = 0;",
     "  const showForced = new URLSearchParams(window.location.search).get('gsshow');",
     "  if (showAutopilot && showForced) showAutopilot.force(showForced);",
-    "  if (showAutopilot) { window.__gsShows = window.__gsShows || []; window.__gsShows.push({ placement: stage.dataset.placement, force: (name) => showAutopilot.force(name), frame: () => lastShowFrame }); }",
+    "  if (showAutopilot) { window.__gsShows = window.__gsShows || []; window.__gsShows.push({ placement: stage.dataset.placement, force: (name) => showAutopilot.force(name), frame: () => lastShowFrame, setSmoke: (value) => { smokeOpacity = value; }, smoke: () => ({ spacing: smokeData && smokeData.spacing, bounds: particleBounds, focus: showFocus, radius, eye: lastShowFrame && lastShowFrame.eye }) }); }",
     "  const showSpan = particleBounds ? Math.hypot(particleBounds.max[0] - particleBounds.min[0], particleBounds.max[1] - particleBounds.min[1], particleBounds.max[2] - particleBounds.min[2]) : 2;",
-    "  const showFocus = showAutopilot ? particles.calculateShowFocus(splatObject && splatObject.data.positions, particleBounds) : null;",
     "  const showDepthReach = showFocus && particleBounds ? Math.max(0.4, 2.2 * ((showFocus.spread[0] + showFocus.spread[1] + showFocus.spread[2]) / 3) * ((particleBounds.max[0] - particleBounds.min[0] + particleBounds.max[1] - particleBounds.min[1] + particleBounds.max[2] - particleBounds.min[2]) / 6)) : 1;",
     "  let worldReveal = 0;",
     "  let worldRevealTarget = 0;",
@@ -457,6 +464,12 @@ async function loadSplatEngine(): Promise<void> {
     "      if (showFrame) {",
     "        lastShowFrame = showFrame;",
     "        const showReach = showDepthReach;",
+"        const toUnit = (value, axis) => ((value - particleBounds.min[axis]) / Math.max(particleBounds.max[axis] - particleBounds.min[axis], 0.0001)) * 2 - 1;",
+    "        showFrame.eye = [toUnit(camera.position.x, 0), toUnit(camera.position.y, 1), toUnit(camera.position.z, 2)];",
+    "        showFrame.smokeNear = radius * 0.7;",
+    "        showFrame.smokeSpacing = smokeData ? smokeData.spacing : 0;",
+    "        showFrame.smokeOpacity = smokeOpacity;",
+    "        showFrame.smokeSolo = smokeSolo ? 1 : 0;",
     "        showController.update(showFrame, { depthNear: Math.max(0, radius - showReach), depthFar: radius + showReach });",
     "      }",
     "    }",
