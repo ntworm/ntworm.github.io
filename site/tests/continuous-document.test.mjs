@@ -146,7 +146,7 @@ test('continuous homepage reserves its single H1 for About and preserves chapter
   assert.match(work, /<h2[^>]*data-work-title-reveal/);
   assert.doesNotMatch(work, /<h1[^>]*data-work-title-reveal/);
   assert.match(work, /\.portfolio-work__header h2/);
-  assert.match(code, /<h2[^>]*class="code__title"[^>]*data-reveal="typewriter"[^>]*aria-label="Tools and musical interfaces\."/);
+  assert.match(code, /<h2[^>]*class="code__title"[^>]*data-reveal="typewriter"[^>]*aria-label="Tools and performance interfaces\."/);
   assert.doesNotMatch(code, /<h1[^>]*data-reveal="typewriter"/);
 });
 
@@ -299,7 +299,7 @@ test('general project panel pairs the editorial statement with a mixed spotlight
   assert.match(work, /aria-label="Practice areas"/);
   assert.match(work, /Film &amp; television/);
   assert.match(work, /Music &amp; live sound/);
-  assert.match(work, /Musical interfaces/);
+  assert.match(work, /Performance interfaces/);
   assert.match(work, /Generative art/);
   assert.match(source, /createSpotlightController/);
   assert.match(source, /motionQuery\.addEventListener\('change', syncReducedMotion\)/);
