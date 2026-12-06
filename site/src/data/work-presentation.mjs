@@ -192,6 +192,7 @@ export const DISCIPLINE_BY_ID = Object.freeze({
   'ableton-mcp-server': 'tools',
   phaseslip: 'tools',
   aafton: 'tools',
+  interakt: 'tools',
   'soundwalking-lisboa': 'sound art',
   'noise-machine': 'sound art',
   'lusofona-av-performance': 'sound art',

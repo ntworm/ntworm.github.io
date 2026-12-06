@@ -139,7 +139,7 @@ const disciplineGroups = {
     'kakofoni-orquestra',
     'lucy',
   ],
-  tools: ['rc-surface', 'rc-setlist', 'ableton-mcp-server', 'phaseslip', 'aafton'],
+  tools: ['rc-surface', 'rc-setlist', 'ableton-mcp-server', 'phaseslip', 'aafton', 'interakt'],
   'sound art': ['soundwalking-lisboa', 'noise-machine', 'lusofona-av-performance'],
   performance: ['sopru'],
 };
@@ -194,20 +194,20 @@ test('exports the exact frozen tiers and discipline map', () => {
   const tierIds = [...FEATURED_WORK_IDS, ...MORE_WORK_IDS];
   assert.equal(tierIds.length, 17);
   assert.equal(new Set(tierIds).size, 17);
-  assert.equal(Object.keys(DISCIPLINE_BY_ID).length, 35);
+  assert.equal(Object.keys(DISCIPLINE_BY_ID).length, 36);
   assert.ok(Object.isFrozen(FEATURED_WORK_IDS));
   assert.ok(Object.isFrozen(MORE_WORK_IDS));
   assert.ok(Object.isFrozen(DISCIPLINE_BY_ID));
 });
 
-test('builds a frozen presentation of all 35 real projects', () => {
+test('builds a frozen presentation of all 36 real projects', () => {
   const projects = readProjects();
   const presentation = buildWorkPresentation(projects);
 
-  assert.equal(projects.length, 35);
+  assert.equal(projects.length, 36);
   assert.deepEqual(presentation.featured.map(({ id }) => id), expectedFeaturedIds);
   assert.deepEqual(presentation.more.map(({ id }) => id), expectedMoreIds);
-  assert.equal(presentation.archive.length, 35);
+  assert.equal(presentation.archive.length, 36);
   assert.deepEqual(
     Object.fromEntries(presentation.archive.map(({ id, presentation: metadata }) => [id, metadata.discipline])),
     expectedDisciplineById,
@@ -253,7 +253,7 @@ test('opening panel alternates music, cinema, tools and generative projects in b
     assert.deepEqual(presentation.overview.map(({ id }) => id), expectedIds);
     assert.equal(new Set(presentation.overview.map(({ id }) => DISCIPLINE_BY_ID[id])).size, 4);
     assert.ok(Object.isFrozen(presentation.overview));
-    assert.equal(presentation.archive.length, 35);
+    assert.equal(presentation.archive.length, 36);
   }
 });
 
@@ -351,6 +351,7 @@ test('sorts the archive by latest year descending and title ascending, undated w
     'ableton-mcp-server',
     'aguas-passadas',
     'fxhash',
+    'interakt',
     'phaseslip',
     'rc-setlist',
     'rc-surface',
