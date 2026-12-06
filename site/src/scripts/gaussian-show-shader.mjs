@@ -300,6 +300,12 @@ export const SHOW_GLSL_COLOR = `
     vec3 smokeGive = smokeTint * smokeLit + vec3(0.42, 0.46, 0.6) * smokeAmbient;
     float smokeFade = clamp(smokeBody * smokeShow, 0.0, 1.0);
     vColor = vec4(smokeGive * smokeBody / max(smokeFade, 0.0001), smokeFade * uShowSmokeOpacity);
+    // Fill rate: a point that would barely show is not drawn at all (most of
+    // them near the camera), and none grows past 150 px on screen.
+    float smokeSize = length(majorAxis);
+    float smokeKeep = step(0.00025, vColor.a) * min(1.0, 150.0 / max(smokeSize, 0.001));
+    majorAxis *= smokeKeep;
+    minorAxis *= smokeKeep;
   } else if (uShowSmokeSolo > 0.5) {
     vColor.a = 0.0;
   }
