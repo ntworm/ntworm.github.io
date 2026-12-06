@@ -68,6 +68,7 @@ import { createGaussianAutopilot, damp, gaussianFocusPoint, gaussianFocusProximi
 import { createPausableFrameLoop } from '../scripts/gaussian-frame-loop.mjs';
 import { createGaussianLodController } from '../scripts/gaussian-lod-controller.mjs';
 import { calculateParticleBounds, createGaussianLightAutopilot, createGaussianParticleAutopilot, createGaussianParticleUniformController, createGaussianWorldTransition, gaussianParticleProfile, installGaussianParticleShaderPatch } from '../scripts/gaussian-particle-effects.mjs';
+import { calculateShowFocus, createGaussianShowAutopilot, createGaussianShowUniformController } from '../scripts/gaussian-show-effects.mjs';
 import { shouldDelayHeavyMedia, shouldLoadHeavyMediaForIntent, shouldUseGaussianWebGL } from '../scripts/heavy-media-policy.mjs';
 
 type SplatEntry = { src: string; preview: string; poster: string; label: string };
@@ -124,6 +125,9 @@ declare global {
       createGaussianParticleAutopilot: typeof createGaussianParticleAutopilot;
       createGaussianParticleUniformController: typeof createGaussianParticleUniformController;
       createGaussianWorldTransition: typeof createGaussianWorldTransition;
+      calculateShowFocus: typeof calculateShowFocus;
+      createGaussianShowAutopilot: typeof createGaussianShowAutopilot;
+      createGaussianShowUniformController: typeof createGaussianShowUniformController;
       gaussianParticleProfile: typeof gaussianParticleProfile;
       installGaussianParticleShaderPatch: typeof installGaussianParticleShaderPatch;
     };
@@ -138,7 +142,7 @@ declare global {
 const SPLAT_LIB = 'https://esm.sh/gsplat@1.2.9';
 window.__gsBgLifecycle = { createPausableFrameLoop };
 window.__gsBgMotion = { createGaussianAutopilot, damp, gaussianFocusPoint, gaussianFocusProximity, gaussianPointerLook, gaussianToggleHotspot, sampleGaussianCamera };
-window.__gsBgParticles = { calculateParticleBounds, createGaussianLightAutopilot, createGaussianParticleAutopilot, createGaussianParticleUniformController, createGaussianWorldTransition, gaussianParticleProfile, installGaussianParticleShaderPatch };
+window.__gsBgParticles = { calculateParticleBounds, createGaussianLightAutopilot, createGaussianParticleAutopilot, createGaussianParticleUniformController, createGaussianWorldTransition, calculateShowFocus, createGaussianShowAutopilot, createGaussianShowUniformController, gaussianParticleProfile, installGaussianParticleShaderPatch };
 
 async function loadSplatEngine(): Promise<void> {
   if (window.__gsBgStart) return;
@@ -320,6 +324,15 @@ async function loadSplatEngine(): Promise<void> {
     "  const lightAutopilot = particleShaderActive ? particles.createGaussianLightAutopilot(particleSeed ^ 0x51f15e, stage.dataset.placement) : null;",
     "  const particleController = particleShaderActive ? particles.createGaussianParticleUniformController(renderer, particleBounds) : null;",
     "  const worldTransition = particleShaderActive ? particles.createGaussianWorldTransition() : null;",
+    "  const showAutopilot = particleShaderActive ? particles.createGaussianShowAutopilot(particleSeed ^ 0x2f6a9d, stage.dataset.placement, { focus: particles.calculateShowFocus(splatObject && splatObject.data.positions, particleBounds) }) : null;",
+    "  const showController = particleShaderActive ? particles.createGaussianShowUniformController(renderer) : null;",
+    "  let lastShowFrame = null;",
+    "  const showForced = new URLSearchParams(window.location.search).get('gsshow');",
+    "  if (showAutopilot && showForced) showAutopilot.force(showForced);",
+    "  if (showAutopilot) { window.__gsShows = window.__gsShows || []; window.__gsShows.push({ placement: stage.dataset.placement, force: (name) => showAutopilot.force(name), frame: () => lastShowFrame }); }",
+    "  const showSpan = particleBounds ? Math.hypot(particleBounds.max[0] - particleBounds.min[0], particleBounds.max[1] - particleBounds.min[1], particleBounds.max[2] - particleBounds.min[2]) : 2;",
+    "  const showFocus = showAutopilot ? particles.calculateShowFocus(splatObject && splatObject.data.positions, particleBounds) : null;",
+    "  const showDepthReach = showFocus && particleBounds ? Math.max(0.4, 2.2 * ((showFocus.spread[0] + showFocus.spread[1] + showFocus.spread[2]) / 3) * ((particleBounds.max[0] - particleBounds.min[0] + particleBounds.max[1] - particleBounds.min[1] + particleBounds.max[2] - particleBounds.min[2]) / 6)) : 1;",
     "  let worldReveal = 0;",
     "  let worldRevealTarget = 0;",
     "  const onWorldToggle = (event) => {",
@@ -415,9 +428,19 @@ async function loadSplatEngine(): Promise<void> {
     "      worldReveal = transitionFrame.progress;",
     "      const particleFrame = particleAutopilot.sample(deltaSeconds);",
     "      const lightFrame = lightAutopilot.sample(deltaSeconds);",
+    "      const showFrame = showController && showController.active && showAutopilot ? showAutopilot.sample(deltaSeconds) : null;",
+    "      const occupied = showFrame ? (showForced ? 1 : showFrame.occupied) : 0;",
+    "      const keep = 1 - occupied;",
+    "      const plain = (value, rest) => rest + (value - rest) * keep;",
     "      particleController.update({",
     "        ...particleFrame,",
+    "        scanStrength: particleFrame.scanStrength * keep,",
     "        ...lightFrame,",
+    "        lightIntensity: lightFrame.lightIntensity * keep,",
+    "        ambient: plain(lightFrame.ambient, 0.92),",
+    "        chromatic: lightFrame.chromatic * keep,",
+    "        energyPulse: lightFrame.energyPulse * keep,",
+    "        lightRadius: plain(lightFrame.lightRadius, 1),",
     "        coreRadius: 1.5,",
     "        worldReveal: worldReveal,",
     "        transitionActivity: transitionFrame.activity,",
@@ -428,6 +451,11 @@ async function loadSplatEngine(): Promise<void> {
     "        nearStrength: 0.72,",
     "        displacement: particleProfile.displacement",
     "      });",
+    "      if (showFrame) {",
+    "        lastShowFrame = showFrame;",
+    "        const showReach = showDepthReach;",
+    "        showController.update(showFrame, { depthNear: Math.max(0, radius - showReach), depthFar: radius + showReach });",
+    "      }",
     "    }",
     "    renderer.render(scene, camera);",
     "  };",

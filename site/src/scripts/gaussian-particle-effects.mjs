@@ -1,3 +1,10 @@
+import {
+  SHOW_GLSL_COLOR,
+  SHOW_GLSL_DECLARATIONS,
+  SHOW_GLSL_POSITION,
+  SHOW_GLSL_VIEW,
+} from './gaussian-show-shader.mjs';
+
 const AXES = Object.freeze([
   Object.freeze([1, 0, 0]),
   Object.freeze([0, 1, 0]),
@@ -427,12 +434,12 @@ uniform float uParticleEnergyPulse;
 float particleHash(float value) {
   return fract(sin(value * 12.9898 + 78.233) * 43758.5453);
 }
-
+${SHOW_GLSL_DECLARATIONS}
 `;
 
   let next = source.replace(mainMarker, `${declarations}void main () {`);
-  next = next.replace(cameraMarker, `vec3 particleLocalPos = uintBitsToFloat(cen.xyz);
-  vec4 cam = viewTransform * vec4(particleLocalPos, 1);
+  next = next.replace(cameraMarker, `vec3 particleLocalPos = uintBitsToFloat(cen.xyz);${SHOW_GLSL_POSITION}
+  vec4 cam = viewTransform * vec4(particleLocalPos + showGlitchOffset, 1);
   vec3 particleSpan = max(uParticleBoundsMax - uParticleBoundsMin, vec3(0.0001));
   vec3 particleNormalized = ((particleLocalPos - uParticleBoundsMin) / particleSpan) * 2.0 - 1.0;
   float particleSeed = particleHash(float(index) + 19.17);
@@ -558,6 +565,7 @@ float particleHash(float value) {
   cam.xyz += particleDrift * uParticleDisplacement * (
     particleErodeEdge * (0.4 + particleScanEnergy) + particleTransitionDrift
   );
+${SHOW_GLSL_VIEW}
   vec4 pos2d = projection * cam;`);
   next = next.replace(colorMarker, `vColor = colorTransform * color;
   vColor.a *= 1.0 - particleErode;
@@ -593,6 +601,7 @@ float particleHash(float value) {
   vColor.rgb *= 1.0 + uParticlePulse * 0.08 + particleFringe * 0.16 + particleWorldDust * 0.1;
   vColor.rgb += particleFringe * particlePalette * vec3(0.045, 0.025, 0.065);
   vColor.rgb += particleWorldDust * particlePalette * 0.032;
+${SHOW_GLSL_COLOR}
   float particleLightCeiling = max(vColor.r, max(vColor.g, vColor.b));
   float particleToneCompress = 1.0 + max(0.0, particleLightCeiling - 0.82) * 0.42;
   vColor.rgb /= particleToneCompress;`);

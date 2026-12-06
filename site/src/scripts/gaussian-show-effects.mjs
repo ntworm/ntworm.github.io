@@ -1,0 +1,332 @@
+// Effects of the INTER:AKT panel (fixed light, directional lights, glitch,
+// fog, depth zones) ported to the portfolio's gsplat renderer. They run one at
+// a time, in a loop, on top of the existing camera and particle autopilots.
+//
+// Everything works in the same normalised space as the particle effects: the
+// bounds of the capture mapped to [-1, 1]. The effects only change the colour
+// and the position of the splats the capture already has, as in the panel.
+// The GLSL lives in gaussian-show-shader.mjs.
+
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+const ease = (value) => value * value * (3 - 2 * value);
+
+function createRandom(seed) {
+  let state = seed >>> 0;
+  return () => {
+    state += 0x6d2b79f5;
+    let value = state;
+    value = Math.imul(value ^ (value >>> 15), value | 1);
+    value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
+    return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function normalize(vector) {
+  const length = Math.hypot(vector[0], vector[1], vector[2]) || 1;
+  return [vector[0] / length, vector[1] / length, vector[2] / length];
+}
+
+const FALLBACK_FOCUS = Object.freeze({ center: [0, 0, 0], spread: [0.4, 0.4, 0.4] });
+
+/** Samples the points of the capture in the normalised space of the bounds. */
+function sampleNormalized(positions, bounds) {
+  const length = Math.floor((positions?.length ?? 0) / 3) * 3;
+  const stride = Math.max(1, Math.floor(length / 3 / 4000)) * 3;
+  const samples = [[], [], []];
+  for (let index = 0; index < length; index += stride) {
+    for (let axis = 0; axis < 3; axis += 1) {
+      const value = positions[index + axis];
+      if (!Number.isFinite(value)) continue;
+      const span = Math.max(bounds.max[axis] - bounds.min[axis], 0.0001);
+      samples[axis].push(((value - bounds.min[axis]) / span) * 2 - 1);
+    }
+  }
+  return samples;
+}
+
+const FOCUS_BINS = 14;
+
+function neighbourhood(counts, sums, x, y, z) {
+  let score = 0;
+  const total = [0, 0, 0];
+  for (let dx = -1; dx <= 1; dx += 1) for (let dy = -1; dy <= 1; dy += 1) for (let dz = -1; dz <= 1; dz += 1) {
+    const key = ((x + dx) * FOCUS_BINS + (y + dy)) * FOCUS_BINS + (z + dz);
+    score += counts[key];
+    for (let axis = 0; axis < 3; axis += 1) total[axis] += sums[key * 3 + axis];
+  }
+  return { score, point: total.map((value) => (score > 0 ? value / score : 0)) };
+}
+
+/** The densest cell of a coarse grid, with its neighbours: where the subject is. */
+function densestPoint(samples) {
+  const counts = new Float32Array(FOCUS_BINS ** 3);
+  const sums = new Float32Array(FOCUS_BINS ** 3 * 3);
+  const cellOf = (value) => clamp(Math.floor(((value ?? 0) + 1) / 2 * FOCUS_BINS), 0, FOCUS_BINS - 1);
+  for (let index = 0; index < samples[0].length; index += 1) {
+    const key = (cellOf(samples[0][index]) * FOCUS_BINS + cellOf(samples[1][index])) * FOCUS_BINS + cellOf(samples[2][index]);
+    counts[key] += 1;
+    for (let axis = 0; axis < 3; axis += 1) sums[key * 3 + axis] += samples[axis][index] ?? 0;
+  }
+  let best = { score: 0, point: [0, 0, 0] };
+  const inner = FOCUS_BINS - 1;
+  for (let x = 1; x < inner; x += 1) for (let y = 1; y < inner; y += 1) for (let z = 1; z < inner; z += 1) {
+    const around = neighbourhood(counts, sums, x, y, z);
+    if (around.score > best.score) best = around;
+  }
+  return best.point;
+}
+
+/** Half the distance between the quartiles of one axis, kept in a usable range. */
+function quartileSpread(list) {
+  const sorted = [...list].sort((a, b) => a - b);
+  const at = (fraction) => sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * fraction))];
+  return clamp((at(0.75) - at(0.25)) / 2, 0.08, 0.7);
+}
+
+/**
+ * Where the capture really is, in the normalised space of the bounds: the
+ * densest point and the spread of its points. Floaters far from the subject
+ * stretch the bounds, so effects placed from the bounds alone would land in
+ * empty air.
+ */
+export function calculateShowFocus(positions, bounds) {
+  if (!bounds || (positions?.length ?? 0) < 30) return { ...FALLBACK_FOCUS };
+  const samples = sampleNormalized(positions, bounds);
+  if (samples.some((list) => list.length < 10)) return { ...FALLBACK_FOCUS };
+  return { center: densestPoint(samples), spread: samples.map(quartileSpread) };
+}
+
+export const SHOW_EFFECT_ORDER = Object.freeze(['fixed', 'spots', 'glitch', 'fog', 'zones']);
+
+const SEGMENT_SECONDS = Object.freeze({ fixed: 12, spots: 16, glitch: 12, fog: 15, zones: 13 });
+const FADE_SECONDS = Object.freeze({ fixed: 2.4, spots: 2.4, glitch: 0.9, fog: 3.2, zones: 2.2 });
+// The rest is long enough for the older effects (dissolve, tint, zoom) to play alone.
+const REST_SECONDS = 14;
+const START_DELAY_SECONDS = 3;
+
+const ZONE_TINTS = Object.freeze([[0.2, 0.85, 1], [1, 0.62, 0.12], [1, 0.18, 0.62]]);
+const FOG_COLORS = Object.freeze([[0.2, 0.34, 1], [0.55, 0.22, 0.95], [0.1, 0.8, 0.75]]);
+const SPOT_RIGS = Object.freeze([
+  { x: -1.7, z: 0.6, speed: 0.55, col: [1, 0.55, 0.12] },
+  { x: 0.1, z: -1.9, speed: -0.42, col: [0.1, 0.35, 1] },
+  { x: 1.7, z: 0.8, speed: 0.36, col: [0.55, 0.18, 1] },
+]);
+
+function emptyFrame() {
+  return {
+    effect: 'none',
+    occupied: 0,
+    dim: 0,
+    fixedAmt: 0, fixedPos: [0, 0, 0], fixedCol: [1, 0.8, 0.55], fixedRadius: 0.8,
+    spotAmt: 0, spotCone: 0.9,
+    spotPosA: [0, 0, 0], spotPosB: [0, 0, 0], spotPosC: [0, 0, 0],
+    spotDirA: [0, 1, 0], spotDirB: [0, 1, 0], spotDirC: [0, 1, 0],
+    spotColA: [1, 0.7, 0.3], spotColB: [0.3, 0.7, 1], spotColC: [1, 0.3, 0.8],
+    glitchAmt: 0, glitchTime: 0, glitchKind: 0, glitchSeed: 0,
+    fogAmt: 0, fogCenter: [0, 0, 0], fogRadius: 0.7, fogCol: [0.2, 0.34, 1],
+    zoneAmt: 0, zoneBand: 0, zoneTint: [0.2, 0.85, 1],
+    zoneLimit: 0,
+    focusCenter: [0, 0, 0], focusSpread: [0.4, 0.4, 0.4],
+  };
+}
+
+const envelope = (effect, time) => {
+  const fade = FADE_SECONDS[effect];
+  return ease(clamp(time / fade, 0, 1)) * ease(clamp((SEGMENT_SECONDS[effect] - time) / fade, 0, 1));
+};
+
+/** Fills the frame of one effect. `scene` holds the focus, `up` and the state drawn when it began. */
+const EFFECT_FRAMES = Object.freeze({
+  fixed(frame, amount, time, scene) {
+    frame.fixedAmt = amount;
+    frame.fixedPos = [...scene.state.fixedPos];
+    frame.fixedCol = [1, 0.62, 0.2];
+    frame.fixedRadius = Math.max(0.3, scene.focus.spread[0] * 1.9) + Math.sin(time * 0.4 + scene.state.phase) * 0.02;
+    frame.dim = 0.62 * amount;
+  },
+  spots(frame, amount, time, scene) {
+    frame.spotAmt = amount * (0.82 + 0.18 * Math.sin(time * 2.4));
+    frame.spotCone = 0.965;
+    SPOT_RIGS.forEach((rig, rigIndex) => {
+      const key = ['A', 'B', 'C'][rigIndex];
+      const position = scene.at([rig.x, scene.up * 2.6, rig.z]);
+      const sweep = time * rig.speed + scene.state.phase + rigIndex * 2.1;
+      const aim = scene.at([0.9 * Math.sin(sweep), -scene.up * 0.4, 0.9 * Math.sin(sweep * 0.5 + 1.3)]);
+      frame[`spotPos${key}`] = position;
+      frame[`spotDir${key}`] = normalize(aim.map((value, axis) => value - position[axis]));
+      frame[`spotCol${key}`] = [...rig.col];
+    });
+    frame.dim = 0.68 * amount;
+  },
+  glitch(frame, amount, time, scene) {
+    frame.glitchAmt = amount;
+    frame.glitchTime = time;
+    frame.glitchKind = scene.state.glitchKind;
+    frame.glitchSeed = (scene.state.phase * 10) % 97;
+  },
+  fog(frame, amount, time, scene) {
+    const { phase, fogColorIndex, fogZone } = scene.state;
+    frame.fogAmt = amount;
+    frame.fogCol = [...FOG_COLORS[fogColorIndex]];
+    frame.fogCenter = scene.at([
+      1.1 * Math.sin(time * 0.31 + phase),
+      scene.up * (0.3 + 0.3 * Math.sin(time * 0.23 + phase * 0.7)),
+      1.0 * Math.cos(time * 0.27 + phase),
+    ]);
+    frame.fogRadius = clamp(scene.focus.spread[0] * 2.4, 0.35, 0.65);
+    frame.zoneLimit = fogZone;
+    frame.dim = 0.25 * amount;
+  },
+  zones(frame, amount, time, scene) {
+    frame.zoneAmt = amount;
+    frame.zoneBand = 1.18 - clamp(time / SEGMENT_SECONDS.zones, 0, 1) * 1.4;
+    frame.zoneTint = [...ZONE_TINTS[scene.state.tintIndex % ZONE_TINTS.length]];
+    frame.dim = 0.4 * amount;
+  },
+});
+
+/** What is drawn once, when an effect begins. */
+const EFFECT_STARTS = Object.freeze({
+  fixed(state, random, scene) {
+    state.fixedPos = scene.at([-0.4 + random() * 0.8, scene.up * (0.2 + random() * 0.3), -0.4 + random() * 0.8]);
+  },
+  fog(state, random) {
+    state.fogColorIndex = (state.fogColorIndex + 1) % FOG_COLORS.length;
+    state.fogZone = [0, 2][Math.floor(random() * 2)];
+  },
+  glitch(state) {
+    state.glitchKind = 1 - state.glitchKind;
+  },
+  zones(state) {
+    state.tintIndex += 1;
+  },
+});
+
+/**
+ * Seeded loop of effects. `sample(delta)` returns the uniforms of the current
+ * frame; exactly one effect is on at a time, with a rest between two of them.
+ * `up` is the sign of the vertical axis of the capture in its own space.
+ */
+export function createGaussianShowAutopilot(seed = 1, placement = 'hero-right', { up = -1, focus = FALLBACK_FOCUS } = {}) {
+  const random = createRandom(seed);
+  const rotate = placement === 'section-left' ? 2 : 0;
+  const order = SHOW_EFFECT_ORDER.map((_, index) => SHOW_EFFECT_ORDER[(index + rotate) % SHOW_EFFECT_ORDER.length]);
+  const scene = {
+    up,
+    focus,
+    at: (offset) => offset.map((value, axis) => focus.center[axis] + value * focus.spread[axis]),
+    state: {
+      phase: random() * Math.PI * 2, fixedPos: [0, 0, 0], fogZone: 0, tintIndex: 0,
+      fogColorIndex: Math.floor(random() * FOG_COLORS.length), glitchKind: random() < 0.5 ? 0 : 1,
+    },
+  };
+  const loop = { index: 0, mode: 'start', elapsed: 0, forced: null };
+
+  const begin = (effect) => {
+    scene.state.phase = random() * Math.PI * 2;
+    EFFECT_STARTS[effect]?.(scene.state, random, scene);
+    loop.mode = 'active';
+    loop.elapsed = 0;
+  };
+
+  const frameFor = (effect, time) => {
+    const frame = emptyFrame();
+    const amount = envelope(effect, time);
+    frame.effect = effect;
+    frame.occupied = amount;
+    frame.focusCenter = [...focus.center];
+    frame.focusSpread = [...focus.spread];
+    EFFECT_FRAMES[effect](frame, amount, time, scene);
+    return frame;
+  };
+
+  const advance = () => {
+    const waited = { start: START_DELAY_SECONDS, rest: REST_SECONDS }[loop.mode];
+    if (waited !== undefined && loop.elapsed >= waited) begin(order[loop.index]);
+    else if (loop.mode === 'active' && loop.elapsed >= SEGMENT_SECONDS[order[loop.index]]) {
+      loop.index = (loop.index + 1) % order.length;
+      loop.mode = 'rest';
+      loop.elapsed = 0;
+    }
+  };
+
+  return {
+    force(effect) {
+      loop.forced = SHOW_EFFECT_ORDER.includes(effect) ? effect : null;
+      if (loop.forced) begin(loop.forced);
+    },
+    sample(deltaSeconds = 0) {
+      loop.elapsed += clamp(Number.isFinite(deltaSeconds) ? deltaSeconds : 0, 0, 0.25);
+      if (loop.forced) {
+        if (loop.elapsed >= SEGMENT_SECONDS[loop.forced]) begin(loop.forced);
+        return frameFor(loop.forced, loop.elapsed);
+      }
+      advance();
+      return loop.mode === 'active' ? frameFor(order[loop.index], loop.elapsed) : emptyFrame();
+    },
+  };
+}
+
+// [uniform, key of the frame, kind (1 float, 3 vec3), default, [min, max]]
+const SHOW_UNIFORM_TABLE = Object.freeze([
+  ['uShowDim', 'dim', 1, 0, [0, 0.85]],
+  ['uShowZoneLimit', 'zoneLimit', 1, 0],
+  ['uShowFocusCenter', 'focusCenter', 3, [0, 0, 0]],
+  ['uShowFocusSpread', 'focusSpread', 3, [0.4, 0.4, 0.4]],
+  ['uShowFixedAmt', 'fixedAmt', 1, 0, [0, 1]],
+  ['uShowFixedPos', 'fixedPos', 3, [0, 0, 0]],
+  ['uShowFixedCol', 'fixedCol', 3, [1, 0.8, 0.55]],
+  ['uShowFixedRadius', 'fixedRadius', 1, 0.8, [0.2, 1.5]],
+  ['uShowSpotAmt', 'spotAmt', 1, 0, [0, 1]],
+  ['uShowSpotCone', 'spotCone', 1, 0.9, [0.5, 0.99]],
+  ...['A', 'B', 'C'].flatMap((key) => [
+    [`uShowSpotPos${key}`, `spotPos${key}`, 3, [0, 0, 0]],
+    [`uShowSpotDir${key}`, `spotDir${key}`, 3, [0, 1, 0]],
+    [`uShowSpotCol${key}`, `spotCol${key}`, 3, [1, 1, 1]],
+  ]),
+  ['uShowGlitchAmt', 'glitchAmt', 1, 0, [0, 1]],
+  ['uShowGlitchTime', 'glitchTime', 1, 0, [0, Infinity]],
+  ['uShowGlitchKind', 'glitchKind', 1, 0],
+  ['uShowGlitchSeed', 'glitchSeed', 1, 0],
+  ['uShowFogAmt', 'fogAmt', 1, 0, [0, 1]],
+  ['uShowFogCenter', 'fogCenter', 3, [0, 0, 0]],
+  ['uShowFogRadius', 'fogRadius', 1, 0.7, [0.2, 1.5]],
+  ['uShowFogCol', 'fogCol', 3, [0.2, 0.34, 1]],
+  ['uShowZoneAmt', 'zoneAmt', 1, 0, [0, 1]],
+  ['uShowZoneBand', 'zoneBand', 1, 0],
+  ['uShowZoneTint', 'zoneTint', 3, [0.2, 0.85, 1]],
+]);
+
+export const SHOW_UNIFORMS = Object.freeze([
+  'uShowDepthRange',
+  ...SHOW_UNIFORM_TABLE.map(([name]) => name),
+]);
+
+/**
+ * Writes the show uniforms of the frame. A uniform the compiler dropped is
+ * skipped, so one unused effect never turns the others off.
+ */
+export function createGaussianShowUniformController(renderer) {
+  const gl = renderer?.gl;
+  const program = renderer?.renderProgram?.program;
+  if (!gl || !program) return { active: false, update() {} };
+
+  const locations = Object.fromEntries(SHOW_UNIFORMS.map((name) => [name, gl.getUniformLocation(program, name)]));
+  if (!SHOW_UNIFORMS.some((name) => locations[name] !== null)) return { active: false, update() {} };
+
+  const write = ([name, key, kind, fallback, range], values) => {
+    if (locations[name] === null) return;
+    const value = values[key] ?? fallback;
+    if (kind === 3) gl.uniform3fv(locations[name], new Float32Array(value));
+    else gl.uniform1f(locations[name], range ? clamp(value, range[0], range[1]) : value);
+  };
+
+  return {
+    active: true,
+    update(values = {}, { depthNear = 0, depthFar = 1 } = {}) {
+      gl.useProgram(program);
+      if (locations.uShowDepthRange !== null) gl.uniform2fv(locations.uShowDepthRange, new Float32Array([depthNear, depthFar]));
+      for (const entry of SHOW_UNIFORM_TABLE) write(entry, values);
+    },
+  };
+}
