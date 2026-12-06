@@ -824,6 +824,25 @@ document.addEventListener('astro:before-swap', cleanupGaussianBackgrounds);
 
   .gs-bg--poster::before { opacity: 0.34; }
 
+  /* Behind a live scene the continuation is only a blur of colour, never the
+     still frame of the capture: a still image read as a fixed picture behind
+     the moving one. Phones (poster-only) keep the frame, it is their scene. */
+  .gs-bg:not([data-gs-state="poster-only"])::before {
+    background-image:
+      radial-gradient(38% 46% at 70% 58%, rgba(96, 52, 190, 0.85), transparent 72%),
+      radial-gradient(30% 38% at 84% 30%, rgba(40, 72, 200, 0.7), transparent 70%),
+      radial-gradient(34% 30% at 58% 86%, rgba(150, 40, 96, 0.55), transparent 72%);
+    background-size: 100% 100%;
+    filter: blur(48px) saturate(1);
+  }
+
+  .gs-bg[data-placement="section-left"]:not([data-gs-state="poster-only"])::before {
+    background-image:
+      radial-gradient(38% 46% at 30% 58%, rgba(96, 52, 190, 0.85), transparent 72%),
+      radial-gradient(30% 38% at 16% 30%, rgba(40, 72, 200, 0.7), transparent 70%),
+      radial-gradient(34% 30% at 42% 86%, rgba(150, 40, 96, 0.55), transparent 72%);
+  }
+
   /* Contained mode scrolls with its section, but deliberately overscans it.
      The extra vertical area plus the outer mask prevents the renderer's box
      from ever becoming a visible top/bottom edge during the transition. */

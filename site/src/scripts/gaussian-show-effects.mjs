@@ -259,6 +259,38 @@ function backgroundFrame(frame, time, scene) {
   return frame;
 }
 
+/** The frame of one effect at its own time. */
+function effectFrame(effect, time, scene) {
+  const frame = emptyFrame();
+  const amount = envelope(effect, time);
+  frame.effect = effect;
+  frame.occupied = amount;
+  frame.focusCenter = [...scene.focus.center];
+  frame.focusSpread = [...scene.focus.spread];
+  EFFECT_FRAMES[effect](frame, amount, time, scene);
+  return frame;
+}
+
+// Every effect at once, each on its own clock (?gsshow=all), to judge the mix.
+function allEffectsFrame(clock, scene) {
+  const frame = emptyFrame();
+  let dim = 0;
+  let occupied = 0;
+  SHOW_EFFECT_ORDER.forEach((effect, index) => {
+    const time = (clock + index * 5.3) % SEGMENT_SECONDS[effect];
+    const amount = envelope(effect, time);
+    EFFECT_FRAMES[effect](frame, amount, time, scene);
+    dim = Math.max(dim, frame.dim);
+    occupied = Math.max(occupied, amount);
+  });
+  frame.effect = 'all';
+  frame.dim = dim;
+  frame.occupied = occupied;
+  frame.focusCenter = [...scene.focus.center];
+  frame.focusSpread = [...scene.focus.spread];
+  return frame;
+}
+
 /**
  * Seeded loop of effects. `sample(delta)` returns the uniforms of the current
  * frame; exactly one effect is on at a time, with a rest between two of them.
@@ -286,17 +318,6 @@ export function createGaussianShowAutopilot(seed = 1, placement = 'hero-right', 
     loop.elapsed = 0;
   };
 
-  const frameFor = (effect, time) => {
-    const frame = emptyFrame();
-    const amount = envelope(effect, time);
-    frame.effect = effect;
-    frame.occupied = amount;
-    frame.focusCenter = [...focus.center];
-    frame.focusSpread = [...focus.spread];
-    EFFECT_FRAMES[effect](frame, amount, time, scene);
-    return frame;
-  };
-
   const advance = () => {
     const waited = { start: START_DELAY_SECONDS, rest: REST_SECONDS }[loop.mode];
     if (waited !== undefined && loop.elapsed >= waited) begin(order[loop.index]);
@@ -309,17 +330,18 @@ export function createGaussianShowAutopilot(seed = 1, placement = 'hero-right', 
 
   return {
     force(effect) {
-      loop.forced = SHOW_EFFECT_ORDER.includes(effect) ? effect : null;
-      if (loop.forced) begin(loop.forced);
+      loop.forced = SHOW_EFFECT_ORDER.includes(effect) || effect === 'all' ? effect : null;
+      (loop.forced === 'all' ? SHOW_EFFECT_ORDER : [loop.forced]).forEach((name) => name && begin(name));
     },
     sample(deltaSeconds = 0) {
       const delta = clamp(Number.isFinite(deltaSeconds) ? deltaSeconds : 0, 0, 0.25);
       loop.elapsed += delta;
       clock += delta;
+      if (loop.forced === 'all') return backgroundFrame(allEffectsFrame(clock, scene), clock, scene);
       if (loop.forced && loop.elapsed >= SEGMENT_SECONDS[loop.forced]) begin(loop.forced);
       if (!loop.forced) advance();
       const effect = loop.forced ?? (loop.mode === 'active' ? order[loop.index] : null);
-      const frame = effect ? frameFor(effect, loop.elapsed) : emptyFrame();
+      const frame = effect ? effectFrame(effect, loop.elapsed, scene) : emptyFrame();
       return backgroundFrame(frame, clock, scene);
     },
   };
