@@ -109,9 +109,9 @@ const FOG_COLORS = Object.freeze([[0.2, 0.34, 1], [0.55, 0.22, 0.95], [0.1, 0.8,
 // Three lamps hung above the subject, far apart, each with its colour. They
 // take turns: one fades in, holds, fades out while the next one comes in.
 const SPOT_RIGS = Object.freeze([
-  { x: -1.0, z: 0.5, speed: 0.09, col: [0.12, 0.32, 1], aimX: -0.6, start: 1 },
-  { x: 0.9, z: -0.7, speed: -0.08, col: [0.55, 0.16, 1], aimX: 0.5, start: 12 },
-  { x: 0.1, z: 1.0, speed: 0.07, col: [1, 0.14, 0.3], aimX: 0.1, start: 23 },
+  { x: -1.0, z: 0.5, speed: 0.09, col: [0.12, 0.32, 1], start: 1 },
+  { x: 0.9, z: -0.7, speed: -0.08, col: [0.55, 0.16, 1], start: 12 },
+  { x: 0.1, z: 1.0, speed: 0.07, col: [1, 0.14, 0.3], start: 23 },
 ]);
 const SPOT_TURN = Object.freeze({ length: 13, fade: 3.5 });
 
@@ -162,12 +162,13 @@ const EFFECT_FRAMES = Object.freeze({
     SPOT_RIGS.forEach((rig, rigIndex) => {
       const key = ['A', 'B', 'C'][rigIndex];
       const position = scene.at([rig.x, scene.up * 2.7, rig.z]);
-      // A slow sweep of the head, never a jump: two slow sines on each axis.
+      // Every lamp aims at the subject; the head only circles it slowly, so
+      // the beam never leaves the people. Two slow sines, never a jump.
       const sweep = time * rig.speed + scene.state.phase + rigIndex * 2.1;
       const aim = scene.at([
-        rig.aimX + 0.55 * Math.sin(sweep) + 0.2 * Math.sin(sweep * 2.3 + rigIndex),
-        -scene.up * (0.5 + 0.3 * Math.sin(sweep * 1.3)),
-        0.8 * Math.sin(sweep * 0.6 + 1.3) + 0.25 * Math.cos(sweep * 1.7),
+        0.22 * Math.sin(sweep) + 0.06 * Math.sin(sweep * 2.3 + rigIndex),
+        -scene.up * (0.1 + 0.08 * Math.sin(sweep * 1.3)),
+        0.22 * Math.cos(sweep * 0.8 + 1.3) + 0.06 * Math.cos(sweep * 1.7),
       ]);
       frame[`spotPos${key}`] = position;
       frame[`spotDir${key}`] = normalize(aim.map((value, axis) => value - position[axis]));
@@ -189,9 +190,9 @@ const EFFECT_FRAMES = Object.freeze({
     frame.fogAmt = amount;
     frame.fogCol = [...FOG_COLORS[fogColorIndex]];
     frame.fogCenter = scene.at([
-      1.1 * Math.sin(time * 0.31 + phase),
-      scene.up * (0.3 + 0.3 * Math.sin(time * 0.23 + phase * 0.7)),
-      1.0 * Math.cos(time * 0.27 + phase),
+      0.4 * Math.sin(time * 0.31 + phase),
+      scene.up * (0.15 + 0.15 * Math.sin(time * 0.23 + phase * 0.7)),
+      0.4 * Math.cos(time * 0.27 + phase),
     ]);
     frame.fogRadius = clamp(scene.focus.spread[0] * 2.4, 0.35, 0.65);
     frame.zoneLimit = fogZone;
@@ -224,7 +225,7 @@ const EFFECT_FRAMES = Object.freeze({
 /** What is drawn once, when an effect begins. */
 const EFFECT_STARTS = Object.freeze({
   fixed(state, random, scene) {
-    state.fixedPos = scene.at([-0.4 + random() * 0.8, scene.up * (0.2 + random() * 0.3), -0.4 + random() * 0.8]);
+    state.fixedPos = scene.at([-0.15 + random() * 0.3, scene.up * (0.2 + random() * 0.2), -0.15 + random() * 0.3]);
   },
   fog(state, random) {
     state.fogColorIndex = (state.fogColorIndex + 1) % FOG_COLORS.length;
@@ -241,7 +242,7 @@ const EFFECT_STARTS = Object.freeze({
 /** The background layer never stops: sparks, a slow wave, a sweeping beam and a faint glitch. */
 function backgroundFrame(frame, time, scene) {
   const position = scene.at([2.2 * Math.sin(time * 0.13) + 0.6 * Math.sin(time * 0.41), scene.up * 2.8, -1.2 * Math.cos(time * 0.11)]);
-  const aim = scene.at([1.2 * Math.sin(time * 0.29 + 1) + 0.4 * Math.sin(time * 0.73), -scene.up * 0.3, 1.2 * Math.cos(time * 0.21) + 0.3 * Math.cos(time * 0.57)]);
+  const aim = scene.at([0.3 * Math.sin(time * 0.29 + 1) + 0.08 * Math.sin(time * 0.73), -scene.up * 0.1, 0.3 * Math.cos(time * 0.21) + 0.08 * Math.cos(time * 0.57)]);
   // Every 23 s the front zone opens for a moment, with its own short envelope.
   const pulse = time % 23;
   frame.frontAllow = pulse < 1.8 ? Math.sin((Math.PI * pulse) / 1.8) ** 2 * 0.85 : 0;
