@@ -55,6 +55,12 @@ uniform float uShowSmokeSpacing;
 uniform vec3 uShowEye;
 uniform float uShowUp;
 uniform float uShowSmokeSolo;
+uniform float uShowRingAmt;
+uniform float uShowRingTime;
+uniform vec3 uShowRingCol;
+uniform float uShowDissolveAmt;
+uniform float uShowDissolveZone;
+uniform float uShowDustScale;
 
 // Lights work in the space of the bounds scaled back to the true proportions
 // of the capture (iso), so a cone stays round and narrow on every axis.
@@ -71,6 +77,18 @@ vec3 showSpot(vec3 point, vec3 origin, vec3 direction, vec3 color, vec3 iso) {
 // the fall of the distance and the Henyey-Greenstein phase (g = 0.35), so a
 // beam that comes toward the camera glows more, as at a show. A small halo
 // shows the lamp itself in the haze.
+// Rings of light that leave the centre of the subject one after the other
+// (ANEL of INTER:AKT): two pulses, each fading as it grows.
+float showRing(float distanceToCentre, float time) {
+  float total = 0.0;
+  for (int k = 0; k < 2; k++) {
+    float phase = fract(time * 0.11 + float(k) * 0.5);
+    float offset = (distanceToCentre - phase * 3.0) / 0.22;
+    total += exp(-offset * offset) * smoothstep(0.0, 0.08, phase) * (1.0 - phase);
+  }
+  return total;
+}
+
 vec3 showBeam(vec3 point, vec3 origin, vec3 direction, vec3 color, vec3 eye, float cone, vec3 iso) {
   vec3 toPoint = (point - origin) * iso;
   float distanceToPoint = max(length(toPoint), 0.001);
@@ -168,6 +186,9 @@ export const SHOW_GLSL_VIEW = `
     float showLinesC = 1.0 - smoothstep(0.05, 0.2, abs(showCoord - uShowLinePos + 2.3));
     showLineMask = clamp(showLinesA + showLinesB * 0.8 + showLinesC * 0.6, 0.0, 1.0) * uShowLineAmt * showGuard;
     cam.xyz += particleDrift * showLineMask * 0.05;
+    // The front of the line throws dust off and ripples what it crosses.
+    cam.xyz += particleDrift * showLineMask * step(0.6, particleSeed) * uShowDustScale * 0.3;
+    cam.y += sin(showCoord * 7.0 + uShowBgTime * 1.3) * showLineMask * uShowDustScale * 0.06;
   }
   float showExpandFront = 0.0;
   if (uShowExpandAmt > 0.001) {
@@ -175,6 +196,19 @@ export const SHOW_GLSL_VIEW = `
     float showExpandOffset = (showExpandDistance - uShowExpandR) / 0.22;
     showExpandFront = exp(-showExpandOffset * showExpandOffset) * uShowExpandAmt * showGuard;
     cam.xyz += particleDrift * showExpandFront * 0.07;
+    cam.xyz += particleDrift * showExpandFront * step(0.6, particleSeed) * uShowDustScale * 0.3;
+    cam.y += sin(showExpandDistance * 9.0 - uShowBgTime * 1.6) * showExpandFront * uShowDustScale * 0.05;
+  }
+  // ZONAS: the middle or the back ring around the subject dissolves into dust and comes back.
+  float showDissolve = 0.0;
+  if (uShowDissolveAmt > 0.001) {
+    float showRingDistance = length(showFocusUnit * vec3(1.0, 0.6, 1.0));
+    float showMiddleZone = smoothstep(1.1, 1.4, showRingDistance) * (1.0 - smoothstep(2.3, 2.6, showRingDistance));
+    float showBackZone = smoothstep(2.3, 2.6, showRingDistance);
+    float showZone = uShowDissolveZone < 1.5 ? showMiddleZone : showBackZone;
+    showDissolve = smoothstep(particleSeed - 0.12, particleSeed + 0.12, uShowDissolveAmt * 1.15) * showZone * showGuard;
+    vec3 showRise = particleDrift + vec3(0.0, -0.6, 0.0);
+    cam.xyz += showRise * showDissolve * uShowDustScale * (0.5 + particleSeed);
   }
   // The smoke takes none of the displacements of the capture.
   if (showSmoke > 0.5) cam = viewTransform * vec4(particleLocalPos, 1.0);
@@ -188,7 +222,7 @@ export const SHOW_GLSL_COLOR = `
     float showFixedField = 1.0 - smoothstep(uShowFixedRadius * 0.2, uShowFixedRadius, length(particleNormalized - uShowFixedPos));
     vec3 showFixedMix = mix(uShowFixedCol2, uShowFixedCol, showFixedField);
     float showFixedRim = showFixedField * (1.0 - showFixedField) * 4.0;
-    showLight += (showFixedMix + vec3(1.0, 0.1, 0.12) * showFixedRim * 0.55) * showFixedField * uShowFixedAmt * 1.15;
+    showLight += (showFixedMix + vec3(1.0, 0.1, 0.12) * showFixedRim * 0.55) * showFixedField * uShowFixedAmt * 0.8;
   }
   if (uShowSpotAmt > 0.001) {
     showLight += (
@@ -204,7 +238,7 @@ export const SHOW_GLSL_COLOR = `
   }
   if (uShowZoneAmt > 0.001) {
     float showBand = 1.0 - smoothstep(0.07, 0.22, abs(showDepth - uShowZoneBand));
-    vColor.rgb = mix(vColor.rgb, particleBaseColor * uShowZoneTint * 1.9 + uShowZoneTint * 0.03, showBand * uShowZoneAmt);
+    vColor.rgb = mix(vColor.rgb, particleBaseColor * uShowZoneTint * 1.9 + uShowZoneTint * 0.03, showBand * uShowZoneAmt * 0.6);
   }
   vColor.rgb += (vec3(0.0, 0.04, 0.09) + particleBaseColor * 0.12) * showGlitchEnv * max(uShowGlitchAmt, 0.3);
   if (uShowGridAmt > 0.001) {
@@ -213,22 +247,26 @@ export const SHOW_GLSL_COLOR = `
     float showGridMask = clamp(showEdge.x * showEdge.y + showEdge.y * showEdge.z + showEdge.x * showEdge.z, 0.0, 1.0);
     vColor.rgb += vec3(0.35, 0.6, 1.0) * showGridMask * uShowGridAmt * (0.35 + dot(particleBaseColor, vec3(0.5)));
   }
-  vColor.rgb += mix(vec3(0.55, 0.25, 1.0), vec3(1.0, 0.18, 0.3), particleSeed) * showLineMask * (0.25 + dot(particleBaseColor, vec3(0.9))) * 1.6;
-  vColor.rgb += mix(vec3(0.2, 0.55, 1.0), vec3(0.8, 0.3, 1.0), particleSeed) * showExpandFront * (0.25 + dot(particleBaseColor, vec3(0.9))) * 1.7;
+  vColor.rgb += mix(vec3(0.55, 0.25, 1.0), vec3(1.0, 0.18, 0.3), particleSeed) * showLineMask * (0.2 + dot(particleBaseColor, vec3(0.7))) * 0.6;
+  vColor.rgb += mix(vec3(0.2, 0.55, 1.0), vec3(0.8, 0.3, 1.0), particleSeed) * showExpandFront * (0.2 + dot(particleBaseColor, vec3(0.7))) * 0.7;
   if (uShowBgAmt > 0.001) {
     float showSpark = step(0.982, particleHash(float(index) * 0.37 + 11.0));
-    float showTwinkle = pow(0.5 + 0.5 * sin(uShowBgTime * 2.1 + particleHash(float(index) + 5.0) * 40.0), 5.0);
+    float showTwinkle = pow(0.5 + 0.5 * sin(uShowBgTime * 0.6 + particleHash(float(index) + 5.0) * 40.0), 3.0);
     vec3 showSparkColor = mix(vec3(0.55, 0.3, 1.0), vec3(0.3, 0.6, 1.0), particleSeed);
-    vColor.rgb += (particleBaseColor * 1.1 + 0.05) * showSparkColor * showSpark * showTwinkle * uShowBgAmt * 1.4;
+    vColor.rgb += (particleBaseColor * 1.1 + 0.05) * showSparkColor * showSpark * showTwinkle * uShowBgAmt * 0.7;
     float showWaveD = length(particleNormalized - uShowFocusCenter);
     float showWavePhase = fract(uShowBgTime * 0.06);
     float showWaveOffset = (showWaveD - showWavePhase * 2.2) / 0.1;
     float showWave = exp(-showWaveOffset * showWaveOffset) * (1.0 - showWavePhase);
-    vColor.rgb += showSparkColor * (0.1 + particleBaseColor) * showWave * uShowBgAmt * 0.7;
+    vColor.rgb += showSparkColor * (0.1 + particleBaseColor) * showWave * uShowBgAmt * 0.35;
     float showRayAngle = dot(normalize((particleNormalized - uShowBgRayPos) * showIso), normalize(uShowBgRayDir * showIso));
     float showRay = smoothstep(0.985, 0.998, showRayAngle);
-    vColor.rgb += vec3(0.35, 0.45, 1.0) * (0.1 + particleBaseColor) * showRay * uShowBgAmt * 0.8;
+    vColor.rgb += vec3(0.35, 0.45, 1.0) * (0.1 + particleBaseColor) * showRay * uShowBgAmt * 0.4;
   }
+  float showRingLight = uShowRingAmt > 0.001 ? showRing(length(showFocusUnit * vec3(1.0, 0.6, 1.0)), uShowRingTime) * uShowRingAmt : 0.0;
+  vColor.rgb += uShowRingCol * (particleBaseColor * 1.3 + 0.03) * showRingLight * 0.8;
+  vColor.a *= 1.0 - showDissolve * 0.88;
+  vColor.rgb += mix(vec3(0.55, 0.3, 1.0), vec3(0.3, 0.6, 1.0), particleSeed) * showDissolve * (1.0 - showDissolve) * 0.5;
   if (showSmoke > 0.5) {
     // A point of smoke has no colour of its own: it shows the light it gathers.
     vec3 smokeEye = normalize((uShowEye - particleNormalized) * showIso);
@@ -238,6 +276,7 @@ export const SHOW_GLSL_COLOR = `
       smokeSum += showBeam(particleNormalized, uShowSpotPosB, uShowSpotDirB, uShowSpotColB * uShowSpotAmt, smokeEye, uShowSpotCone, showIso);
       smokeSum += showBeam(particleNormalized, uShowSpotPosC, uShowSpotDirC, uShowSpotColC * uShowSpotAmt, smokeEye, uShowSpotCone, showIso);
     }
+    smokeSum += uShowRingCol * showRingLight;
     // Rolls of smoke: low-frequency density that drifts slowly upward.
     vec3 smokeFlow = showFocusUnit * 0.55 + vec3(0.0, -uShowUp * uShowBgTime * 0.025, uShowBgTime * 0.015);
     float smokeNoise = (sin(dot(smokeFlow, vec3(2.1, 1.3, 1.7)))
@@ -248,7 +287,9 @@ export const SHOW_GLSL_COLOR = `
     float smokeEdge = (1.0 - smoothstep(0.7, 1.0, smokeRing))
       * smoothstep(-1.0, -0.5, smokeHeight) * (1.0 - smoothstep(2.4, 3.0, smokeHeight));
     float smokeNear = smoothstep(uShowSmokeNear * 0.5, uShowSmokeNear * 1.2, cam.z);
-    float smokeDensity = clamp(0.55 + smokeNoise * 0.6, 0.0, 1.0) * smokeEdge * smokeNear;
+    // Banks of haze roll across the subject: a wide, slow wave of density.
+    float smokeBank = 0.35 + 0.65 * smoothstep(-0.6, 0.8, sin(dot(showFocusUnit.xz, vec2(0.8, 0.5)) * 1.1 - uShowBgTime * 0.12));
+    float smokeDensity = clamp(0.55 + smokeNoise * 0.6, 0.0, 1.0) * smokeBank * smokeEdge * smokeNear;
     float smokePeak = max(smokeSum.r, max(smokeSum.g, smokeSum.b));
     float smokeLit = 1.0 - exp(-smokePeak);
     vec3 smokeTint = smokePeak > 0.0001 ? smokeSum / smokePeak : vec3(1.0);

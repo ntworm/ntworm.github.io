@@ -96,14 +96,16 @@ export function calculateShowFocus(positions, bounds) {
   return { center: densestPoint(samples), spread: samples.map(quartileSpread) };
 }
 
-export const SHOW_EFFECT_ORDER = Object.freeze(['fixed', 'spots', 'fog', 'zones', 'lines', 'expand']);
+export const SHOW_EFFECT_ORDER = Object.freeze(['fixed', 'spots', 'ring', 'fog', 'dissolve', 'zones', 'lines', 'expand']);
 
-const SEGMENT_SECONDS = Object.freeze({ fixed: 12, spots: 36, glitch: 14, fog: 15, zones: 13, grid: 12, lines: 14, expand: 13 });
-const FADE_SECONDS = Object.freeze({ fixed: 2.4, spots: 2.4, glitch: 3.5, fog: 3.2, zones: 2.2, grid: 2.4, lines: 2.2, expand: 2.2 });
-// The rest leaves the older effects (dissolve, tint, zoom) and the background layer alone for a moment.
-const REST_SECONDS = 5;
+const SEGMENT_SECONDS = Object.freeze({ ring: 16, dissolve: 18, fixed: 14, spots: 36, glitch: 14, fog: 15, zones: 13, grid: 12, lines: 14, expand: 13 });
+const FADE_SECONDS = Object.freeze({ ring: 2.4, dissolve: 2.4, fixed: 2.4, spots: 2.4, glitch: 3.5, fog: 3.2, zones: 2.2, grid: 2.4, lines: 2.2, expand: 2.2 });
+// The rest leaves the scene to breathe: only the haze, the background layer
+// and the older effects (at half force) run between two effects.
+const REST_SECONDS = 14;
 const START_DELAY_SECONDS = 3;
 
+const RING_COLORS = Object.freeze([[0.25, 0.4, 1], [0.6, 0.22, 1], [1, 0.2, 0.42]]);
 const ZONE_TINTS = Object.freeze([[0.2, 0.85, 1], [1, 0.62, 0.12], [1, 0.18, 0.62]]);
 const FOG_COLORS = Object.freeze([[0.2, 0.34, 1], [0.55, 0.22, 0.95], [0.1, 0.8, 0.75]]);
 // Three lamps hung above the subject, far apart, each with its colour. They
@@ -130,6 +132,7 @@ function emptyFrame() {
     zoneAmt: 0, zoneBand: 0, zoneTint: [0.2, 0.85, 1],
     zoneLimit: 0,
     fixedCol2: [0.1, 0.35, 1],
+    ringAmt: 0, ringTime: 0, ringCol: [0.3, 0.4, 1], dissolveAmt: 0, dissolveZone: 1,
     gridAmt: 0, lineAmt: 0, linePos: 0, lineDir: [1, 0, 0], expandAmt: 0, expandR: 0,
     bgAmt: 1, frontAllow: 0, bgTime: 0, bgRayPos: [0, 0, 0], bgRayDir: [0, 1, 0], bgRayCol: [0.3, 0.42, 1],
     smokeAmt: 1, smokeAmbient: 0.015,
@@ -150,11 +153,19 @@ const envelope = (effect, time) => {
 const EFFECT_FRAMES = Object.freeze({
   fixed(frame, amount, time, scene) {
     frame.fixedAmt = amount;
-    frame.fixedPos = [...scene.state.fixedPos];
+    // The point light walks from one side of the people to the other: it
+    // rests on a side for a while, then travels, never jumps.
+    const side = Math.sin((time * 2 * Math.PI) / 9 + scene.state.phase);
+    const walk = Math.sign(side) * Math.min(1, Math.abs(side) * 1.8);
+    frame.fixedPos = scene.at([
+      1.3 * walk,
+      scene.up * 0.35,
+      0.3 * Math.cos((time * 2 * Math.PI) / 13 + scene.state.phase),
+    ]);
     frame.fixedCol = [0.62, 0.2, 1];
     frame.fixedCol2 = [0.1, 0.35, 1];
-    frame.fixedRadius = Math.max(0.3, scene.focus.spread[0] * 1.9) + Math.sin(time * 0.4 + scene.state.phase) * 0.02;
-    frame.dim = 0.62 * amount;
+    frame.fixedRadius = Math.max(0.25, scene.focus.spread[0] * 1.4) + Math.sin(time * 0.4 + scene.state.phase) * 0.02;
+    frame.dim = 0.45 * amount;
   },
   spots(frame, amount, time, scene) {
     frame.spotAmt = amount;
@@ -214,19 +225,29 @@ const EFFECT_FRAMES = Object.freeze({
     frame.expandR = 0.1 + (time / SEGMENT_SECONDS.expand) * 3.2;
     frame.dim = 0.25 * amount;
   },
+  ring(frame, amount, time, scene) {
+    frame.ringAmt = amount;
+    frame.ringTime = time;
+    frame.ringCol = [...RING_COLORS[scene.state.tintIndex % RING_COLORS.length]];
+    frame.dim = 0.3 * amount;
+  },
+  dissolve(frame, amount, time, scene) {
+    // The zone dissolves into dust, holds, then comes back together.
+    const length = SEGMENT_SECONDS.dissolve;
+    frame.dissolveAmt = amount * ease(clamp(time / 5, 0, 1)) * ease(clamp((length - 2.5 - time) / 5, 0, 1));
+    frame.dissolveZone = scene.state.dissolveZone;
+    frame.dim = 0.2 * amount;
+  },
   zones(frame, amount, time, scene) {
     frame.zoneAmt = amount;
     frame.zoneBand = 1.18 - clamp(time / SEGMENT_SECONDS.zones, 0, 1) * 1.4;
     frame.zoneTint = [...ZONE_TINTS[scene.state.tintIndex % ZONE_TINTS.length]];
-    frame.dim = 0.4 * amount;
+    frame.dim = 0.3 * amount;
   },
 });
 
 /** What is drawn once, when an effect begins. */
 const EFFECT_STARTS = Object.freeze({
-  fixed(state, random, scene) {
-    state.fixedPos = scene.at([-0.15 + random() * 0.3, scene.up * (0.2 + random() * 0.2), -0.15 + random() * 0.3]);
-  },
   fog(state, random) {
     state.fogColorIndex = (state.fogColorIndex + 1) % FOG_COLORS.length;
     state.fogZone = [0, 2][Math.floor(random() * 2)];
@@ -237,15 +258,22 @@ const EFFECT_STARTS = Object.freeze({
   zones(state) {
     state.tintIndex += 1;
   },
+  ring(state) {
+    state.tintIndex += 1;
+  },
+  dissolve(state) {
+    state.dissolveZone = state.dissolveZone === 1 ? 2 : 1;
+  },
 });
 
 /** The background layer never stops: sparks, a slow wave, a sweeping beam and a faint glitch. */
 function backgroundFrame(frame, time, scene) {
   const position = scene.at([2.2 * Math.sin(time * 0.13) + 0.6 * Math.sin(time * 0.41), scene.up * 2.8, -1.2 * Math.cos(time * 0.11)]);
   const aim = scene.at([0.3 * Math.sin(time * 0.29 + 1) + 0.08 * Math.sin(time * 0.73), -scene.up * 0.1, 0.3 * Math.cos(time * 0.21) + 0.08 * Math.cos(time * 0.57)]);
-  // Every 23 s the front zone opens for a moment, with its own short envelope.
+  // Every 23 s the front zone opens for a moment, with its own soft envelope
+  // (4 s, never a flash).
   const pulse = time % 23;
-  frame.frontAllow = pulse < 1.8 ? Math.sin((Math.PI * pulse) / 1.8) ** 2 * 0.85 : 0;
+  frame.frontAllow = pulse < 4 ? Math.sin((Math.PI * pulse) / 4) ** 2 * 0.6 : 0;
   frame.bgAmt = 1 - 0.45 * frame.occupied;
   frame.bgTime = time;
   frame.bgRayPos = position;
@@ -254,8 +282,14 @@ function backgroundFrame(frame, time, scene) {
   const beam = 0.55 * (1 - 0.9 * frame.spotAmt);
   frame.bgRayCol = [0.3 * beam, 0.42 * beam, 1 * beam];
   // The haze is always there; it breathes a little, slowly.
-  frame.smokeAmt = 0.9 + 0.1 * Math.sin(time * 0.05);
+  // The haze comes and goes in slow waves: thick for a while, then thin.
+  const tide = 0.5 + 0.5 * Math.sin((time * 2 * Math.PI) / 47) * 0.7 + 0.5 * Math.sin((time * 2 * Math.PI) / 19 + 1.3) * 0.3;
+  frame.smokeAmt = 0.3 + 0.7 * ease(clamp(tide, 0, 1));
   frame.up = scene.up;
+  // The focus is set in every frame, the rests too: a rest with the default
+  // focus moved the haze and the guard of the subject at each change of effect.
+  frame.focusCenter = [...scene.focus.center];
+  frame.focusSpread = [...scene.focus.spread];
   return frame;
 }
 
@@ -305,7 +339,7 @@ export function createGaussianShowAutopilot(seed = 1, placement = 'hero-right', 
     focus,
     at: (offset) => offset.map((value, axis) => focus.center[axis] + value * focus.spread[axis]),
     state: {
-      phase: random() * Math.PI * 2, fixedPos: [0, 0, 0], fogZone: 0, tintIndex: 0,
+      phase: random() * Math.PI * 2, fixedPos: [0, 0, 0], fogZone: 0, tintIndex: 0, dissolveZone: 2,
       fogColorIndex: Math.floor(random() * FOG_COLORS.length), glitchKind: random() < 0.5 ? 0 : 1,
     },
   };
@@ -396,6 +430,12 @@ const SHOW_UNIFORM_TABLE = Object.freeze([
   ['uShowEye', 'eye', 3, [0, 0, 6]],
   ['uShowUp', 'up', 1, -1],
   ['uShowSmokeSolo', 'smokeSolo', 1, 0],
+  ['uShowRingAmt', 'ringAmt', 1, 0, [0, 1]],
+  ['uShowRingTime', 'ringTime', 1, 0, [0, Infinity]],
+  ['uShowRingCol', 'ringCol', 3, [0.3, 0.4, 1]],
+  ['uShowDissolveAmt', 'dissolveAmt', 1, 0, [0, 1]],
+  ['uShowDissolveZone', 'dissolveZone', 1, 1],
+  ['uShowDustScale', 'dustScale', 1, 0.3, [0, Infinity]],
 ]);
 
 export const SHOW_UNIFORMS = Object.freeze([
