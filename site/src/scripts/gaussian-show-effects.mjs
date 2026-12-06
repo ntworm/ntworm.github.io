@@ -21,6 +21,23 @@ function createRandom(seed) {
   };
 }
 
+/** A seeded Fisher-Yates shuffle. */
+function shuffle(list, random) {
+  const copy = [...list];
+  for (let index = copy.length - 1; index > 0; index -= 1) {
+    const other = Math.floor(random() * (index + 1));
+    [copy[index], copy[other]] = [copy[other], copy[index]];
+  }
+  return copy;
+}
+
+/** A new order for the next round whose first effect is not the last one shown. */
+function reshuffle(previous, random) {
+  const next = shuffle(previous, random);
+  if (next.length > 1 && next[0] === previous[previous.length - 1]) [next[0], next[1]] = [next[1], next[0]];
+  return next;
+}
+
 function normalize(vector) {
   const length = Math.hypot(vector[0], vector[1], vector[2]) || 1;
   return [vector[0] / length, vector[1] / length, vector[2] / length];
@@ -186,7 +203,7 @@ const EFFECT_FRAMES = Object.freeze({
       // One colour at a time: each lamp has its own turn with attack and release.
       const local = time - rig.start;
       const turn = ease(clamp(local / SPOT_TURN.fade, 0, 1)) * ease(clamp((SPOT_TURN.length - local) / SPOT_TURN.fade, 0, 1));
-      frame[`spotCol${key}`] = rig.col.map((value) => value * turn);
+      frame[`spotCol${key}`] = scene.state.spotColors[rigIndex].map((value) => value * turn);
     });
     frame.dim = 0.5 * amount;
   },
@@ -261,6 +278,9 @@ const EFFECT_STARTS = Object.freeze({
   ring(state) {
     state.tintIndex += 1;
   },
+  spots(state, random) {
+    state.spotColors = shuffle(SPOT_RIGS.map((rig) => rig.col), random);
+  },
   dissolve(state) {
     state.dissolveZone = state.dissolveZone === 1 ? 2 : 1;
   },
@@ -332,18 +352,22 @@ function allEffectsFrame(clock, scene) {
  */
 export function createGaussianShowAutopilot(seed = 1, placement = 'hero-right', { up = -1, focus = FALLBACK_FOCUS } = {}) {
   const random = createRandom(seed);
+  // Generative: every load draws its own order, and the second scene starts
+  // elsewhere in it, so the two Gaussians never run the same show.
   const rotate = placement === 'section-left' ? 3 : 0;
-  const order = SHOW_EFFECT_ORDER.map((_, index) => SHOW_EFFECT_ORDER[(index + rotate) % SHOW_EFFECT_ORDER.length]);
+  const shuffled = shuffle(SHOW_EFFECT_ORDER, random);
+  let order = shuffled.map((_, index) => shuffled[(index + rotate) % shuffled.length]);
   const scene = {
     up,
     focus,
     at: (offset) => offset.map((value, axis) => focus.center[axis] + value * focus.spread[axis]),
     state: {
-      phase: random() * Math.PI * 2, fixedPos: [0, 0, 0], fogZone: 0, tintIndex: 0, dissolveZone: 2,
+      phase: random() * Math.PI * 2, fixedPos: [0, 0, 0], fogZone: 0, tintIndex: Math.floor(random() * 3), dissolveZone: random() < 0.5 ? 1 : 2,
+      spotColors: SPOT_RIGS.map((rig) => rig.col),
       fogColorIndex: Math.floor(random() * FOG_COLORS.length), glitchKind: random() < 0.5 ? 0 : 1,
     },
   };
-  const loop = { index: 0, mode: 'start', elapsed: 0, forced: null }; let clock = 0;
+  const loop = { index: 0, mode: 'start', elapsed: 0, forced: null, rest: REST_SECONDS }; let clock = 0;
 
   const begin = (effect) => {
     scene.state.phase = random() * Math.PI * 2;
@@ -353,10 +377,13 @@ export function createGaussianShowAutopilot(seed = 1, placement = 'hero-right', 
   };
 
   const advance = () => {
-    const waited = { start: START_DELAY_SECONDS, rest: REST_SECONDS }[loop.mode];
+    const waited = { start: START_DELAY_SECONDS, rest: loop.rest }[loop.mode];
     if (waited !== undefined && loop.elapsed >= waited) begin(order[loop.index]);
     else if (loop.mode === 'active' && loop.elapsed >= SEGMENT_SECONDS[order[loop.index]]) {
       loop.index = (loop.index + 1) % order.length;
+      // A new round draws a new order, never repeating the effect just shown.
+      if (loop.index === 0) order = reshuffle(order, random);
+      loop.rest = REST_SECONDS * (0.6 + 0.8 * random());
       loop.mode = 'rest';
       loop.elapsed = 0;
     }
