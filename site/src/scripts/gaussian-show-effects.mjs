@@ -115,11 +115,11 @@ export function calculateShowFocus(positions, bounds) {
 
 export const SHOW_EFFECT_ORDER = Object.freeze(['fixed', 'spots', 'ring', 'fog', 'dissolve', 'zones', 'lines', 'expand']);
 
-const SEGMENT_SECONDS = Object.freeze({ ring: 16, dissolve: 18, fixed: 14, spots: 36, glitch: 14, fog: 15, zones: 13, grid: 12, lines: 14, expand: 13 });
+const SEGMENT_SECONDS = Object.freeze({ ring: 12, dissolve: 13, fixed: 10, spots: 25, glitch: 14, fog: 11, zones: 10, grid: 12, lines: 10, expand: 10 });
 const FADE_SECONDS = Object.freeze({ ring: 2.4, dissolve: 2.4, fixed: 2.4, spots: 2.4, glitch: 3.5, fog: 3.2, zones: 2.2, grid: 2.4, lines: 2.2, expand: 2.2 });
-// The rest leaves the scene to breathe: only the haze, the background layer
-// and the older effects (at half force) run between two effects.
-const REST_SECONDS = 14;
+// A short breath between two effects: the haze, the background layer and
+// the rebuilding of the world outside keep running.
+const REST_SECONDS = 3;
 const START_DELAY_SECONDS = 3;
 
 const RING_COLORS = Object.freeze([[0.25, 0.4, 1], [0.6, 0.22, 1], [1, 0.2, 0.42]]);
@@ -128,11 +128,11 @@ const FOG_COLORS = Object.freeze([[0.2, 0.34, 1], [0.55, 0.22, 0.95], [0.1, 0.8,
 // Three lamps hung above the subject, far apart, each with its colour. They
 // take turns: one fades in, holds, fades out while the next one comes in.
 const SPOT_RIGS = Object.freeze([
-  { x: -1.0, z: 0.5, speed: 0.09, col: [0.12, 0.32, 1], start: 1 },
-  { x: 0.9, z: -0.7, speed: -0.08, col: [0.55, 0.16, 1], start: 12 },
-  { x: 0.1, z: 1.0, speed: 0.07, col: [1, 0.14, 0.3], start: 23 },
+  { x: -1.0, z: 0.5, speed: 0.09, col: [0.12, 0.32, 1], start: 0.5 },
+  { x: 0.9, z: -0.7, speed: -0.08, col: [0.55, 0.16, 1], start: 8 },
+  { x: 0.1, z: 1.0, speed: 0.07, col: [1, 0.14, 0.3], start: 15.5 },
 ]);
-const SPOT_TURN = Object.freeze({ length: 13, fade: 3.5 });
+const SPOT_TURN = Object.freeze({ length: 9, fade: 2.5 });
 
 function emptyFrame() {
   return {
@@ -251,7 +251,7 @@ const EFFECT_FRAMES = Object.freeze({
   dissolve(frame, amount, time, scene) {
     // The zone dissolves into dust, holds, then comes back together.
     const length = SEGMENT_SECONDS.dissolve;
-    frame.dissolveAmt = amount * ease(clamp(time / 5, 0, 1)) * ease(clamp((length - 2.5 - time) / 5, 0, 1));
+    frame.dissolveAmt = amount * ease(clamp(time / 3.5, 0, 1)) * ease(clamp((length - 2 - time) / 3.5, 0, 1));
     frame.dissolveZone = scene.state.dissolveZone;
     frame.dim = 0.2 * amount;
   },

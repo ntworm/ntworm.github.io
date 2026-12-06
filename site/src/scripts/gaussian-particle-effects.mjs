@@ -207,10 +207,12 @@ export function createGaussianParticleAutopilot(seed = 1) {
   const beginPass = () => {
     mode = 'active';
     elapsed = 0;
+    // Mostly pieces of the world outside rebuilt one after the other (blocks),
+    // sometimes a ring from the centre or a band across.
     const profile = random();
-    if (profile < 0.58) {
+    if (profile < 0.72) {
       shape = 1;
-      duration = 9 + random() * 6;
+      duration = 9 + random() * 3;
       width = 0.24 + random() * 0.2;
       const depth = 0.24 + random() * 0.14;
       if (volumePattern === 0) extent = [0.42 + random() * 0.16, 0.16 + random() * 0.08, depth];
@@ -218,13 +220,13 @@ export function createGaussianParticleAutopilot(seed = 1) {
       else extent = [0.26 + random() * 0.14, 0.26 + random() * 0.14, 0.28 + random() * 0.14];
       volumePattern = (volumePattern + 1) % 3;
       origin = [
-        -0.48 + random() * 0.96,
-        -0.48 + random() * 0.96,
-        -0.38 + random() * 0.76,
+        -0.7 + random() * 1.4,
+        -0.5 + random() * 1.0,
+        -0.6 + random() * 1.2,
       ];
-    } else if (profile < 0.8) {
+    } else if (profile < 0.9) {
       shape = 2;
-      duration = 12 + random() * 6;
+      duration = 12 + random() * 4;
       width = 0.18 + random() * 0.14;
       extent = [1, 1, 1];
       origin = [
@@ -236,7 +238,7 @@ export function createGaussianParticleAutopilot(seed = 1) {
       pingDirection *= -1;
     } else {
       shape = 0;
-      duration = 20 + random() * 14;
+      duration = 20 + random() * 6;
       width = 0.55 + random() * 0.23;
       extent = [0.5, 0.5, 0.5];
       origin = [0, 0, 0];
@@ -248,7 +250,7 @@ export function createGaussianParticleAutopilot(seed = 1) {
   const beginRest = () => {
     mode = 'idle';
     elapsed = 0;
-    duration = 2 + random() * 4;
+    duration = 0.6 + random() * 1.6;
   };
 
   return {
