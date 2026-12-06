@@ -9,7 +9,7 @@ import {
 } from '../src/scripts/gaussian-show-effects.mjs';
 import { augmentGaussianVertexShader } from '../src/scripts/gaussian-particle-effects.mjs';
 
-const AMOUNTS = ['fixedAmt', 'spotAmt', 'glitchAmt', 'fogAmt', 'zoneAmt'];
+const AMOUNTS = ['fixedAmt', 'spotAmt', 'glitchAmt', 'fogAmt', 'zoneAmt', 'gridAmt', 'lineAmt', 'expandAmt'];
 
 function run(autopilot, seconds, step = 0.1) {
   const frames = [];
@@ -34,7 +34,7 @@ test('the two scenes start the loop on different effects', () => {
 });
 
 test('effects fade in and out and rest between two of them', () => {
-  const frames = run(createGaussianShowAutopilot(11), 200);
+  const frames = run(createGaussianShowAutopilot(11), 300);
   let rests = 0;
   let previous = frames[0];
   for (const frame of frames) {
@@ -42,11 +42,12 @@ test('effects fade in and out and rest between two of them', () => {
       assert.ok(frame[key] >= 0 && frame[key] <= 1, `${key} stays in [0, 1]`);
     }
     // 0.1 s frames: no jump of the envelope bigger than the shortest fade allows.
-    assert.ok(Math.abs(frame.occupied - previous.occupied) < 0.2);
+    assert.ok(Math.abs(frame.occupied - previous.occupied) < 0.12);
     if (previous.effect !== 'none' && frame.effect === 'none') rests += 1;
     previous = frame;
   }
   assert.ok(rests >= 3, 'the loop rests between effects');
+  assert.ok(frames.every((frame) => frame.bgAmt > 0.5), 'the background layer never turns off');
 });
 
 test('forcing an effect loops it and keeps the old effects out of the way', () => {

@@ -96,12 +96,12 @@ export function calculateShowFocus(positions, bounds) {
   return { center: densestPoint(samples), spread: samples.map(quartileSpread) };
 }
 
-export const SHOW_EFFECT_ORDER = Object.freeze(['fixed', 'spots', 'glitch', 'fog', 'zones']);
+export const SHOW_EFFECT_ORDER = Object.freeze(['fixed', 'spots', 'glitch', 'fog', 'zones', 'lines', 'expand']);
 
-const SEGMENT_SECONDS = Object.freeze({ fixed: 12, spots: 16, glitch: 12, fog: 15, zones: 13 });
-const FADE_SECONDS = Object.freeze({ fixed: 2.4, spots: 2.4, glitch: 0.9, fog: 3.2, zones: 2.2 });
-// The rest is long enough for the older effects (dissolve, tint, zoom) to play alone.
-const REST_SECONDS = 14;
+const SEGMENT_SECONDS = Object.freeze({ fixed: 12, spots: 16, glitch: 14, fog: 15, zones: 13, grid: 12, lines: 14, expand: 13 });
+const FADE_SECONDS = Object.freeze({ fixed: 2.4, spots: 2.4, glitch: 3.5, fog: 3.2, zones: 2.2, grid: 2.4, lines: 2.2, expand: 2.2 });
+// The rest leaves the older effects (dissolve, tint, zoom) and the background layer alone for a moment.
+const REST_SECONDS = 5;
 const START_DELAY_SECONDS = 3;
 
 const ZONE_TINTS = Object.freeze([[0.2, 0.85, 1], [1, 0.62, 0.12], [1, 0.18, 0.62]]);
@@ -126,6 +126,9 @@ function emptyFrame() {
     fogAmt: 0, fogCenter: [0, 0, 0], fogRadius: 0.7, fogCol: [0.2, 0.34, 1],
     zoneAmt: 0, zoneBand: 0, zoneTint: [0.2, 0.85, 1],
     zoneLimit: 0,
+    fixedCol2: [0.1, 0.35, 1],
+    gridAmt: 0, lineAmt: 0, linePos: 0, lineDir: [1, 0, 0], expandAmt: 0, expandR: 0,
+    bgAmt: 1, bgTime: 0, bgRayPos: [0, 0, 0], bgRayDir: [0, 1, 0],
     focusCenter: [0, 0, 0], focusSpread: [0.4, 0.4, 0.4],
   };
 }
@@ -140,7 +143,8 @@ const EFFECT_FRAMES = Object.freeze({
   fixed(frame, amount, time, scene) {
     frame.fixedAmt = amount;
     frame.fixedPos = [...scene.state.fixedPos];
-    frame.fixedCol = [1, 0.62, 0.2];
+    frame.fixedCol = [0.62, 0.2, 1];
+    frame.fixedCol2 = [0.1, 0.35, 1];
     frame.fixedRadius = Math.max(0.3, scene.focus.spread[0] * 1.9) + Math.sin(time * 0.4 + scene.state.phase) * 0.02;
     frame.dim = 0.62 * amount;
   },
@@ -177,6 +181,22 @@ const EFFECT_FRAMES = Object.freeze({
     frame.zoneLimit = fogZone;
     frame.dim = 0.25 * amount;
   },
+  grid(frame, amount) {
+    frame.gridAmt = amount;
+    frame.dim = 0.2 * amount;
+  },
+  lines(frame, amount, time, scene) {
+    const angle = scene.state.phase;
+    frame.lineAmt = amount;
+    frame.lineDir = [Math.cos(angle), 0.25 * Math.sin(angle * 2), Math.sin(angle)];
+    frame.linePos = -2.6 + (time / SEGMENT_SECONDS.lines) * 6.4;
+    frame.dim = 0.25 * amount;
+  },
+  expand(frame, amount, time) {
+    frame.expandAmt = amount;
+    frame.expandR = 0.1 + (time / SEGMENT_SECONDS.expand) * 3.2;
+    frame.dim = 0.25 * amount;
+  },
   zones(frame, amount, time, scene) {
     frame.zoneAmt = amount;
     frame.zoneBand = 1.18 - clamp(time / SEGMENT_SECONDS.zones, 0, 1) * 1.4;
@@ -202,6 +222,17 @@ const EFFECT_STARTS = Object.freeze({
   },
 });
 
+/** The background layer never stops: sparks, a slow wave, a sweeping beam and a faint glitch. */
+function backgroundFrame(frame, time, scene) {
+  const position = scene.at([2.2 * Math.sin(time * 0.13), scene.up * 2.8, -1.2 * Math.cos(time * 0.11)]);
+  const aim = scene.at([1.2 * Math.sin(time * 0.29 + 1), -scene.up * 0.3, 1.2 * Math.cos(time * 0.21)]);
+  frame.bgAmt = 1 - 0.45 * frame.occupied;
+  frame.bgTime = time;
+  frame.bgRayPos = position;
+  frame.bgRayDir = normalize(aim.map((value, axis) => value - position[axis]));
+  return frame;
+}
+
 /**
  * Seeded loop of effects. `sample(delta)` returns the uniforms of the current
  * frame; exactly one effect is on at a time, with a rest between two of them.
@@ -209,7 +240,7 @@ const EFFECT_STARTS = Object.freeze({
  */
 export function createGaussianShowAutopilot(seed = 1, placement = 'hero-right', { up = -1, focus = FALLBACK_FOCUS } = {}) {
   const random = createRandom(seed);
-  const rotate = placement === 'section-left' ? 2 : 0;
+  const rotate = placement === 'section-left' ? 3 : 0;
   const order = SHOW_EFFECT_ORDER.map((_, index) => SHOW_EFFECT_ORDER[(index + rotate) % SHOW_EFFECT_ORDER.length]);
   const scene = {
     up,
@@ -220,7 +251,7 @@ export function createGaussianShowAutopilot(seed = 1, placement = 'hero-right', 
       fogColorIndex: Math.floor(random() * FOG_COLORS.length), glitchKind: random() < 0.5 ? 0 : 1,
     },
   };
-  const loop = { index: 0, mode: 'start', elapsed: 0, forced: null };
+  const loop = { index: 0, mode: 'start', elapsed: 0, forced: null }; let clock = 0;
 
   const begin = (effect) => {
     scene.state.phase = random() * Math.PI * 2;
@@ -256,13 +287,14 @@ export function createGaussianShowAutopilot(seed = 1, placement = 'hero-right', 
       if (loop.forced) begin(loop.forced);
     },
     sample(deltaSeconds = 0) {
-      loop.elapsed += clamp(Number.isFinite(deltaSeconds) ? deltaSeconds : 0, 0, 0.25);
-      if (loop.forced) {
-        if (loop.elapsed >= SEGMENT_SECONDS[loop.forced]) begin(loop.forced);
-        return frameFor(loop.forced, loop.elapsed);
-      }
-      advance();
-      return loop.mode === 'active' ? frameFor(order[loop.index], loop.elapsed) : emptyFrame();
+      const delta = clamp(Number.isFinite(deltaSeconds) ? deltaSeconds : 0, 0, 0.25);
+      loop.elapsed += delta;
+      clock += delta;
+      if (loop.forced && loop.elapsed >= SEGMENT_SECONDS[loop.forced]) begin(loop.forced);
+      if (!loop.forced) advance();
+      const effect = loop.forced ?? (loop.mode === 'active' ? order[loop.index] : null);
+      const frame = effect ? frameFor(effect, loop.elapsed) : emptyFrame();
+      return backgroundFrame(frame, clock, scene);
     },
   };
 }
@@ -295,6 +327,17 @@ const SHOW_UNIFORM_TABLE = Object.freeze([
   ['uShowZoneAmt', 'zoneAmt', 1, 0, [0, 1]],
   ['uShowZoneBand', 'zoneBand', 1, 0],
   ['uShowZoneTint', 'zoneTint', 3, [0.2, 0.85, 1]],
+  ['uShowFixedCol2', 'fixedCol2', 3, [0.1, 0.35, 1]],
+  ['uShowGridAmt', 'gridAmt', 1, 0, [0, 1]],
+  ['uShowLineAmt', 'lineAmt', 1, 0, [0, 1]],
+  ['uShowLinePos', 'linePos', 1, 0],
+  ['uShowLineDir', 'lineDir', 3, [1, 0, 0]],
+  ['uShowExpandAmt', 'expandAmt', 1, 0, [0, 1]],
+  ['uShowExpandR', 'expandR', 1, 0],
+  ['uShowBgAmt', 'bgAmt', 1, 1, [0, 1]],
+  ['uShowBgTime', 'bgTime', 1, 0, [0, Infinity]],
+  ['uShowBgRayPos', 'bgRayPos', 3, [0, 0, 0]],
+  ['uShowBgRayDir', 'bgRayDir', 3, [0, 1, 0]],
 ]);
 
 export const SHOW_UNIFORMS = Object.freeze([

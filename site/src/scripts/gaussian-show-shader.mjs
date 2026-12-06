@@ -34,6 +34,17 @@ uniform vec3 uShowFogCol;
 uniform float uShowZoneAmt;
 uniform float uShowZoneBand;
 uniform vec3 uShowZoneTint;
+uniform vec3 uShowFixedCol2;
+uniform float uShowGridAmt;
+uniform float uShowLineAmt;
+uniform float uShowLinePos;
+uniform vec3 uShowLineDir;
+uniform float uShowExpandAmt;
+uniform float uShowExpandR;
+uniform float uShowBgAmt;
+uniform float uShowBgTime;
+uniform vec3 uShowBgRayPos;
+uniform vec3 uShowBgRayDir;
 
 vec3 showSpot(vec3 point, vec3 origin, vec3 direction, vec3 color) {
   vec3 toPoint = point - origin;
@@ -55,26 +66,35 @@ export const SHOW_GLSL_POSITION = `
   vec3 showUnit = (particleLocalPos - uParticleBoundsMin) / showSpan;
   vec3 showFocusUnit = (showUnit * 2.0 - 1.0 - uShowFocusCenter) / max(uShowFocusSpread, vec3(0.05));
   vec3 showGlitchOffset = vec3(0.0);
-  float showGlitchFlag = 0.0;
-  if (uShowGlitchAmt > 0.001) {
-    float showStep = floor(uShowGlitchTime * 0.8);
+  float showGlitchEnv = 0.0;
+  float showGlitchAmount = max(uShowGlitchAmt, uShowBgAmt * 0.16);
+  if (showGlitchAmount > 0.001) {
+    // Every piece runs its own slow cycle: it glides out, holds, glides back.
     vec3 showCell = floor(showFocusUnit * vec3(1.5, 1.5, 1.5));
     float showCellId = dot(showCell, vec3(1.0, 7.0, 13.0));
-    float showPieceHash = particleHash(showCellId + showStep * 31.7 + uShowGlitchSeed);
-    float showPiece = step(1.0 - 0.4 * uShowGlitchAmt, showPieceHash);
+    float showCycle = uShowGlitchTime * 0.4 + particleHash(showCellId * 1.3 + uShowGlitchSeed);
+    float showSlot = floor(showCycle);
+    float showFrac = fract(showCycle);
+    float showPick = particleHash(showCellId + showSlot * 31.7 + uShowGlitchSeed);
+    float showOn = step(1.0 - 0.36 * showGlitchAmount, showPick);
+    float showGlide = smoothstep(0.0, 0.3, showFrac) * (1.0 - smoothstep(0.58, 0.9, showFrac));
+    showGlitchEnv = showOn * showGlide;
     vec3 showJump = normalize(vec3(
-      particleHash(showCellId + showStep * 3.1 + 1.0) - 0.5,
-      (particleHash(showCellId + showStep * 5.3 + 2.0) - 0.5) * 0.5,
-      particleHash(showCellId + showStep * 7.9 + 3.0) - 0.5
+      particleHash(showCellId + showSlot * 3.1 + 1.0) - 0.5,
+      (particleHash(showCellId + showSlot * 5.3 + 2.0) - 0.5) * 0.4,
+      particleHash(showCellId + showSlot * 7.9 + 3.0) - 0.5
     ) + vec3(0.0001));
-    vec3 showDisplace = showJump * (0.3 + 0.5 * particleHash(showCellId + 9.0)) * uShowFocusSpread * showSpan * 1.0;
-    float showRow = floor(showFocusUnit.y * 8.0);
-    float showRowHash = particleHash(showRow + showStep * 17.3 + uShowGlitchSeed);
-    float showRowOn = step(1.0 - 0.35 * uShowGlitchAmt, showRowHash);
-    vec3 showSlide = vec3((particleHash(showRow * 1.7 + showStep * 2.9) - 0.5) * 3.0 * uShowFocusSpread.x * showSpan.x, 0.0, 0.0);
-    float showSlideKind = step(0.5, uShowGlitchKind);
-    showGlitchOffset = mix(showDisplace * showPiece, showSlide * showRowOn, showSlideKind);
-    showGlitchFlag = mix(showPiece, showRowOn, showSlideKind);
+    vec3 showDisplace = showJump * (0.12 + 0.2 * particleHash(showCellId + 9.0)) * uShowFocusSpread * showSpan;
+    float showRow = floor(showFocusUnit.y * 10.0);
+    float showRowCycle = uShowGlitchTime * 0.4 + particleHash(showRow * 2.3 + uShowGlitchSeed);
+    float showRowSlot = floor(showRowCycle);
+    float showRowFrac = fract(showRowCycle);
+    float showRowOn = step(1.0 - 0.3 * showGlitchAmount, particleHash(showRow + showRowSlot * 17.3 + uShowGlitchSeed));
+    float showRowGlide = smoothstep(0.0, 0.3, showRowFrac) * (1.0 - smoothstep(0.58, 0.9, showRowFrac));
+    vec3 showSlide = vec3((particleHash(showRow * 1.7 + showRowSlot * 2.9) - 0.5) * 1.0 * uShowFocusSpread.x * showSpan.x, 0.0, 0.0);
+    float showSlideKind = step(0.5, uShowGlitchKind) * step(0.05, uShowGlitchAmt);
+    showGlitchOffset = mix(showDisplace * showGlitchEnv, showSlide * showRowOn * showRowGlide, showSlideKind);
+    showGlitchEnv = mix(showGlitchEnv, showRowOn * showRowGlide, showSlideKind);
   }
 `;
 
@@ -99,6 +119,23 @@ export const SHOW_GLSL_VIEW = `
     showFogDensity = exp(-pow(showFogDistance / uShowFogRadius, 1.7) * 1.6) * showFogNoise * uShowFogAmt * showZoneMask;
     cam.xyz += particleDrift * showFogDensity * 0.06;
   }
+
+  float showLineMask = 0.0;
+  if (uShowLineAmt > 0.001) {
+    float showCoord = dot(showFocusUnit, normalize(uShowLineDir));
+    float showLinesA = 1.0 - smoothstep(0.05, 0.2, abs(showCoord - uShowLinePos));
+    float showLinesB = 1.0 - smoothstep(0.05, 0.2, abs(showCoord - uShowLinePos + 1.1));
+    float showLinesC = 1.0 - smoothstep(0.05, 0.2, abs(showCoord - uShowLinePos + 2.3));
+    showLineMask = clamp(showLinesA + showLinesB * 0.8 + showLinesC * 0.6, 0.0, 1.0) * uShowLineAmt;
+    cam.xyz += particleDrift * showLineMask * 0.05;
+  }
+  float showExpandFront = 0.0;
+  if (uShowExpandAmt > 0.001) {
+    float showExpandDistance = length(showFocusUnit * vec3(0.8, 1.0, 0.8));
+    float showExpandOffset = (showExpandDistance - uShowExpandR) / 0.22;
+    showExpandFront = exp(-showExpandOffset * showExpandOffset) * uShowExpandAmt;
+    cam.xyz += particleDrift * showExpandFront * 0.07;
+  }
 `;
 
 /** Runs on the colour of the splat, before the tone compression. */
@@ -107,7 +144,9 @@ export const SHOW_GLSL_COLOR = `
   vec3 showLight = vec3(0.0);
   if (uShowFixedAmt > 0.001) {
     float showFixedField = 1.0 - smoothstep(uShowFixedRadius * 0.2, uShowFixedRadius, length(particleNormalized - uShowFixedPos));
-    showLight += uShowFixedCol * showFixedField * uShowFixedAmt * 1.2;
+    vec3 showFixedMix = mix(uShowFixedCol2, uShowFixedCol, showFixedField);
+    float showFixedRim = showFixedField * (1.0 - showFixedField) * 4.0;
+    showLight += (showFixedMix + vec3(1.0, 0.1, 0.12) * showFixedRim * 0.55) * showFixedField * uShowFixedAmt * 1.15;
   }
   if (uShowSpotAmt > 0.001) {
     showLight += (
@@ -125,7 +164,27 @@ export const SHOW_GLSL_COLOR = `
     float showBand = 1.0 - smoothstep(0.07, 0.22, abs(showDepth - uShowZoneBand));
     vColor.rgb = mix(vColor.rgb, particleBaseColor * uShowZoneTint * 1.9 + uShowZoneTint * 0.03, showBand * uShowZoneAmt);
   }
-  if (showGlitchFlag > 0.5) {
-    vColor.rgb += vec3(0.0, 0.05, 0.09) * uShowGlitchAmt + particleBaseColor * 0.3;
+  vColor.rgb += (vec3(0.0, 0.04, 0.09) + particleBaseColor * 0.12) * showGlitchEnv * max(uShowGlitchAmt, 0.3);
+  if (uShowGridAmt > 0.001) {
+    vec3 showLattice = abs(fract(showFocusUnit * 2.2 + 0.5) - 0.5);
+    vec3 showEdge = 1.0 - smoothstep(0.01, 0.035, showLattice);
+    float showGridMask = clamp(showEdge.x * showEdge.y + showEdge.y * showEdge.z + showEdge.x * showEdge.z, 0.0, 1.0);
+    vColor.rgb += vec3(0.35, 0.6, 1.0) * showGridMask * uShowGridAmt * (0.35 + dot(particleBaseColor, vec3(0.5)));
+  }
+  vColor.rgb += mix(vec3(0.55, 0.25, 1.0), vec3(1.0, 0.18, 0.3), particleSeed) * showLineMask * (0.25 + dot(particleBaseColor, vec3(0.9))) * 1.6;
+  vColor.rgb += mix(vec3(0.2, 0.55, 1.0), vec3(0.8, 0.3, 1.0), particleSeed) * showExpandFront * (0.25 + dot(particleBaseColor, vec3(0.9))) * 1.7;
+  if (uShowBgAmt > 0.001) {
+    float showSpark = step(0.982, particleHash(float(index) * 0.37 + 11.0));
+    float showTwinkle = pow(0.5 + 0.5 * sin(uShowBgTime * 2.1 + particleHash(float(index) + 5.0) * 40.0), 5.0);
+    vec3 showSparkColor = mix(vec3(0.55, 0.3, 1.0), vec3(0.3, 0.6, 1.0), particleSeed);
+    vColor.rgb += (particleBaseColor * 1.1 + 0.05) * showSparkColor * showSpark * showTwinkle * uShowBgAmt * 1.4;
+    float showWaveD = length(particleNormalized - uShowFocusCenter);
+    float showWavePhase = fract(uShowBgTime * 0.06);
+    float showWaveOffset = (showWaveD - showWavePhase * 2.2) / 0.1;
+    float showWave = exp(-showWaveOffset * showWaveOffset) * (1.0 - showWavePhase);
+    vColor.rgb += showSparkColor * (0.1 + particleBaseColor) * showWave * uShowBgAmt * 0.7;
+    float showRayAngle = dot(normalize(particleNormalized - uShowBgRayPos), normalize(uShowBgRayDir));
+    float showRay = smoothstep(0.985, 0.998, showRayAngle);
+    vColor.rgb += vec3(0.35, 0.45, 1.0) * (0.1 + particleBaseColor) * showRay * uShowBgAmt * 0.8;
   }
 `;
