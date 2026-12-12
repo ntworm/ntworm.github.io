@@ -573,6 +573,15 @@
       "ar": "900/800"
     }
   ],
+  "rc-setlist-app": [
+    {
+      "file": "1.png",
+      "w": 1600,
+      "h": 900,
+      "type": "image",
+      "ar": "1600/900"
+    }
+  ],
   "rc-surface": [
     {
       "file": "1.jpg",

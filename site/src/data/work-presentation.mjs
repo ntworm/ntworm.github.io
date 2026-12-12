@@ -189,6 +189,7 @@ export const DISCIPLINE_BY_ID = Object.freeze({
   lucy: 'generative',
   'rc-surface': 'tools',
   'rc-setlist': 'tools',
+  'rc-setlist-app': 'tools',
   'ableton-mcp-server': 'tools',
   phaseslip: 'tools',
   aafton: 'tools',
