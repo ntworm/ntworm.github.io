@@ -526,7 +526,7 @@ test('continuous Gaussians load predictively without document-head splat preload
   assert.doesNotMatch(homepageSource, /const SPLATS|preload=\{/);
   assert.doesNotMatch(layoutSource, /preload\?: string\[\]|as="fetch" type="application\/octet-stream"/);
   assert.match(gaussianSource, /rootMargin: loadRootMargin/);
-  assert.match(gaussianSource, /rootMargin: '75% 0px'/);
+  assert.match(gaussianSource, /rootMargin: '20% 0px'/);
   assert.match(gaussianSource, /closest\('\.code__hero, \.code__lower-showcase'\)/);
   assert.match(gaussianSource, /location\.hash === '#code'/);
   assert.match(
@@ -549,7 +549,7 @@ test('constrained devices defer Gaussian loading and obsolete PLY viewer assets 
   );
   assert.match(
     gaussianSource,
-    /const delayHeavyMedia = shouldDelayHeavyMedia\([^]*?\);\s*const loadRootMargin = delayHeavyMedia \? '0px' : '200% 0px';/,
+    /const delayHeavyMedia = shouldDelayHeavyMedia\([^]*?\);\s*const loadRootMargin = delayHeavyMedia \? '0px' : '60% 0px';/,
   );
   assert.match(gaussianSource, /\}, \{ rootMargin: loadRootMargin \}\);/);
   assert.match(gaussianSource, /shouldLoadHeavyMediaForIntent\(\{[^]*?delayHeavyMedia,[^]*?hostTop: hostRect\.top,[^]*?hostBottom: hostRect\.bottom,[^]*?viewportHeight: window\.innerHeight,/);

@@ -182,6 +182,10 @@ async function loadSplatEngine(): Promise<void> {
     "    renderer = new SPLAT.WebGLRenderer();",
     "  }",
     "  if (renderer && renderer.gl) {",
+    "    // gsplat re-uploads the whole depth index (4 bytes per splat, ~11 MB for the",
+    "    // big captures) with bufferData on every sort. bufferData reallocates the GPU",
+    "    // buffer each time, which stalls the main thread. Allocate once and stream",
+    "    // new sorts into it with bufferSubData instead; identical data is skipped.",
     "    let boundArrayBuffer = null;",
     "    const gl = renderer.gl;",
     "    const origBind = gl.bindBuffer.bind(gl);",
@@ -194,6 +198,12 @@ async function loadSplatEngine(): Promise<void> {
     "      if (target === gl.ARRAY_BUFFER && boundArrayBuffer && data instanceof Uint32Array) {",
     "        if (boundArrayBuffer.__lastUploadedData === data) return;",
     "        boundArrayBuffer.__lastUploadedData = data;",
+    "        if (new URLSearchParams(window.location.search).has('gsoldbuf')) return origBufferData(target, data, usage);",
+    "        if (!(boundArrayBuffer.__capacity >= data.byteLength)) {",
+    "          origBufferData(target, data.byteLength, gl.DYNAMIC_DRAW);",
+    "          boundArrayBuffer.__capacity = data.byteLength;",
+    "        }",
+    "        return gl.bufferSubData(target, 0, data);",
     "      }",
     "      return origBufferData(target, data, usage);",
     "    };",
@@ -218,8 +228,9 @@ async function loadSplatEngine(): Promise<void> {
     "      w = window.innerWidth;",
     "      h = window.innerHeight;",
     "    }",
-    "    renderer.setSize(w, h);",
-    "    camera.data && camera.data.setSize(w, h);",
+    "    const scale = Number(new URLSearchParams(window.location.search).get('gsscale')) || 1;",
+    "    renderer.setSize(Math.round(w * scale), Math.round(h * scale));",
+    "    camera.data && camera.data.setSize(Math.round(w * scale), Math.round(h * scale));",
     "  };",
     "  forceSize();",
     "  window.addEventListener('resize', forceSize);",
@@ -368,6 +379,7 @@ async function loadSplatEngine(): Promise<void> {
     "  }",
     "  window.__gsBgLoaded = true;",
     "  let lastScrollY = null;",
+    "  let sortThrottled = false;",
     "  const renderFrame = ({ deltaSeconds, activeSeconds }) => {",
     "    if (!stage.isConnected || stage.dataset.gsDisposed === '1') {",
     "      controller.dispose();",
@@ -477,11 +489,37 @@ async function loadSplatEngine(): Promise<void> {
     "        showController.update(showFrame, { depthNear: Math.max(0, radius - showReach), depthFar: radius + showReach });",
     "      }",
     "    }",
+    "    if (!sortThrottled && new URLSearchParams(window.location.search).has('gsnothrottle')) sortThrottled = true;",
+    "    if (!sortThrottled) {",
+    "      const sortWorker = renderer.renderProgram && renderer.renderProgram.worker;",
+    "      if (sortWorker) {",
+    "        sortThrottled = true;",
+    "        // gsplat posts the view matrix every frame and the worker answers with a",
+    "        // fresh 2.7M-entry sort each time. The orbit moves ~0.1 rad/s, so a sort",
+    "        // every 100 ms is visually identical and cuts the sort+upload load ~10x.",
+    "        // One sort in flight at a time; the first sort after load is never held.",
+    "        const sortGap = Number(new URLSearchParams(window.location.search).get('gssort')) || 100;",
+    "        const post = sortWorker.postMessage.bind(sortWorker);",
+    "        let sortInFlight = false;",
+    "        let lastSortAt = -Infinity;",
+    "        sortWorker.addEventListener('message', (message) => { if (message.data && message.data.depthIndex) sortInFlight = false; });",
+    "        sortWorker.postMessage = (message, transfer) => {",
+    "          if (message && message.viewProj) {",
+    "            const now = performance.now();",
+    "            if (sortInFlight || now - lastSortAt < sortGap) return;",
+    "            sortInFlight = true;",
+    "            lastSortAt = now;",
+    "          }",
+    "          return post(message, transfer);",
+    "        };",
+    "      }",
+    "    }",
     "    renderer.render(scene, camera);",
     "  };",
     "  const frameLoop = lifecycle.createPausableFrameLoop({",
     "    onFrame: ({ deltaSeconds, activeSeconds }) => renderFrame({ deltaSeconds, activeSeconds }),",
-    "    initialActiveSeconds: options.initialActiveSeconds || 0",
+    "    initialActiveSeconds: options.initialActiveSeconds || 0,",
+    "    minFrameMs: Number(new URLSearchParams(window.location.search).get('gsminms') ?? 14)",
     "  });",
     "  let disposed = false;",
     "  const controller = {",
@@ -603,7 +641,7 @@ function createGaussianMountController(bg: HTMLElement): GaussianMountController
     saveData: navigator.connection?.saveData,
     deviceMemory: navigator.deviceMemory,
   });
-  const loadRootMargin = delayHeavyMedia ? '0px' : '200% 0px';
+  const loadRootMargin = delayHeavyMedia ? '0px' : '60% 0px';
 
   // Install the selected poster synchronously so observer timing cannot reveal
   // the bare background while the full-quality scene is still outside range.
@@ -716,7 +754,7 @@ function createGaussianMountController(bg: HTMLElement): GaussianMountController
     if (!hostEntry) return;
     insideActiveZone = hostEntry.isIntersecting;
     refreshActivity();
-  }, { rootMargin: '75% 0px' });
+  }, { rootMargin: '20% 0px' });
 
   loadObserver.observe(host);
   activityObserver.observe(host);
