@@ -4,6 +4,7 @@ export function createPausableFrameLoop({
   requestFrame = (callback) => requestAnimationFrame(callback),
   cancelFrame = (id) => cancelAnimationFrame(id),
   initialActiveSeconds = 0,
+  minFrameMs = 0,
 }) {
   let active = false;
   let disposed = false;
@@ -15,6 +16,14 @@ export function createPausableFrameLoop({
   const frame = (timeMs) => {
     frameId = 0;
     if (!active || disposed) return;
+
+    // Optional cap: on 144-240 Hz displays an unbounded loop re-renders millions
+    // of splats far more often than a slow orbit can show. Skipped frames keep
+    // previousTimeMs, so the next rendered frame carries the whole elapsed time.
+    if (minFrameMs > 0 && timeMs - previousTimeMs < minFrameMs) {
+      frameId = requestFrame(frame);
+      return;
+    }
 
     const deltaSeconds = Math.max(0, Math.min(0.05, (timeMs - previousTimeMs) / 1000));
     previousTimeMs = timeMs;
