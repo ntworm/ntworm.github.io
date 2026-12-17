@@ -1,6 +1,9 @@
-// Effects of the INTER:AKT panel (fixed light, directional lights, glitch,
-// fog, depth zones) ported to the portfolio's gsplat renderer. They run one at
-// a time, in a loop, on top of the existing camera and particle autopilots.
+// Effects of the INTER:AKT panel (fixed light, directional lights, ring, fog,
+// lines, expansion, dissolving zones, the void) ported to the
+// portfolio's gsplat renderer, on top of the existing camera and particle
+// autopilots. Two tracks run at the same time, each with its own loop: the
+// transformations of the Gaussians (motion) and the lights, so a light changes
+// while a transformation is happening and neither waits for the other.
 //
 // Everything works in the same normalised space as the particle effects: the
 // bounds of the capture mapped to [-1, 1]. The effects only change the colour
@@ -113,17 +116,18 @@ export function calculateShowFocus(positions, bounds) {
   return { center: densestPoint(samples), spread: samples.map(quartileSpread) };
 }
 
-export const SHOW_EFFECT_ORDER = Object.freeze(['fixed', 'spots', 'ring', 'fog', 'dissolve', 'zones', 'lines', 'expand']);
+/** What each track plays, and how: pauses between effects and how long two overlap. */
+export const SHOW_TRACKS = Object.freeze({
+  motion: Object.freeze({ effects: Object.freeze(['dissolve', 'lines', 'expand', 'void', 'fog']), rest: [1.2, 3], overlap: 1.4, delay: 2 }),
+  light: Object.freeze({ effects: Object.freeze(['fixed', 'spots', 'ring']), rest: [0, 0], overlap: 2, delay: 0.8 }),
+});
+export const SHOW_EFFECT_ORDER = Object.freeze([...SHOW_TRACKS.light.effects, ...SHOW_TRACKS.motion.effects]);
+const trackOf = (effect) => (SHOW_TRACKS.light.effects.includes(effect) ? 'light' : 'motion');
 
-const SEGMENT_SECONDS = Object.freeze({ ring: 12, dissolve: 13, fixed: 10, spots: 25, glitch: 14, fog: 11, zones: 10, grid: 12, lines: 10, expand: 10 });
-const FADE_SECONDS = Object.freeze({ ring: 2.4, dissolve: 2.4, fixed: 2.4, spots: 2.4, glitch: 3.5, fog: 3.2, zones: 2.2, grid: 2.4, lines: 2.2, expand: 2.2 });
-// A short breath between two effects: the haze, the background layer and
-// the rebuilding of the world outside keep running.
-const REST_SECONDS = 3;
-const START_DELAY_SECONDS = 3;
+const SEGMENT_SECONDS = Object.freeze({ ring: 14, dissolve: 13, fixed: 11, spots: 25, fog: 11, lines: 10, expand: 12, void: 11 });
+const FADE_SECONDS = Object.freeze({ ring: 2.4, dissolve: 2.4, fixed: 2.4, spots: 2.4, fog: 3.2, lines: 2.2, expand: 2.4, void: 2.6 });
 
 const RING_COLORS = Object.freeze([[0.25, 0.4, 1], [0.6, 0.22, 1], [1, 0.2, 0.42]]);
-const ZONE_TINTS = Object.freeze([[0.2, 0.85, 1], [1, 0.62, 0.12], [1, 0.18, 0.62]]);
 const FOG_COLORS = Object.freeze([[0.2, 0.34, 1], [0.55, 0.22, 0.95], [0.1, 0.8, 0.75]]);
 // Three lamps hung above the subject, far apart, each with its colour. They
 // take turns: one fades in, holds, fades out while the next one comes in.
@@ -132,6 +136,16 @@ const SPOT_RIGS = Object.freeze([
   { x: 0.9, z: -0.7, speed: -0.08, col: [0.55, 0.16, 1], start: 8 },
   { x: 0.1, z: 1.0, speed: 0.07, col: [1, 0.14, 0.3], start: 15.5 },
 ]);
+const DROPS = Object.freeze([0, 1 / 3, 2 / 3]);
+const DROP_RATE = 0.27;
+const DROP_REACH = 1.3;
+const hash01 = (value) => {
+  const raw = Math.sin(value * 127.1 + 311.7) * 43758.5453;
+  return raw - Math.floor(raw);
+};
+const EXPAND_NEAR = 2.4;
+const EXPAND_FAR = 6;
+const VOID_RIMS = Object.freeze([[0.9, 0.45, 1], [0.3, 0.7, 1], [1, 0.35, 0.5]]);
 const SPOT_TURN = Object.freeze({ length: 9, fade: 2.5 });
 
 function emptyFrame() {
@@ -149,10 +163,11 @@ function emptyFrame() {
     zoneAmt: 0, zoneBand: 0, zoneTint: [0.2, 0.85, 1],
     zoneLimit: 0,
     fixedCol2: [0.1, 0.35, 1],
-    ringAmt: 0, ringTime: 0, ringCol: [0.3, 0.4, 1], dissolveAmt: 0, dissolveZone: 1,
+    ringAmt: 0, ringCol: [0.3, 0.4, 1], dropA: [0, 0, 0, -9], dropB: [0, 0, 0, -9], dropC: [0, 0, 0, -9], dropGain: [0, 0, 0], dissolveAmt: 0, dissolveZone: 1,
+    voidAmt: 0, voidPos: [0, 0, 0], voidRadius: 0.5, voidRim: [0.9, 0.5, 1],
     gridAmt: 0, lineAmt: 0, linePos: 0, lineDir: [1, 0, 0], expandAmt: 0, expandR: 0,
     bgAmt: 1, frontAllow: 0, bgTime: 0, bgRayPos: [0, 0, 0], bgRayDir: [0, 1, 0], bgRayCol: [0.3, 0.42, 1],
-    smokeAmt: 1, smokeAmbient: 0.015,
+    smokeAmt: 1, smokeAmbient: 0.02,
     focusCenter: [0, 0, 0], focusSpread: [0.4, 0.4, 0.4],
   };
 }
@@ -207,12 +222,6 @@ const EFFECT_FRAMES = Object.freeze({
     });
     frame.dim = 0.5 * amount;
   },
-  glitch(frame, amount, time, scene) {
-    frame.glitchAmt = amount;
-    frame.glitchTime = time;
-    frame.glitchKind = scene.state.glitchKind;
-    frame.glitchSeed = (scene.state.phase * 10) % 97;
-  },
   fog(frame, amount, time, scene) {
     const { phase, fogColorIndex, fogZone } = scene.state;
     frame.fogAmt = amount;
@@ -222,13 +231,9 @@ const EFFECT_FRAMES = Object.freeze({
       scene.up * (0.15 + 0.15 * Math.sin(time * 0.23 + phase * 0.7)),
       0.4 * Math.cos(time * 0.27 + phase),
     ]);
-    frame.fogRadius = clamp(scene.focus.spread[0] * 2.4, 0.35, 0.65);
+    frame.fogRadius = clamp(scene.focus.spread[0] * 2.4, 0.3, 0.5);
     frame.zoneLimit = fogZone;
     frame.dim = 0.25 * amount;
-  },
-  grid(frame, amount) {
-    frame.gridAmt = amount;
-    frame.dim = 0.2 * amount;
   },
   lines(frame, amount, time, scene) {
     const angle = scene.state.phase;
@@ -238,13 +243,41 @@ const EFFECT_FRAMES = Object.freeze({
     frame.dim = 0.25 * amount;
   },
   expand(frame, amount, time) {
+    // The zone is taken back to the subject and built again from it outwards:
+    // the front starts far away (nothing is hidden), closes in, holds, then opens.
+    const bump = Math.sin(Math.PI * clamp(time / SEGMENT_SECONDS.expand, 0, 1)) ** 2;
     frame.expandAmt = amount;
-    frame.expandR = 0.1 + (time / SEGMENT_SECONDS.expand) * 3.2;
+    frame.expandR = EXPAND_FAR - (EXPAND_FAR - EXPAND_NEAR) * ease(clamp(bump * 1.25, 0, 1));
     frame.dim = 0.25 * amount;
+  },
+  void(frame, amount, time, scene) {
+    // A hole opens beside the subject, drifts around it and swallows what is near.
+    const side = scene.state.voidSide;
+    const swing = time * 0.35 + scene.state.phase;
+    frame.voidAmt = amount;
+    frame.voidPos = scene.at([
+      side * (1.6 + 0.25 * Math.sin(swing)),
+      scene.up * (0.15 + 0.45 * Math.sin(swing * 0.7)),
+      0.7 * Math.cos(swing * 0.8),
+    ]);
+    frame.voidRadius = clamp(scene.focus.spread[0] * 2.4, 0.45, 0.8);
+    frame.voidRim = [...VOID_RIMS[scene.state.tintIndex % VOID_RIMS.length]];
+    frame.dim = 0.2 * amount;
   },
   ring(frame, amount, time, scene) {
     frame.ringAmt = amount;
-    frame.ringTime = time;
+    DROPS.forEach((offset, index) => {
+      // A drop is born at a point near the subject, spreads a round wave and is
+      // born again somewhere else; the three are a third of a cycle apart.
+      const phase = time * DROP_RATE + offset + scene.state.phase;
+      const cycle = Math.floor(phase);
+      const fraction = phase - cycle;
+      const angle = hash01(cycle * 7.3 + index * 2.1 + scene.state.phase) * Math.PI * 2;
+      const distance = 0.2 + 0.75 * hash01(cycle * 3.7 + index * 5.9 + 1.3);
+      const place = scene.at([Math.cos(angle) * distance, scene.up * (0.1 + 0.5 * hash01(cycle + index)), Math.sin(angle) * distance]);
+      frame[`drop${'ABC'[index]}`] = [...place, fraction * DROP_REACH];
+      frame.dropGain[index] = (0.7 + 0.3 * hash01(cycle * 1.9 + index)) * ease(clamp(fraction / 0.12, 0, 1)) * ease(clamp((1 - fraction) / 0.45, 0, 1));
+    });
     frame.ringCol = [...RING_COLORS[scene.state.tintIndex % RING_COLORS.length]];
     frame.dim = 0.3 * amount;
   },
@@ -255,12 +288,6 @@ const EFFECT_FRAMES = Object.freeze({
     frame.dissolveZone = scene.state.dissolveZone;
     frame.dim = 0.2 * amount;
   },
-  zones(frame, amount, time, scene) {
-    frame.zoneAmt = amount;
-    frame.zoneBand = 1.18 - clamp(time / SEGMENT_SECONDS.zones, 0, 1) * 1.4;
-    frame.zoneTint = [...ZONE_TINTS[scene.state.tintIndex % ZONE_TINTS.length]];
-    frame.dim = 0.3 * amount;
-  },
 });
 
 /** What is drawn once, when an effect begins. */
@@ -268,12 +295,6 @@ const EFFECT_STARTS = Object.freeze({
   fog(state, random) {
     state.fogColorIndex = (state.fogColorIndex + 1) % FOG_COLORS.length;
     state.fogZone = [0, 2][Math.floor(random() * 2)];
-  },
-  glitch(state) {
-    state.glitchKind = 1 - state.glitchKind;
-  },
-  zones(state) {
-    state.tintIndex += 1;
   },
   ring(state) {
     state.tintIndex += 1;
@@ -283,6 +304,10 @@ const EFFECT_STARTS = Object.freeze({
   },
   dissolve(state) {
     state.dissolveZone = state.dissolveZone === 1 ? 2 : 1;
+  },
+  void(state, random) {
+    state.voidSide = random() < 0.5 ? -1 : 1;
+    state.tintIndex += 1;
   },
 });
 
@@ -313,188 +338,150 @@ function backgroundFrame(frame, time, scene) {
   return frame;
 }
 
-/** The frame of one effect at its own time. */
-function effectFrame(effect, time, scene) {
-  const frame = emptyFrame();
+/** Plays one effect into a frame at its own time; `dim` keeps the strongest of all the effects. */
+function playEffect(frame, effect, time, scene) {
   const amount = envelope(effect, time);
-  frame.effect = effect;
-  frame.occupied = amount;
-  frame.focusCenter = [...scene.focus.center];
-  frame.focusSpread = [...scene.focus.spread];
+  const dim = frame.dim;
+  frame.dim = 0;
   EFFECT_FRAMES[effect](frame, amount, time, scene);
-  return frame;
+  frame.dim = Math.max(dim, frame.dim);
+  return amount;
 }
 
 // Every effect at once, each on its own clock (?gsshow=all), to judge the mix.
 function allEffectsFrame(clock, scene) {
   const frame = emptyFrame();
-  let dim = 0;
   let occupied = 0;
   SHOW_EFFECT_ORDER.forEach((effect, index) => {
-    const time = (clock + index * 5.3) % SEGMENT_SECONDS[effect];
-    const amount = envelope(effect, time);
-    EFFECT_FRAMES[effect](frame, amount, time, scene);
-    dim = Math.max(dim, frame.dim);
-    occupied = Math.max(occupied, amount);
+    const amount = playEffect(frame, effect, (clock + index * 5.3) % SEGMENT_SECONDS[effect], { ...scene, state: { ...scene.persist } });
+    if (trackOf(effect) === 'light') occupied = Math.max(occupied, amount);
   });
   frame.effect = 'all';
-  frame.dim = dim;
   frame.occupied = occupied;
-  frame.focusCenter = [...scene.focus.center];
-  frame.focusSpread = [...scene.focus.spread];
   return frame;
 }
 
 /**
+ * One loop of effects. Up to two effects of the track are alive at once (the
+ * next one comes in while the last one goes out), so a light track never goes
+ * dark between two lights. The state each effect draws when it begins is its
+ * own: a neighbour that begins later never moves an effect already running.
+ */
+/** The state each effect draws when it begins and keeps while it runs. */
+function newPersist(random) {
+  return {
+    phase: random() * Math.PI * 2, fogZone: 0, tintIndex: Math.floor(random() * 3), dissolveZone: random() < 0.5 ? 1 : 2,
+    spotColors: SPOT_RIGS.map((rig) => rig.col),
+    fogColorIndex: Math.floor(random() * FOG_COLORS.length), glitchKind: random() < 0.5 ? 0 : 1, voidSide: random() < 0.5 ? -1 : 1,
+  };
+}
+
+function createTrack(name, spec, seed, baseScene, rotate) {
+  const random = createRandom(seed);
+  const scene = { ...baseScene, persist: newPersist(random) };
+  const shuffled = shuffle(spec.effects, random);
+  let order = shuffled.map((_, index) => shuffled[(index + rotate) % shuffled.length]);
+  const track = { name, index: 0, running: [], wait: spec.delay, gap: 0, forced: null };
+
+  const draw = (effect) => {
+    scene.persist.phase = random() * Math.PI * 2;
+    EFFECT_STARTS[effect]?.(scene.persist, random, scene);
+    return { effect, elapsed: 0, chained: false, scene: { ...scene, state: { ...scene.persist } } };
+  };
+  const nextEffect = () => {
+    if (track.forced) return track.forced;
+    const effect = order[track.index];
+    track.index = (track.index + 1) % order.length;
+    // A new round draws a new order, never repeating the effect just shown.
+    if (track.index === 0) order = reshuffle(order, random);
+    return effect;
+  };
+  const overlap = () => (track.forced ? 0 : spec.overlap);
+  const restLength = () => (track.forced ? 0 : spec.rest[0] + (spec.rest[1] - spec.rest[0]) * random());
+
+  track.force = (effect) => {
+    track.forced = effect ?? null;
+    track.running = [];
+    track.wait = 0;
+    track.gap = 0;
+  };
+  track.advance = (delta) => {
+    for (const entry of track.running) entry.elapsed += delta;
+    track.running = track.running.filter((entry) => entry.elapsed < SEGMENT_SECONDS[entry.effect]);
+    const last = track.running[track.running.length - 1];
+    if (!last) {
+      track.wait -= delta;
+      if (track.wait <= 0) track.running.push(draw(nextEffect()));
+      return;
+    }
+    if (!last.chained && SEGMENT_SECONDS[last.effect] - last.elapsed <= overlap()) {
+      last.chained = true;
+      const pause = restLength();
+      // A pause longer than a breath waits for the last effect to end; a short one overlaps it.
+      if (pause > 0.3) track.wait = pause;
+      else track.running.push(draw(nextEffect()));
+    }
+  };
+  track.play = (frame) => {
+    let occupied = 0;
+    const names = [];
+    for (const entry of track.running) {
+      occupied = Math.max(occupied, playEffect(frame, entry.effect, entry.elapsed, entry.scene));
+      names.push(entry.effect);
+    }
+    return { occupied, names };
+  };
+  return track;
+}
+
+/**
  * Seeded loop of effects. `sample(delta)` returns the uniforms of the current
- * frame; exactly one effect is on at a time, with a rest between two of them.
- * `up` is the sign of the vertical axis of the capture in its own space.
+ * frame: the motion track and the light track each play their own loop at the
+ * same time. `up` is the sign of the vertical axis of the capture in its own space.
  */
 export function createGaussianShowAutopilot(seed = 1, placement = 'hero-right', { up = -1, focus = FALLBACK_FOCUS } = {}) {
   const random = createRandom(seed);
   // Generative: every load draws its own order, and the second scene starts
   // elsewhere in it, so the two Gaussians never run the same show.
-  const rotate = placement === 'section-left' ? 3 : 0;
-  const shuffled = shuffle(SHOW_EFFECT_ORDER, random);
-  let order = shuffled.map((_, index) => shuffled[(index + rotate) % shuffled.length]);
+  const rotate = placement === 'section-left' ? 4 : 0;
   const scene = {
     up,
     focus,
     at: (offset) => offset.map((value, axis) => focus.center[axis] + value * focus.spread[axis]),
-    state: {
-      phase: random() * Math.PI * 2, fixedPos: [0, 0, 0], fogZone: 0, tintIndex: Math.floor(random() * 3), dissolveZone: random() < 0.5 ? 1 : 2,
-      spotColors: SPOT_RIGS.map((rig) => rig.col),
-      fogColorIndex: Math.floor(random() * FOG_COLORS.length), glitchKind: random() < 0.5 ? 0 : 1,
-    },
+    persist: newPersist(random),
   };
-  const loop = { index: 0, mode: 'start', elapsed: 0, forced: null, rest: REST_SECONDS }; let clock = 0;
-
-  const begin = (effect) => {
-    scene.state.phase = random() * Math.PI * 2;
-    EFFECT_STARTS[effect]?.(scene.state, random, scene);
-    loop.mode = 'active';
-    loop.elapsed = 0;
-  };
-
-  const advance = () => {
-    const waited = { start: START_DELAY_SECONDS, rest: loop.rest }[loop.mode];
-    if (waited !== undefined && loop.elapsed >= waited) begin(order[loop.index]);
-    else if (loop.mode === 'active' && loop.elapsed >= SEGMENT_SECONDS[order[loop.index]]) {
-      loop.index = (loop.index + 1) % order.length;
-      // A new round draws a new order, never repeating the effect just shown.
-      if (loop.index === 0) order = reshuffle(order, random);
-      loop.rest = REST_SECONDS * (0.6 + 0.8 * random());
-      loop.mode = 'rest';
-      loop.elapsed = 0;
-    }
-  };
+  const tracks = Object.fromEntries(Object.entries(SHOW_TRACKS).map(([name, spec]) => [name, createTrack(name, spec, (seed ^ (name === 'light' ? 0x9e3779b1 : 0x85ebca6b)) >>> 0, scene, rotate)]));
+  let clock = 0;
+  let forcedAll = false;
+  let solo = null;
 
   return {
     force(effect) {
-      loop.forced = SHOW_EFFECT_ORDER.includes(effect) || effect === 'all' ? effect : null;
-      (loop.forced === 'all' ? SHOW_EFFECT_ORDER : [loop.forced]).forEach((name) => name && begin(name));
+      forcedAll = effect === 'all';
+      const names = String(effect ?? '').split(/[+\s]+/).filter((name) => SHOW_EFFECT_ORDER.includes(name));
+      solo = names.length ? new Set(names.map(trackOf)) : null;
+      for (const track of Object.values(tracks)) track.force(names.find((name) => trackOf(name) === track.name));
     },
     sample(deltaSeconds = 0) {
       const delta = clamp(Number.isFinite(deltaSeconds) ? deltaSeconds : 0, 0, 0.25);
-      loop.elapsed += delta;
       clock += delta;
-      if (loop.forced === 'all') return backgroundFrame(allEffectsFrame(clock, scene), clock, scene);
-      if (loop.forced && loop.elapsed >= SEGMENT_SECONDS[loop.forced]) begin(loop.forced);
-      if (!loop.forced) advance();
-      const effect = loop.forced ?? (loop.mode === 'active' ? order[loop.index] : null);
-      const frame = effect ? effectFrame(effect, loop.elapsed, scene) : emptyFrame();
+      if (forcedAll) return backgroundFrame(allEffectsFrame(clock, scene), clock, scene);
+      const frame = emptyFrame();
+      const names = [];
+      let occupied = 0;
+      for (const track of Object.values(tracks)) {
+        if (solo && !solo.has(track.name)) continue;
+        track.advance(delta);
+        const played = track.play(frame);
+        names.push(...played.names);
+        if (track.name === 'light') occupied = played.occupied;
+      }
+      frame.effect = names.length ? names.join('+') : 'none';
+      // The older lights of the page give way only to the lights of the show.
+      frame.occupied = occupied;
       return backgroundFrame(frame, clock, scene);
     },
   };
 }
 
-// [uniform, key of the frame, kind (1 float, 3 vec3), default, [min, max]]
-const SHOW_UNIFORM_TABLE = Object.freeze([
-  ['uShowDim', 'dim', 1, 0, [0, 0.85]],
-  ['uShowZoneLimit', 'zoneLimit', 1, 0],
-  ['uShowFocusCenter', 'focusCenter', 3, [0, 0, 0]],
-  ['uShowFocusSpread', 'focusSpread', 3, [0.4, 0.4, 0.4]],
-  ['uShowFixedAmt', 'fixedAmt', 1, 0, [0, 1]],
-  ['uShowFixedPos', 'fixedPos', 3, [0, 0, 0]],
-  ['uShowFixedCol', 'fixedCol', 3, [1, 0.8, 0.55]],
-  ['uShowFixedRadius', 'fixedRadius', 1, 0.8, [0.2, 1.5]],
-  ['uShowSpotAmt', 'spotAmt', 1, 0, [0, 1]],
-  ['uShowSpotCone', 'spotCone', 1, 0.9, [0.5, 0.99]],
-  ...['A', 'B', 'C'].flatMap((key) => [
-    [`uShowSpotPos${key}`, `spotPos${key}`, 3, [0, 0, 0]],
-    [`uShowSpotDir${key}`, `spotDir${key}`, 3, [0, 1, 0]],
-    [`uShowSpotCol${key}`, `spotCol${key}`, 3, [1, 1, 1]],
-  ]),
-  ['uShowGlitchAmt', 'glitchAmt', 1, 0, [0, 1]],
-  ['uShowGlitchTime', 'glitchTime', 1, 0, [0, Infinity]],
-  ['uShowGlitchKind', 'glitchKind', 1, 0],
-  ['uShowGlitchSeed', 'glitchSeed', 1, 0],
-  ['uShowFogAmt', 'fogAmt', 1, 0, [0, 1]],
-  ['uShowFogCenter', 'fogCenter', 3, [0, 0, 0]],
-  ['uShowFogRadius', 'fogRadius', 1, 0.7, [0.2, 1.5]],
-  ['uShowFogCol', 'fogCol', 3, [0.2, 0.34, 1]],
-  ['uShowZoneAmt', 'zoneAmt', 1, 0, [0, 1]],
-  ['uShowZoneBand', 'zoneBand', 1, 0],
-  ['uShowZoneTint', 'zoneTint', 3, [0.2, 0.85, 1]],
-  ['uShowFixedCol2', 'fixedCol2', 3, [0.1, 0.35, 1]],
-  ['uShowGridAmt', 'gridAmt', 1, 0, [0, 1]],
-  ['uShowLineAmt', 'lineAmt', 1, 0, [0, 1]],
-  ['uShowLinePos', 'linePos', 1, 0],
-  ['uShowLineDir', 'lineDir', 3, [1, 0, 0]],
-  ['uShowExpandAmt', 'expandAmt', 1, 0, [0, 1]],
-  ['uShowExpandR', 'expandR', 1, 0],
-  ['uShowBgAmt', 'bgAmt', 1, 1, [0, 1]],
-  ['uShowFrontAllow', 'frontAllow', 1, 0, [0, 1]],
-  ['uShowBgTime', 'bgTime', 1, 0, [0, Infinity]],
-  ['uShowBgRayPos', 'bgRayPos', 3, [0, 0, 0]],
-  ['uShowBgRayDir', 'bgRayDir', 3, [0, 1, 0]],
-  ['uShowBgRayCol', 'bgRayCol', 3, [0.3, 0.42, 1]],
-  ['uShowSmokeAmt', 'smokeAmt', 1, 1, [0, 1]],
-  ['uShowSmokeAmbient', 'smokeAmbient', 1, 0.05, [0, 1]],
-  ['uShowSmokeOpacity', 'smokeOpacity', 1, 0.05, [0, 1]],
-  ['uShowSmokeNear', 'smokeNear', 1, 1, [0, Infinity]],
-  ['uShowSmokeSpacing', 'smokeSpacing', 1, 0, [0, Infinity]],
-  ['uShowEye', 'eye', 3, [0, 0, 6]],
-  ['uShowUp', 'up', 1, -1],
-  ['uShowSmokeSolo', 'smokeSolo', 1, 0],
-  ['uShowRingAmt', 'ringAmt', 1, 0, [0, 1]],
-  ['uShowRingTime', 'ringTime', 1, 0, [0, Infinity]],
-  ['uShowRingCol', 'ringCol', 3, [0.3, 0.4, 1]],
-  ['uShowDissolveAmt', 'dissolveAmt', 1, 0, [0, 1]],
-  ['uShowDissolveZone', 'dissolveZone', 1, 1],
-  ['uShowDustScale', 'dustScale', 1, 0.3, [0, Infinity]],
-]);
-
-export const SHOW_UNIFORMS = Object.freeze([
-  'uShowDepthRange',
-  ...SHOW_UNIFORM_TABLE.map(([name]) => name),
-]);
-
-/**
- * Writes the show uniforms of the frame. A uniform the compiler dropped is
- * skipped, so one unused effect never turns the others off.
- */
-export function createGaussianShowUniformController(renderer) {
-  const gl = renderer?.gl;
-  const program = renderer?.renderProgram?.program;
-  if (!gl || !program) return { active: false, update() {} };
-
-  const locations = Object.fromEntries(SHOW_UNIFORMS.map((name) => [name, gl.getUniformLocation(program, name)]));
-  if (!SHOW_UNIFORMS.some((name) => locations[name] !== null)) return { active: false, update() {} };
-
-  const write = ([name, key, kind, fallback, range], values) => {
-    if (locations[name] === null) return;
-    const value = values[key] ?? fallback;
-    if (kind === 3) gl.uniform3fv(locations[name], new Float32Array(value));
-    else gl.uniform1f(locations[name], range ? clamp(value, range[0], range[1]) : value);
-  };
-
-  return {
-    active: true,
-    update(values = {}, { depthNear = 0, depthFar = 1 } = {}) {
-      gl.useProgram(program);
-      if (locations.uShowDepthRange !== null) gl.uniform2fv(locations.uShowDepthRange, new Float32Array([depthNear, depthFar]));
-      for (const entry of SHOW_UNIFORM_TABLE) write(entry, values);
-    },
-  };
-}
+export { SHOW_UNIFORMS, createGaussianShowUniformController } from './gaussian-show-uniforms.mjs';

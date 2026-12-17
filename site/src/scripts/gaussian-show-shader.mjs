@@ -56,11 +56,18 @@ uniform vec3 uShowEye;
 uniform float uShowUp;
 uniform float uShowSmokeSolo;
 uniform float uShowRingAmt;
-uniform float uShowRingTime;
+uniform vec4 uShowDropA;
+uniform vec4 uShowDropB;
+uniform vec4 uShowDropC;
+uniform vec3 uShowDropGain;
 uniform vec3 uShowRingCol;
 uniform float uShowDissolveAmt;
 uniform float uShowDissolveZone;
 uniform float uShowDustScale;
+uniform float uShowVoidAmt;
+uniform vec3 uShowVoidPos;
+uniform float uShowVoidRadius;
+uniform vec3 uShowVoidRim;
 
 // Lights work in the space of the bounds scaled back to the true proportions
 // of the capture (iso), so a cone stays round and narrow on every axis.
@@ -77,16 +84,17 @@ vec3 showSpot(vec3 point, vec3 origin, vec3 direction, vec3 color, vec3 iso) {
 // the fall of the distance and the Henyey-Greenstein phase (g = 0.35), so a
 // beam that comes toward the camera glows more, as at a show. A small halo
 // shows the lamp itself in the haze.
-// Rings of light that leave the centre of the subject one after the other
-// (ANEL of INTER:AKT): two pulses, each fading as it grows.
-float showRing(float distanceToCentre, float time) {
-  float total = 0.0;
-  for (int k = 0; k < 2; k++) {
-    float phase = fract(time * 0.11 + float(k) * 0.5);
-    float offset = (distanceToCentre - phase * 3.0) / 0.22;
-    total += exp(-offset * offset) * smoothstep(0.0, 0.08, phase) * (1.0 - phase);
-  }
-  return total;
+// Drops of light (ANEL of INTER:AKT): a pulse starts at one point of the
+// capture and a round wave spreads from it, with a tail behind the front that
+// lights what it has crossed. It fades fast with the distance, so it stays
+// around its own point and never washes the whole scene.
+float showDrop(vec4 drop, float gain, vec3 point, vec3 iso) {
+  if (gain < 0.001) return 0.0;
+  float reach = length((point - drop.xyz) * iso) + 0.03 * sin(dot(point, vec3(5.0, 3.0, 4.0)));
+  float gap = drop.w - reach;
+  float wave = gap < 0.0 ? exp(-(gap * gap) / 0.008) : exp(-gap / 0.16);
+  float seed = exp(-(reach * reach) / 0.006) * 0.6;
+  return (wave + seed) * gain / (1.0 + 7.0 * reach * reach);
 }
 
 vec3 showBeam(vec3 point, vec3 origin, vec3 direction, vec3 color, vec3 eye, float cone, vec3 iso) {
@@ -154,6 +162,23 @@ export const SHOW_GLSL_POSITION = `
     showGlitchEnv = mix(showGlitchEnv, showRowOn * showRowGlide, showSlideKind) * showGuard;
     showGlitchOffset *= showGuard;
   }
+  // VAZIO (INTER:AKT): a hole outside the subject pulls the near points in with
+  // a slow turn and lets them go again. It works in the local space of the
+  // capture, so the haze (the second splat object) never feels it.
+  float showVoidPull = 0.0;
+  if (uShowVoidAmt > 0.001 && showSmoke < 0.5) {
+    vec3 showNormalized = showUnit * 2.0 - 1.0;
+    vec3 showVoidLocal = uParticleBoundsMin + (uShowVoidPos * 0.5 + 0.5) * showSpan;
+    float showHoleDistance = length((uShowVoidPos - showNormalized) * showIso);
+    showVoidPull = (1.0 - smoothstep(0.0, uShowVoidRadius, showHoleDistance)) * uShowVoidAmt * showGuard;
+    float showTurn = showVoidPull * 1.1;
+    vec3 showAround = particleLocalPos - showVoidLocal;
+    float showCos = cos(showTurn);
+    float showSin = sin(showTurn);
+    vec3 showTurned = vec3(showAround.x * showCos - showAround.z * showSin, showAround.y, showAround.x * showSin + showAround.z * showCos);
+    float showFall = showVoidPull * (0.3 + 0.2 * particleHash(float(index) * 0.31 + 2.0));
+    showGlitchOffset += showVoidLocal + showTurned * (1.0 - showFall) - particleLocalPos;
+  }
 `;
 
 /** Runs before the projection: the depth zone of the splat and the drift of the fog. */
@@ -190,13 +215,17 @@ export const SHOW_GLSL_VIEW = `
     cam.xyz += particleDrift * showLineMask * step(0.6, particleSeed) * uShowDustScale * 0.3;
     cam.y += sin(showCoord * 7.0 + uShowBgTime * 1.3) * showLineMask * uShowDustScale * 0.06;
   }
+  // EXPANDIR: the zone is built from the subject outwards, and taken back. What
+  // lies beyond the front is not built yet: it floats away as dust and fades.
   float showExpandFront = 0.0;
+  float showExpandGone = 0.0;
   if (uShowExpandAmt > 0.001) {
     float showExpandDistance = length(showFocusUnit * vec3(0.8, 1.0, 0.8));
-    float showExpandOffset = (showExpandDistance - uShowExpandR) / 0.22;
+    float showExpandOffset = (showExpandDistance - uShowExpandR) / 0.2;
     showExpandFront = exp(-showExpandOffset * showExpandOffset) * uShowExpandAmt * showGuard;
-    cam.xyz += particleDrift * showExpandFront * 0.07;
-    cam.xyz += particleDrift * showExpandFront * step(0.6, particleSeed) * uShowDustScale * 0.3;
+    showExpandGone = smoothstep(uShowExpandR, uShowExpandR + 0.5, showExpandDistance) * uShowExpandAmt * showGuard;
+    cam.xyz += particleDrift * showExpandGone * uShowDustScale * (0.1 + particleSeed * 0.25);
+    cam.xyz += particleDrift * showExpandFront * 0.05;
     cam.y += sin(showExpandDistance * 9.0 - uShowBgTime * 1.6) * showExpandFront * uShowDustScale * 0.05;
   }
   // ZONAS: the middle or the back ring around the subject dissolves into dust and comes back.
@@ -222,19 +251,20 @@ export const SHOW_GLSL_COLOR = `
     float showFixedField = 1.0 - smoothstep(uShowFixedRadius * 0.2, uShowFixedRadius, length(particleNormalized - uShowFixedPos));
     vec3 showFixedMix = mix(uShowFixedCol2, uShowFixedCol, showFixedField);
     float showFixedRim = showFixedField * (1.0 - showFixedField) * 4.0;
-    showLight += (showFixedMix + vec3(1.0, 0.1, 0.12) * showFixedRim * 0.55) * showFixedField * uShowFixedAmt * 0.8;
+    showLight += (showFixedMix + vec3(1.0, 0.1, 0.12) * showFixedRim * 0.55) * showFixedField * uShowFixedAmt * 1.15;
   }
   if (uShowSpotAmt > 0.001) {
     showLight += (
       showSpot(particleNormalized, uShowSpotPosA, uShowSpotDirA, uShowSpotColA, showIso)
       + showSpot(particleNormalized, uShowSpotPosB, uShowSpotDirB, uShowSpotColB, showIso)
       + showSpot(particleNormalized, uShowSpotPosC, uShowSpotDirC, uShowSpotColC, showIso)
-    ) * uShowSpotAmt * 0.7;
+    ) * uShowSpotAmt * 1.5;
   }
-  vColor.rgb += (particleBaseColor * 1.4 + 0.015) * showLight;
+  // A floor of its own, so a light is seen on the darkest splats too.
+  vColor.rgb += (particleBaseColor * 1.6 + 0.06) * showLight;
   if (showFogDensity > 0.001) {
-    vColor.rgb = mix(vColor.rgb, uShowFogCol * (0.3 + dot(particleBaseColor, vec3(0.75))), clamp(showFogDensity * 0.7, 0.0, 0.5));
-    vColor.rgb += uShowFogCol * showFogDensity * 0.12;
+    vColor.rgb = mix(vColor.rgb, uShowFogCol * (0.3 + dot(particleBaseColor, vec3(0.75))), clamp(showFogDensity * 0.7, 0.0, 0.28));
+    vColor.rgb += uShowFogCol * showFogDensity * 0.05;
   }
   if (uShowZoneAmt > 0.001) {
     float showBand = 1.0 - smoothstep(0.07, 0.22, abs(showDepth - uShowZoneBand));
@@ -248,7 +278,7 @@ export const SHOW_GLSL_COLOR = `
     vColor.rgb += vec3(0.35, 0.6, 1.0) * showGridMask * uShowGridAmt * (0.35 + dot(particleBaseColor, vec3(0.5)));
   }
   vColor.rgb += mix(vec3(0.55, 0.25, 1.0), vec3(1.0, 0.18, 0.3), particleSeed) * showLineMask * (0.2 + dot(particleBaseColor, vec3(0.7))) * 0.6;
-  vColor.rgb += mix(vec3(0.2, 0.55, 1.0), vec3(0.8, 0.3, 1.0), particleSeed) * showExpandFront * (0.2 + dot(particleBaseColor, vec3(0.7))) * 0.7;
+  vColor.rgb += mix(vec3(0.2, 0.55, 1.0), vec3(0.8, 0.3, 1.0), particleSeed) * showExpandFront * (0.2 + dot(particleBaseColor, vec3(0.7))) * 0.9;
   if (uShowBgAmt > 0.001) {
     float showSpark = step(0.982, particleHash(float(index) * 0.37 + 11.0));
     float showTwinkle = pow(0.5 + 0.5 * sin(uShowBgTime * 0.6 + particleHash(float(index) + 5.0) * 40.0), 3.0);
@@ -263,9 +293,13 @@ export const SHOW_GLSL_COLOR = `
     float showRay = smoothstep(0.985, 0.998, showRayAngle);
     vColor.rgb += vec3(0.35, 0.45, 1.0) * (0.1 + particleBaseColor) * showRay * uShowBgAmt * 0.4;
   }
-  float showRingLight = uShowRingAmt > 0.001 ? showRing(length(showFocusUnit * vec3(1.0, 0.6, 1.0)), uShowRingTime) * uShowRingAmt : 0.0;
-  vColor.rgb += uShowRingCol * (particleBaseColor * 1.3 + 0.03) * showRingLight * 0.8;
-  vColor.a *= 1.0 - showDissolve * 0.88;
+  float showRingLight = 0.0;
+  if (uShowRingAmt > 0.001) {
+    showRingLight = max(showDrop(uShowDropA, uShowDropGain.x, particleNormalized, showIso), max(showDrop(uShowDropB, uShowDropGain.y, particleNormalized, showIso), showDrop(uShowDropC, uShowDropGain.z, particleNormalized, showIso))) * uShowRingAmt;
+  }
+  vColor.rgb += uShowRingCol * (particleBaseColor * 1.5 + 0.08) * showRingLight * 2.4;
+  vColor.a *= (1.0 - showDissolve * 0.88) * (1.0 - showExpandGone * 0.7) * (1.0 - showVoidPull * 0.25);
+  vColor.rgb += uShowVoidRim * (0.15 + particleBaseColor) * showVoidPull * (1.0 - showVoidPull * 0.6) * 1.2;
   vColor.rgb += mix(vec3(0.55, 0.3, 1.0), vec3(0.3, 0.6, 1.0), particleSeed) * showDissolve * (1.0 - showDissolve) * 0.5;
   if (showSmoke > 0.5) {
     // A point of smoke has no colour of its own: it shows the light it gathers.
@@ -276,7 +310,7 @@ export const SHOW_GLSL_COLOR = `
       smokeSum += showBeam(particleNormalized, uShowSpotPosB, uShowSpotDirB, uShowSpotColB * uShowSpotAmt, smokeEye, uShowSpotCone, showIso);
       smokeSum += showBeam(particleNormalized, uShowSpotPosC, uShowSpotDirC, uShowSpotColC * uShowSpotAmt, smokeEye, uShowSpotCone, showIso);
     }
-    smokeSum += uShowRingCol * showRingLight;
+    smokeSum += uShowRingCol * showRingLight * 0.15;
     // Rolls of smoke: low-frequency density that drifts slowly upward.
     vec3 smokeFlow = showFocusUnit * 0.55 + vec3(0.0, -uShowUp * uShowBgTime * 0.025, uShowBgTime * 0.015);
     float smokeNoise = (sin(dot(smokeFlow, vec3(2.1, 1.3, 1.7)))
