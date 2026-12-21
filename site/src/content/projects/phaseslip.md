@@ -4,13 +4,22 @@ year: 2026
 role: "Author"
 country: "Palmas, Tocantins, Brazil"
 type: "Phase alignment for multi-mic recordings"
-production: "In development"
+production: "1.0 · Free trials on Gumroad"
+links:
+  - url: "https://gabworm.gumroad.com/l/phaseslip-live-trial"
+    label: "Ableton Live trial (10 days)"
+  - url: "https://gabworm.gumroad.com/l/phaseslip-standalone-trial"
+    label: "Standalone trial (10 days)"
+  - url: "https://gabworm.gumroad.com/l/phaseslip-luna-trial"
+    label: "LUNA trial (20 days)"
+  - url: "https://github.com/ntworm/phaseslip-luna"
+    label: "GitHub (LUNA Add On)"
 tags: ["code", "ableton", "tool", "post-production", "phase"]
 ---
 
 ## PhaseSlip
 
-A tool that lines up the phase of clips recorded by more than one microphone at once, such as the boom and the lavalier on the same line of dialogue, so the voice stays full when both play together. It works on the clips themselves, inside the session, with versions for <a class="entity-link" href="https://www.ableton.com" target="_blank" rel="noopener noreferrer">Ableton Live</a> 12, for LUNA, for hosts with ARA 2, and as a standalone app.
+A tool that lines up the phase of clips recorded by more than one microphone at once, such as the boom and the lavalier on the same line of dialogue, so the voice stays full when both play together. It works on the clips themselves, inside the session. It comes as an extension for <a class="entity-link" href="https://www.ableton.com" target="_blank" rel="noopener noreferrer">Ableton Live</a> 12, as an Add On for LUNA and as a standalone app, each with a free trial; a plugin for hosts with ARA 2 is on the way.
 
 ## Why I built it
 
@@ -30,5 +39,7 @@ The measuring engine is also written in C++, for the plugin. On the 1,200 record
 
 ## Status
 
-- **Versions**: Ableton Live 12 extension; LUNA add-on; ARA 2 plugin in VST3 and AU; standalone app for Windows and macOS
-- **Stage**: in development, not released yet
+- **Available now**: the Ableton Live 12 extension (Windows, 10-day trial), the standalone app (Windows, 10-day trial) and the LUNA Add On (20-day trial, also on UA Universe)
+- **macOS**: the Live and standalone builds for Apple Silicon and Intel are in testing
+- **In development**: an ARA 2 plugin in VST3 and AU
+- **Licence**: each version has its own key and its own trial, one per computer; everything runs on the computer, and the only connection is the licence check

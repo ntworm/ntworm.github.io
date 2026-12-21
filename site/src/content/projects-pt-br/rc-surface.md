@@ -2,12 +2,16 @@
 role: "Autor"
 country: "Palmas, Tocantins, Brasil"
 type: "Extensão para Ableton Live"
-production: "2.1 · Código-fonte disponível · PolyForm Noncommercial 1.0.0"
+production: "Live 2.1 · Código-fonte disponível · PolyForm Noncommercial 1.0.0 · LUNA 1.0 · US$ 19,90"
 links:
   - url: "https://ntworm.github.io/rc-surface/"
     label: "Página do projeto"
   - url: "https://github.com/ntworm/rc-surface/releases/latest"
     label: "Versão mais recente"
+  - url: "https://gabworm.gumroad.com/l/rc-surface-luna"
+    label: "RC Surface para LUNA (US$ 19,90)"
+  - url: "https://gabworm.gumroad.com/l/rc-surface-luna-trial"
+    label: "Teste grátis de 30 dias no LUNA"
 ---
 
 ## RC Surface
@@ -43,3 +47,7 @@ A página REC é uma estação de gravação para o músico que grava a si mesmo
 Uma barra de captura serve a três vistas. A **Record** prepara o take: pre-roll de 1, 2 ou 4 compassos, número de passadas (1, 2, 3 ou sem fim), início e fim tirados dos marcadores do Set, e o metrônomo. A **Arrangement** mostra os marcadores e os clips numa linha do tempo, com os takes de cada lane, e a **Clip** grava na Session. A segurança vem primeiro: a página nunca cria faixa nem marcador, abrir a página ou trocar de vista nunca arma nada nem dá play, e armar fica bloqueado com o transporte rodando, porque no Live isso começaria a gravar na hora. A REC lê o transporte pelo AbletonOSC.
 
 A parte de rede foi feita para o palco. A aba Network escolhe o endereço que o celular alcança, reconhece o hotspot de um celular (iPhone ou Android) e lista cada endereço com o seu QR code, então um show pode rodar no hotspot do próprio celular. O computador cria o próprio certificado local, que o celular instala uma vez por um QR code. A versão 2.1.1 roda no Live 12.4.5 Suite ou mais novo com Extensions; REC, sync, Launch Clip e Jump to Cue precisam do AbletonOSC. A licença é de código-fonte disponível, PolyForm Noncommercial 1.0.0.
+
+## RC Surface para LUNA
+
+Desde dezembro de 2026 a superfície também roda dentro do LUNA, a DAW da Universal Audio, como Add On: o RC Surface for LUNA 1.0. Ele controla a sessão do LUNA pelo celular, sem aplicativo à parte, e o celular se conecta por WebRTC na mesma rede. Precisa do LUNA 3.1.3 ou mais novo, e do 3.1.4 ou mais novo para o acesso aos fones. Custa US$ 19,90 no Gumroad, uma chave por computador, e o teste grátis dura 30 dias. O envio de relatórios de falha é opcional e vem desligado.

@@ -27,7 +27,7 @@ A second computer can follow the first. Each computer chooses its role, Master o
 
 ## Standalone app
 
-In development: a standalone app that runs the show outside Live's extension host, with the show, the setlists, the settings and the network in one window, and the stage view on the phones through the QR code. It starts with Live; other DAWs come later.
+Out now, with its [own page](/work/rc-setlist-app) and a free 10-day trial: a standalone app that runs the show outside Live's extension host, with the show, the setlists, the settings and the network in one window, and the stage view on the phones through the QR code. It starts with Live; other DAWs come later.
 
 ## Status
 

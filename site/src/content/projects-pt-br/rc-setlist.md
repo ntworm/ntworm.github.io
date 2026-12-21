@@ -22,7 +22,7 @@ Um segundo computador pode seguir o primeiro. Cada computador escolhe o próprio
 
 ## Aplicativo standalone
 
-Em desenvolvimento: um aplicativo standalone que roda o show fora do host de extensões do Live, com o show, os setlists, os ajustes e a rede numa só janela, e a tela de palco nos celulares pelo QR code. Ele começa pelo Live; outras DAWs vêm depois.
+Já saiu, com [página própria](/pt-br/work/rc-setlist-app) e teste grátis de 10 dias: um aplicativo standalone que roda o show fora do host de extensões do Live, com o show, os setlists, os ajustes e a rede numa só janela, e a tela de palco nos celulares pelo QR code. Ele começa pelo Live; outras DAWs vêm depois.
 
 ## Situação
 

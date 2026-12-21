@@ -2,12 +2,21 @@
 role: "Autor"
 country: "Palmas, Tocantins, Brasil"
 type: "Alinhamento de fase para gravações com vários microfones"
-production: "Em desenvolvimento"
+production: "1.0 · Testes grátis no Gumroad"
+links:
+  - url: "https://gabworm.gumroad.com/l/phaseslip-live-trial"
+    label: "Teste para Ableton Live (10 dias)"
+  - url: "https://gabworm.gumroad.com/l/phaseslip-standalone-trial"
+    label: "Teste do standalone (10 dias)"
+  - url: "https://gabworm.gumroad.com/l/phaseslip-luna-trial"
+    label: "Teste para LUNA (20 dias)"
+  - url: "https://github.com/ntworm/phaseslip-luna"
+    label: "GitHub (Add On do LUNA)"
 ---
 
 ## PhaseSlip
 
-Uma ferramenta que alinha a fase de clips gravados por mais de um microfone ao mesmo tempo, como o boom e a lapela na mesma fala, para que a voz continue cheia quando os dois tocam juntos. Ela trabalha nos próprios clips, dentro da sessão, com versões para o <a class="entity-link" href="https://www.ableton.com" target="_blank" rel="noopener noreferrer">Ableton Live</a> 12, para o LUNA, para programas com ARA 2 e como aplicativo standalone.
+Uma ferramenta que alinha a fase de clips gravados por mais de um microfone ao mesmo tempo, como o boom e a lapela na mesma fala, para que a voz continue cheia quando os dois tocam juntos. Ela trabalha nos próprios clips, dentro da sessão. Ela sai como extensão para o <a class="entity-link" href="https://www.ableton.com" target="_blank" rel="noopener noreferrer">Ableton Live</a> 12, como Add On para o LUNA e como aplicativo standalone, cada um com teste grátis; um plugin para programas com ARA 2 está a caminho.
 
 ## Por que construí
 
@@ -27,5 +36,7 @@ O motor de medição também foi escrito em C++, para o plugin. Nos 1.200 pares 
 
 ## Situação
 
-- **Versões**: extensão para Ableton Live 12; add-on para LUNA; plugin ARA 2 em VST3 e AU; aplicativo standalone para Windows e macOS
-- **Etapa**: em desenvolvimento, ainda sem lançamento
+- **Disponível agora**: a extensão para Ableton Live 12 (Windows, teste de 10 dias), o aplicativo standalone (Windows, teste de 10 dias) e o Add On do LUNA (teste de 20 dias, também no UA Universe)
+- **macOS**: as versões do Live e do standalone para Apple Silicon e Intel estão em teste
+- **Em desenvolvimento**: um plugin ARA 2 em VST3 e AU
+- **Licença**: cada versão tem a sua chave e o seu teste, um por computador; tudo roda no computador, e a única conexão é a verificação da licença

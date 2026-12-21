@@ -4,7 +4,7 @@ year: 2026
 role: "Author"
 country: "Palmas, Tocantins, Brazil"
 type: "Ableton Live Extension"
-production: "2.1 · Source-available · PolyForm Noncommercial 1.0.0"
+production: "Live 2.1 · Source-available · PolyForm Noncommercial 1.0.0 · LUNA 1.0 · US$19.90"
 links:
   - url: "https://github.com/ntworm/rc-surface"
     label: "GitHub"
@@ -12,6 +12,10 @@ links:
     label: "Landing"
   - url: "https://github.com/ntworm/rc-surface/releases/latest"
     label: "Latest release"
+  - url: "https://gabworm.gumroad.com/l/rc-surface-luna"
+    label: "RC Surface for LUNA (US$19.90)"
+  - url: "https://gabworm.gumroad.com/l/rc-surface-luna-trial"
+    label: "LUNA free 30-day trial"
 tags: ["code", "ableton", "tool"]
 ---
 
@@ -48,3 +52,7 @@ The REC page is a recording station for the musician who is recording themselves
 One capture bar is shared by three views. **Record** sets up a take: pre-roll of 1, 2 or 4 bars, the number of passes (1, 2, 3 or endless), the start and end taken from the Set's markers, and the metronome. **Arrangement** shows the markers and the clips on a timeline, with the takes of each lane, and **Clip** records into the Session. Safety comes first: the page never creates a track or a marker, opening it or changing view never arms anything or starts playback, and arming is blocked while the transport is running, because in Live that would start recording at once. REC reads the transport through AbletonOSC.
 
 The network side was built for the stage. The Network tab picks the address the phone can reach, recognises a phone hotspot (iPhone or Android) and lists every address with its own QR code, so a show can run on the phone's own hotspot. The computer creates its own local certificate, which the phone installs once from a QR code. Version 2.1.1 runs on Live 12.4.5 Suite or later with Extensions; REC, sync, Launch Clip and Jump to Cue need AbletonOSC. The license is source-available, PolyForm Noncommercial 1.0.0.
+
+## RC Surface for LUNA
+
+Since December 2026 the surface also runs inside LUNA, Universal Audio's DAW, as an Add On: RC Surface for LUNA 1.0. It controls the LUNA session from the phone, with no separate app, and the phone connects over WebRTC on the same network. It needs LUNA 3.1.3 or later, and 3.1.4 or later for headphone access. It costs US$19.90 on Gumroad, one key per computer, and the free trial lasts 30 days. Failure reports are optional and off by default.

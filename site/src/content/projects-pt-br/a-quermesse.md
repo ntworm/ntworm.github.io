@@ -1,5 +1,5 @@
 ---
-role: "Assistente de som"
+role: "Técnico de som"
 country: "Palmas, Tocantins, Brasil"
 type: "Longa-metragem"
 ---
@@ -12,9 +12,9 @@ A história acompanha Miguel — vivido por Christian Malheiros —, um jovem co
 
 As filmagens aconteceram entre abril e maio de 2026, em Palmas e no interior do Tocantins — incluindo Natividade e Livramento —, com uma equipe majoritariamente local (114 profissionais contratados, 95% do Tocantins, e 85% do elenco formado por artistas da região).
 
-## No set como assistente de som
+## No set como técnico de som
 
-Minha função no filme foi de assistente de som na equipe de som direto. No set, operei o gravador, coloquei e ajustei as lapelas no elenco, montei os booms e mantive o setup de som pronto entre um plano e outro, ao lado do microfonista e do técnico de som direto, ao longo de longas diárias no calor do Tocantins. O equipamento de som direto girava em torno de um gravador Sound Devices MixPre-6, microfones Schoeps em configuração estéreo Mid-Side (MS) para as ambiências de locação, shotgun no boom e microfones de lapela sem fio.
+Fui técnico de som na equipe de som direto. No set, operei o gravador, coloquei e ajustei as lapelas no elenco, montei os booms e mantive o setup de som pronto entre um plano e outro, ao lado do microfonista e do técnico de som direto, ao longo de longas diárias no calor do Tocantins. O equipamento de som direto girava em torno de um gravador Sound Devices MixPre-6, microfones Schoeps em configuração estéreo Mid-Side (MS) para as ambiências de locação, shotgun no boom e microfones de lapela sem fio.
 
 A maior parte das diárias foi ao ar livre ou em espaços comunitários em plena atividade (igrejas, povoados, ruas). O vento e o burburinho do entorno foram as limitações constantes; nos interiores, a troca entre setups precisava ser rápida, porque o cronograma era apertado e as locações tinham de ser devolvidas no mesmo dia.
 
@@ -27,7 +27,7 @@ Foi uma equipe local do começo ao fim, e isso fez diferença. Trabalhar numa pr
 - **Departamento de som**:
   - **Técnico de som direto**: Diogo Goltara
   - **Microfonista**: Yuri Vilar (Yuri Grooveman)
-  - **Assistente de som**: Gabriel Worm
+  - **Técnico de som**: Gabriel Worm
   - **Equipamento de som direto**: gravador Sound Devices MixPre-6, conjunto estéreo Schoeps em MS, shotgun no boom e lapelas sem fio no elenco
 - **Protagonista**: Christian Malheiros
 - **Participação especial**: Augusto Madeira

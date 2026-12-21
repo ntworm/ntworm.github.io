@@ -2,7 +2,7 @@
 role: "Autor"
 country: "Palmas, Tocantins, Brasil"
 type: "App para desktop para o Ableton Live"
-production: "1.0.0 · Windows · Teste grátis de 10 dias"
+production: "1.0.1 · Windows, macOS em teste · US$ 19,90 · Teste grátis de 10 dias"
 links:
   - url: "https://gabworm.gumroad.com/l/rc-setlist-trial"
     label: "Teste grátis de 10 dias"
@@ -23,4 +23,4 @@ A letra é sincronizada numa janela própria: dê play na música e aperte Espa�
 
 <figure><img src="/work/rc-setlist-app/inline/control.png" alt="A página Control no celular, com a música e a seção ativas, o andamento, o tempo de show, a linha da letra e os botões de transporte" width="780" height="1688" loading="lazy" /></figure>
 
-O RC Setlist 1.0.0 foi testado no Windows 10 e 11 com o Ableton Live. O teste grátis dura 10 dias a partir da primeira ativação, um por computador, e quando acaba as páginas de palco param até uma chave paga ser ativada, então ensaie o show inteiro dentro desses dias, não na noite da apresentação. Depois da ativação, a licença funciona offline por até 14 dias e se renova sozinha quando há conexão. A extensão para o Live que veio antes, grátis para uso não comercial, continua com [a página dela](/pt-br/work/rc-setlist).
+O RC Setlist 1.0.1 foi testado no Windows 10 e 11 com o Ableton Live; a versão para macOS, do macOS 13 em diante, ainda está em teste. A licença custa US$ 19,90, pagamento único. O teste grátis dura 10 dias a partir da primeira ativação, um por computador, e quando acaba as páginas de palco param até uma chave paga ser ativada, então ensaie o show inteiro dentro desses dias, não na noite da apresentação. Depois da ativação, a licença funciona offline por até 14 dias e se renova sozinha quando há conexão. A extensão para o Live que veio antes, grátis para uso não comercial, continua com [a página dela](/pt-br/work/rc-setlist).

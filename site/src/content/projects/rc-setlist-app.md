@@ -4,7 +4,7 @@ year: 2026
 role: "Author"
 country: "Palmas, Tocantins, Brazil"
 type: "Desktop app for Ableton Live"
-production: "1.0.0 · Windows · Free 10-day trial"
+production: "1.0.1 · Windows, macOS in testing · US$19.90 · Free 10-day trial"
 links:
   - url: "https://gabworm.gumroad.com/l/rc-setlist-trial"
     label: "Free 10-day trial"
@@ -26,4 +26,4 @@ Lyrics are timed in a window of their own: play the song and press Space as each
 
 <figure><img src="/work/rc-setlist-app/inline/control.png" alt="The Control page on a phone, with the active song and section, tempo, show time, the current lyric line and the transport buttons" width="780" height="1688" loading="lazy" /></figure>
 
-RC Setlist 1.0.0 is tested on Windows 10 and 11 with Ableton Live. The free trial lasts 10 days from the first activation, one per computer, and when it ends the stage pages stop until a paid key is activated, so rehearse the whole show inside those days rather than on the night of the gig. After activation the licence works offline for up to 14 days and renews itself when there is a connection. The extension for Live that came first, free for noncommercial use, still has [its own page](/work/rc-setlist).
+RC Setlist 1.0.1 is tested on Windows 10 and 11 with Ableton Live; the macOS build, for macOS 13 or newer, is still in testing. The licence is US$19.90, a one-time payment. The free trial lasts 10 days from the first activation, one per computer, and when it ends the stage pages stop until a paid key is activated, so rehearse the whole show inside those days rather than on the night of the gig. After activation the licence works offline for up to 14 days and renews itself when there is a connection. The extension for Live that came first, free for noncommercial use, still has [its own page](/work/rc-setlist).
