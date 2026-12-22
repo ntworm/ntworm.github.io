@@ -1,3 +1,5 @@
+import { withProductFacts } from './products.mjs';
+
 // The opening panel alternates disciplines rather than introducing a single
 // specialty. Detailed chapters reuse the same projects and case routes.
 export const OVERVIEW_WORK_IDS = Object.freeze([
@@ -7,7 +9,7 @@ export const OVERVIEW_WORK_IDS = Object.freeze([
   'kakofoni-orquestra',
   'em-agosto-chove',
   'this-feminine-side',
-  'rc-setlist',
+  'rc-setlist-app',
   'lucy',
 ]);
 
@@ -200,6 +202,14 @@ export const DISCIPLINE_BY_ID = Object.freeze({
   sopru: 'performance',
 });
 
+// The index reads by area, art first; inside each area the newest comes first.
+export const ARCHIVE_GROUPS = Object.freeze([
+  { id: 'cinema', disciplines: ['cinema'], en: 'Film and television', pt: 'Cinema e televisão' },
+  { id: 'music', disciplines: ['music', 'production', 'performance'], en: 'Music and stage', pt: 'Música e palco' },
+  { id: 'generative', disciplines: ['generative', 'sound art'], en: 'Generative and sound art', pt: 'Arte generativa e sonora' },
+  { id: 'tools', disciplines: ['tools'], en: 'Software', pt: 'Programas' },
+]);
+
 const REQUIRED_WORK_IDS = [...new Set([...OVERVIEW_WORK_IDS, ...FEATURED_WORK_IDS, ...MORE_WORK_IDS])];
 
 // Undated work (no confirmed year) sorts after every dated entry.
@@ -260,7 +270,7 @@ export function buildWorkPresentation(projects, { locale = 'en' } = {}) {
 
     decoratedById.set(project.id, Object.freeze({
       ...project,
-      data: Object.freeze({ ...project.data }),
+      data: Object.freeze({ ...withProductFacts(project.id, project.data, locale === 'pt' ? 'pt' : 'en') }),
       presentation: Object.freeze({ discipline, ...featuredPresentation }),
     }));
   }
@@ -275,6 +285,11 @@ export function buildWorkPresentation(projects, { locale = 'en' } = {}) {
 
   const featured = Object.freeze(FEATURED_WORK_IDS.map((id) => decoratedById.get(id)));
   const more = Object.freeze(MORE_WORK_IDS.map((id) => decoratedById.get(id)));
+  const archiveGroups = Object.freeze(ARCHIVE_GROUPS.map((group) => Object.freeze({
+    id: group.id,
+    title: locale === 'pt' ? group.pt : group.en,
+    projects: Object.freeze(archive.filter(({ id }) => group.disciplines.includes(DISCIPLINE_BY_ID[id]))),
+  })));
   const isAudiovisual = (project) => !['tools', 'generative'].includes(DISCIPLINE_BY_ID[project.id]);
 
   return Object.freeze({
@@ -286,5 +301,6 @@ export function buildWorkPresentation(projects, { locale = 'en' } = {}) {
       more: Object.freeze(more.filter(isAudiovisual)),
     }),
     archive,
+    archiveGroups,
   });
 }

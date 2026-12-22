@@ -14,5 +14,5 @@ A 2024 advertisement for Universidade Lusófona's "Futuro Realizado" campaign. S
 
 ## Links
 
-- Lusófona: https://www.ulusofona.pt/noticias/futuro-realizado-2024
-- YouTube: https://www.youtube.com/watch?v=-fCFNeRiaFQ
+- [Lusófona](https://www.ulusofona.pt/noticias/futuro-realizado-2024)
+- [YouTube](https://www.youtube.com/watch?v=-fCFNeRiaFQ)

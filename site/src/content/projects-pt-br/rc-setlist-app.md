@@ -2,16 +2,14 @@
 role: "Autor"
 country: "Palmas, Tocantins, Brasil"
 type: "App para desktop para o Ableton Live"
-production: "1.0.1 · Windows, macOS em teste · US$ 19,90 · Teste grátis de 10 dias"
 links:
-  - url: "https://gabworm.gumroad.com/l/rc-setlist-trial"
-    label: "Teste grátis de 10 dias"
   - url: "https://ntworm.github.io/rc-setlist-desktop/"
     label: "Página do produto"
 ---
 
 ## RC Setlist
-A banda pede outra música e todo mundo espera enquanto o baterista procura no Arrangement. O RC Setlist é uma janela que fica ao lado do <a class="entity-link" href="https://www.ableton.com" target="_blank" rel="noopener noreferrer">Ableton Live</a> no Windows e transforma os localizadores do Set numa ordem de show: músicas, e as seções dentro de cada música. Escolha a próxima, o Live salta para o localizador na quantização global e, com a contagem ligada, o Play conta um compasso antes do playback começar.
+
+O RC Setlist é uma janela que fica ao lado do <a class="entity-link" href="https://www.ableton.com" target="_blank" rel="noopener noreferrer">Ableton Live</a> e transforma os locators do Set numa ordem de show: músicas, e as seções dentro de cada música. Escolha a próxima, o Live salta para o locator na quantização global e, com a contagem ligada, o Play conta um compasso antes do playback começar.
 
 <figure><img src="/work/rc-setlist-app/inline/show.png" alt="A janela do RC Setlist no Windows, com a aba Show aberta: a música e a seção atuais no topo, o setlist no meio e os botões de guia, click, contagem e transporte embaixo" width="438" height="932" loading="lazy" /></figure>
 
@@ -23,4 +21,4 @@ A letra é sincronizada numa janela própria: dê play na música e aperte Espa�
 
 <figure><img src="/work/rc-setlist-app/inline/control.png" alt="A página Control no celular, com a música e a seção ativas, o andamento, o tempo de show, a linha da letra e os botões de transporte" width="780" height="1688" loading="lazy" /></figure>
 
-O RC Setlist 1.0.1 foi testado no Windows 10 e 11 com o Ableton Live; a versão para macOS, do macOS 13 em diante, ainda está em teste. A licença custa US$ 19,90, pagamento único. O teste grátis dura 10 dias a partir da primeira ativação, um por computador, e quando acaba as páginas de palco param até uma chave paga ser ativada, então ensaie o show inteiro dentro desses dias, não na noite da apresentação. Depois da ativação, a licença funciona offline por até 14 dias e se renova sozinha quando há conexão. A extensão para o Live que veio antes, grátis para uso não comercial, continua com [a página dela](/pt-br/work/rc-setlist).
+O RC Setlist foi testado no Windows 10 e 11 com o Ableton Live. O download também traz uma versão para Mac, do macOS 13 em diante, com Apple Silicon ou Intel, que ainda não foi testada com o Live num Mac: use o teste para conferir antes de um show. A licença é um pagamento único. O teste grátis conta a partir da primeira ativação, um por computador, e quando acaba as páginas de palco param até uma chave paga ser ativada, então ensaie o show inteiro dentro desses dias, não na noite da apresentação. Depois da ativação, a licença funciona offline por até 14 dias e se renova sozinha quando há conexão. A extensão para o Live que veio antes, grátis para uso não comercial, continua com [a página dela](/pt-br/work/rc-setlist).

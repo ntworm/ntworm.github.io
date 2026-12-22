@@ -74,7 +74,8 @@ function codeSignature(html) {
     lowerPlacement: (html.match(/data-placement="section-left"/g) ?? []).length,
     cameraMotion: (html.match(/data-camera-motion="1"/g) ?? []).length,
     github: (html.match(/class="gh-card"/g) ?? []).length,
-    tools: (html.match(/class="tool-card"/g) ?? []).length,
+    products: (html.match(/data-product="/g) ?? []).length,
+    artworks: (html.match(/data-artwork="/g) ?? []).length,
     lower: (html.match(/class="code__lower-showcase"/g) ?? []).length,
     fxhash: (html.match(/class="fxhash"/g) ?? []).length,
     splats: (html.match(/class="splats-card"/g) ?? []).length,
@@ -96,17 +97,17 @@ test('homepage renders seven finite chapters once and in order', () => {
   const chapters = [...html.matchAll(/data-portfolio-chapter="(about|projects|code|work|archive|practice|contact)"/g)]
     .map((match) => match[1]);
 
-  assert.deepEqual(chapters, ['about', 'practice', 'projects', 'code', 'work', 'archive', 'contact']);
+  assert.deepEqual(chapters, ['about', 'projects', 'work', 'code', 'archive', 'practice', 'contact']);
   for (const id of chapters) assert.match(html, new RegExp(`id="${id}"`));
 });
 
-test('mixed project panel follows the opening and practice and offers every case without waiting for animation', () => {
+test('mixed project panel follows the opening and offers every case without waiting for animation', () => {
   for (const prefix of ['', 'pt-br/']) {
     const html = readFileSync(join(distDir, prefix, 'index.html'), 'utf8');
-    const about = chapterSlice(html, 'about', 'practice');
-    const panel = chapterSlice(html, 'projects', 'code');
-    const work = chapterSlice(html, 'work', 'archive');
-    const practice = chapterSlice(html, 'practice', 'projects');
+    const about = chapterSlice(html, 'about', 'projects');
+    const panel = chapterSlice(html, 'projects', 'work');
+    const work = chapterSlice(html, 'work', 'code');
+    const practice = chapterSlice(html, 'practice', 'contact');
     const path = prefix ? '/pt-br' : '';
     const links = [...panel.matchAll(/<a\b[^>]*data-overview-project="[^"]+"[^>]*>/g)].map(([tag]) => tag);
     assert.deepEqual(links.map((tag) => attr(tag, 'data-overview-project')), OVERVIEW_WORK_IDS);
@@ -131,7 +132,7 @@ test('mixed project panel follows the opening and practice and offers every case
     assert.doesNotMatch(about, /class="portfolio-about__thread"/);
     assert.match(practice, /class="portfolio-about__thread"/);
     assert.match(panel, prefix ? /Som, música, código e imagem\./ : /Sound, music, code, and moving image\./);
-    assert.match(panel, new RegExp(`href="${path}/#code"`));
+    assert.match(panel, new RegExp(`href="${path}/#products"`));
     assert.match(panel, new RegExp(`href="${path}/#generative"`));
     assert.match(html, /id="generative"/);
   }
@@ -155,7 +156,7 @@ test('public homepage serves the continuous portfolio as the primary experience'
   const chapters = [...html.matchAll(/data-portfolio-chapter="(about|projects|code|work|archive|practice|contact)"/g)]
     .map((match) => match[1]);
 
-  assert.deepEqual(chapters, ['about', 'practice', 'projects', 'code', 'work', 'archive', 'contact']);
+  assert.deepEqual(chapters, ['about', 'projects', 'work', 'code', 'archive', 'practice', 'contact']);
   assert.match(html, /<title>Sound, Music &amp; Creative Systems &mdash; Gabriel Worm/);
 });
 
@@ -167,7 +168,7 @@ test('homepage renders the approved Work tiers', () => {
   assert.deepEqual(ids('more'), buildWorkPresentation(loadProjects()).audiovisual.more.map((project) => project.id));
   assert.deepEqual(
     ids('archive'),
-    buildWorkPresentation(loadProjects()).archive.map((project) => project.id),
+    buildWorkPresentation(loadProjects()).archiveGroups.flatMap((group) => group.projects.map((project) => project.id)),
   );
 });
 
@@ -218,7 +219,7 @@ test('About headline and portrait choreography are progressive and motion-safe',
 
 test('About carries the existing manifesto and four practice areas into one editorial thread', () => {
   const html = readFileSync(join(distDir, 'index.html'), 'utf8');
-  const about = chapterSlice(html, 'practice', 'projects');
+  const about = chapterSlice(html, 'practice', 'contact');
 
   assert.match(about, /Three movements\. Four areas\. One thread\./);
   assert.match(about, /I work at the intersection of film sound, music production, and creative tooling\./);
@@ -233,12 +234,12 @@ test('About carries the existing manifesto and four practice areas into one edit
   assert.match(about, /Recent work includes\s+<a[^>]*>O Compositor<\/a>/);
 });
 
-test('one Lines and Cells surface spans the opening and project panel and dissolves before Code', () => {
+test('one Lines and Cells surface spans the opening and project panel and dissolves before Work', () => {
   const html = readFileSync(join(distDir, 'index.html'), 'utf8');
   const openingStart = html.indexOf('data-portfolio-opening');
-  const codeStart = html.indexOf('data-portfolio-chapter="code"');
+  const codeStart = html.indexOf('data-portfolio-chapter="work"');
   const opening = html.slice(openingStart, codeStart);
-  const work = chapterSlice(html, 'work', 'archive');
+  const work = chapterSlice(html, 'work', 'code');
   const source = existsSync(hydraBackgroundPath) ? readFileSync(hydraBackgroundPath, 'utf8') : '';
   const sketch = readFileSync(join(process.cwd(), 'public', 'hydra', 'lines-and-cells.mjs'), 'utf8');
   const aboutSource = readFileSync(aboutChapterPath, 'utf8');
@@ -250,10 +251,10 @@ test('one Lines and Cells surface spans the opening and project panel and dissol
   assert.equal((html.match(/data-hydra-src=/g) ?? []).length, 1);
   assert.match(opening, /class="portfolio-opening__live-bg"/);
   assert.ok(opening.indexOf('class="portfolio-opening__live-bg"') < opening.indexOf('class="portfolio-about__hero"'));
-  assert.match(opening, /data-portfolio-chapter="practice"/);
+  assert.doesNotMatch(opening, /data-portfolio-chapter="practice"/);
   assert.match(opening, /data-portfolio-chapter="projects"/);
   const openingMarkup = opening.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '');
-  assert.match(openingMarkup, /<\/section>\s*<\/div>\s*<div class="code-chapter" id="code"[^>]*$/);
+  assert.match(openingMarkup, /<\/section>\s*<\/div>\s*<section id="work"[^>]*$/);
   assert.match(html, /class="portfolio-opening__live-stage"/);
   assert.match(html, /title="Lines and Cells live generative background"/);
   assert.match(html, /width="640"/);
@@ -271,7 +272,7 @@ test('one Lines and Cells surface spans the opening and project panel and dissol
   assert.match(openingSource, /import HydraBackground from '\.\.\/HydraBackground\.astro';/);
   assert.match(openingSource, /<HydraBackground\s*\/>/);
   for (const page of [homepage, readFileSync(join(process.cwd(), 'src', 'pages', 'pt-br', 'index.astro'), 'utf8')]) {
-    assert.match(page, /<PortfolioOpening>\s*<AboutChapter\s*\/>\s*<AboutChapter part="practice"\s*\/>\s*<WorkChapter presentation=\{work\} mode="overview"\s*\/>\s*<\/PortfolioOpening>\s*<CodeChapter\s*\/>/s);
+    assert.match(page, /<PortfolioOpening>\s*<AboutChapter\s*\/>\s*<WorkChapter presentation=\{work\} mode="overview"\s*\/>\s*<\/PortfolioOpening>\s*<WorkChapter presentation=\{work\}\s*\/>\s*<CodeChapter\s*\/>/s);
   }
   assert.match(source, /\.portfolio-opening__live-bg\s*\{[^}]*position:\s*absolute;[^}]*top:\s*-?[\d.]+vh;[^}]*bottom:\s*0;[^}]*left:\s*50%;[^}]*width:\s*100vw;[^}]*transform:\s*translateX\(-50%\);[^}]*z-index:\s*0;[^}]*pointer-events:\s*none;[^}]*overflow:\s*hidden;/s);
   assert.doesNotMatch(source, /position:\s*fixed/);
@@ -290,8 +291,8 @@ test('one Lines and Cells surface spans the opening and project panel and dissol
 
 test('general project panel pairs the editorial statement with a mixed spotlight and area links', () => {
   const html = readFileSync(join(distDir, 'index.html'), 'utf8');
-  const work = chapterSlice(html, 'projects', 'code');
-  const audiovisual = chapterSlice(html, 'work', 'archive');
+  const work = chapterSlice(html, 'projects', 'work');
+  const audiovisual = chapterSlice(html, 'work', 'code');
   const source = readFileSync(workChapterPath, 'utf8');
 
   assert.match(work, /class="portfolio-work__hero"/);
@@ -299,7 +300,7 @@ test('general project panel pairs the editorial statement with a mixed spotlight
   assert.match(work, /aria-label="Practice areas"/);
   assert.match(work, /Film &amp; television/);
   assert.match(work, /Music &amp; live sound/);
-  assert.match(work, /Performance interfaces/);
+  assert.match(work, /Software/);
   assert.match(work, /Generative art/);
   assert.match(source, /createSpotlightController/);
   assert.match(source, /motionQuery\.addEventListener\('change', syncReducedMotion\)/);
@@ -319,8 +320,8 @@ test('general project panel pairs the editorial statement with a mixed spotlight
 
 test('featured entries alone render summaries and explicit orientation classes', () => {
   const html = readFileSync(join(distDir, 'index.html'), 'utf8');
-  const work = chapterSlice(html, 'work', 'archive');
-  const archiveChapter = chapterSlice(html, 'archive', 'contact');
+  const work = chapterSlice(html, 'work', 'code');
+  const archiveChapter = chapterSlice(html, 'archive', 'practice');
   const featured = workEntries(work, 'featured');
   const more = workEntries(work, 'more');
   const archive = workEntries(archiveChapter, 'archive');
@@ -363,7 +364,7 @@ test('featured factual highlights live inside the existing summary and turn ambe
 
 test('featured projects reveal a diffused poster backdrop and zoom both image layers on hover', () => {
   const html = readFileSync(join(distDir, 'index.html'), 'utf8');
-  const work = chapterSlice(html, 'work', 'archive');
+  const work = chapterSlice(html, 'work', 'code');
   const featured = workEntries(work, 'featured');
   const source = readFileSync(workEntryPath, 'utf8');
 
@@ -433,7 +434,7 @@ test('Work and relocated Archive stack above Code content without masking Gaussi
 
 test('homepage renders the complete Code structure once', () => {
   const homepage = readFileSync(join(distDir, 'index.html'), 'utf8');
-  const code = chapterSlice(homepage, 'code', 'work');
+  const code = chapterSlice(homepage, 'code', 'archive');
 
   assert.deepEqual(codeSignature(code), {
     hero: 1,
@@ -443,42 +444,29 @@ test('homepage renders the complete Code structure once', () => {
     lowerPlacement: 1,
     cameraMotion: 2,
     github: 1,
-    tools: 8,
+    products: 7,
+    artworks: 3,
     lower: 1,
     fxhash: 1,
     splats: 1,
   });
-  assert.equal((code.match(/<a\b[^>]*class="tool-card__media"/g) ?? []).length, 0);
-  assert.equal((code.match(/<div\b[^>]*class="tool-card__media"[^>]*aria-hidden="true"/g) ?? []).length, 8);
 });
 
 test('opening leads to the general panel and musical tools keep project-to-source discovery', () => {
   for (const prefix of ['', 'pt-br/']) {
     const html = readFileSync(join(distDir, prefix, 'index.html'), 'utf8');
     const about = chapterSlice(html, 'about', 'projects');
-    const code = chapterSlice(html, 'code', 'work');
+    const code = chapterSlice(html, 'code', 'archive');
     const routePrefix = prefix ? '/pt-br' : '';
     const entry = [...about.matchAll(/<a\b[^>]*class="portfolio-about__projects-link mono"[^>]*>/g)];
     assert.equal(entry.length, 1, `${prefix || 'en'} has one initial project entry`);
     assert.equal(attr(entry[0][0], 'href'), `${routePrefix}/#projects`);
 
-    const cards = [...code.matchAll(/<article\b[^>]*class="tool-card"[^>]*>[\s\S]*?<\/article>/g)]
-      .map((match) => match[0]);
-    assert.deepEqual(cards.slice(0, 4).map((card) => attr(card, 'data-tool')), ['aafton', 'phaseslip', 'rc-surface', 'rc-setlist']);
-    for (const card of cards.slice(0, 4)) {
-      assert.equal(attr(card, 'data-featured'), 'true');
-    }
-    const aafton = cards[0].match(/<div class="tool-card__actions"[^>]*>[\s\S]*?<\/div>/)?.[0] ?? '';
-    assert.deepEqual([...aafton.matchAll(/<a\b[^>]*>/g)].map((match) => attr(match[0], 'href')), [`${routePrefix}/work/aafton`]);
-    for (const card of cards.slice(2, 4)) {
-      const slug = attr(card, 'data-tool');
-      assert.equal(attr(card, 'data-featured'), 'true');
-      assert.match(card, /PolyForm Noncommercial 1\.0\.0/);
-      const actions = card.match(/<div class="tool-card__actions"[^>]*>[\s\S]*?<\/div>/)?.[0] ?? '';
-      const destinations = [...actions.matchAll(/<a\b[^>]*>/g)].map((match) => attr(match[0], 'href'));
-      assert.deepEqual(destinations, [`${routePrefix}/work/${slug}`, `https://github.com/ntworm/${slug}`]);
-    }
-    assert.ok(code.indexOf('class="tools"') < code.indexOf('class="gh-card"'));
+    const ids = [...code.matchAll(/data-product="([^"]+)"/g)].map((match) => match[1]);
+    assert.deepEqual(ids, ['rc-setlist-app', 'phaseslip', 'rc-surface', 'rc-setlist', 'ableton-mcp-server', 'aafton', 'interakt']);
+    for (const id of ids) assert.match(code, new RegExp(`href="${routePrefix}/work/${id}"`), id);
+    assert.ok(code.indexOf('id="generative"') < code.indexOf('id="products"'));
+    assert.ok(code.indexOf('id="products"') < code.indexOf('class="gh-card"'));
     assert.doesNotMatch(code, /class="gh-card__repo-desc"/);
     const contact = code.match(/<p class="code__contact"[^>]*>[\s\S]*?<\/p>/)?.[0] ?? '';
     assert.equal(attr(contact.match(/<a\b[^>]*>/)?.[0] ?? '', 'href'), `${routePrefix}/#contact`);

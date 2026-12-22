@@ -16,6 +16,6 @@ The campaign ran as two separate deliverables with their own sound design and or
 
 ## Links
 
-- Lusófona campaign: https://www.ulusofona.pt/noticias/descobrir-novos-futuros-2025
-- Ad 01: https://youtu.be/vJerV7M5ZXQ
-- Ad 02: https://youtu.be/sb1MNIL_vzo
+- [Lusófona campaign](https://www.ulusofona.pt/noticias/descobrir-novos-futuros-2025)
+- [Ad 01](https://youtu.be/vJerV7M5ZXQ)
+- [Ad 02](https://youtu.be/sb1MNIL_vzo)

@@ -1,5 +1,5 @@
 ---
-title: "RC Setlist"
+title: "RC Setlist, the extension"
 year: 2026
 role: "Author"
 country: "Palmas, Tocantins, Brazil"
@@ -15,8 +15,6 @@ links:
 tags: ["code", "ableton", "tool", "setlist"]
 ---
 
-## RC Setlist
-
 A source-available extension for <a class="entity-link" href="https://www.ableton.com" target="_blank" rel="noopener noreferrer">Ableton Live</a> that turns the Arrangement's locators into a live show setlist. It reads the project's named cue points, builds an ordered setlist, and serves it on the local network as two web views: <code>/setlist</code> for the operator (next song, current lyrics, tempo, click, transport lock) and <code>/performance</code> for the stage (the next lines in large type and a QR code for phones on the same network). Lyrics come from synchronized <code>.lrc</code> files.
 
 No cloud, no account, no telemetry: everything stays on the local network, so a show can run on a venue router or on a phone hotspot.
@@ -27,7 +25,7 @@ A second computer can follow the first. Each computer chooses its role, Master o
 
 ## Standalone app
 
-Out now, with its [own page](/work/rc-setlist-app) and a free 10-day trial: a standalone app that runs the show outside Live's extension host, with the show, the setlists, the settings and the network in one window, and the stage view on the phones through the QR code. It starts with Live; other DAWs come later.
+The [RC Setlist app](/work/rc-setlist-app) runs the show outside Live's extension host, with the show, the setlists, the settings and the network in one window, and the stage view on the phones through the QR code. It starts with Live; other DAWs come later.
 
 ## Status
 

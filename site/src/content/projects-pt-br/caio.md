@@ -12,7 +12,7 @@ O crédito aqui foi de remixagem na pós-produção, não de composição origin
 
 ## Links
 
-- IMDB: https://www.imdb.com/title/tt32889546/
-- Instagram: https://www.instagram.com/caio_shortfilm/
-- Lusófona School: https://lsf.ulusofona.pt/filmes/391-caio
-- Cinema Português Memoriale: https://cinemaportuguesmemoriale.pt/Filmes/id/6917/t/caio
+- [IMDB](https://www.imdb.com/title/tt32889546/)
+- [Instagram](https://www.instagram.com/caio_shortfilm/)
+- [Lusófona School](https://lsf.ulusofona.pt/filmes/391-caio)
+- [Cinema Português Memoriale](https://cinemaportuguesmemoriale.pt/Filmes/id/6917/t/caio)

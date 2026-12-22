@@ -28,7 +28,8 @@ const projects = defineCollection({
       title: z.string().min(1),
     })).min(1).optional(),
     interactiveEmbed: z.object({
-      url: httpUrl,
+      // A live work can also be served by this site, under /live/.
+      url: z.union([httpUrl, z.string().regex(/^\/live\/[a-z0-9-]+\//)]),
       title: z.string().min(1),
       cta: z.string().min(1),
     }).optional(),

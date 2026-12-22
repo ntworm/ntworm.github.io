@@ -3,10 +3,10 @@ import WorkEntry from './WorkEntry.astro';
 import { localeFromPath } from '../../i18n/locales.mjs';
 
 interface Props {
-  projects: Parameters<typeof WorkEntry>[0]['project'][];
+  groups: Array<{ id: string; title: string; projects: Parameters<typeof WorkEntry>[0]['project'][] }>;
 }
 
-const { projects } = Astro.props;
+const { groups } = Astro.props;
 const locale = localeFromPath(Astro.url);
 const copy = {
   en: { eyebrow: 'Archive', title: 'Complete project index.' },
@@ -22,11 +22,16 @@ const copy = {
 >
   <span class="eyebrow">{copy.eyebrow}</span>
   <h2 id="archive-title">{copy.title}</h2>
-  <div class="portfolio-archive__grid">
-    {projects.map((project, index) => (
-      <WorkEntry project={project} tier="archive" index={index} />
-    ))}
-  </div>
+  {groups.map((group) => (
+    <div class="portfolio-archive__group" data-archive-group={group.id}>
+      <h3>{group.title}</h3>
+      <div class="portfolio-archive__grid">
+        {group.projects.map((project, index) => (
+          <WorkEntry project={project} tier="archive" index={index} />
+        ))}
+      </div>
+    </div>
+  ))}
 </section>
 
 <style>
@@ -41,8 +46,11 @@ const copy = {
 
   .portfolio-archive > h2 {
     margin-top: var(--s-2);
-    margin-bottom: var(--s-8);
+    margin-bottom: var(--s-6);
   }
+
+  .portfolio-archive__group + .portfolio-archive__group { margin-top: var(--s-8); }
+  .portfolio-archive__group > h3 { margin-bottom: var(--s-4); color: var(--fg-muted); }
 
   .portfolio-archive__grid {
     display: grid;

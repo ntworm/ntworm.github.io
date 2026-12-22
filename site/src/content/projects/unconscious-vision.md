@@ -16,4 +16,4 @@ Horror is a particular discipline for sound: the work lives in what you almost-h
 
 ## Links
 
-- Letterboxd: https://letterboxd.com/film/unconscious-vision/
+- [Letterboxd](https://letterboxd.com/film/unconscious-vision/)

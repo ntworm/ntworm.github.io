@@ -4,14 +4,10 @@ year: 2026
 role: "Author"
 country: "Palmas, Tocantins, Brazil"
 type: "Phase alignment for multi-mic recordings"
-production: "1.0 · Free trials on Gumroad"
+# Version, price, trial and store links come from src/data/products.mjs.
 links:
-  - url: "https://gabworm.gumroad.com/l/phaseslip-live-trial"
-    label: "Ableton Live trial (10 days)"
-  - url: "https://gabworm.gumroad.com/l/phaseslip-standalone-trial"
-    label: "Standalone trial (10 days)"
-  - url: "https://gabworm.gumroad.com/l/phaseslip-luna-trial"
-    label: "LUNA trial (20 days)"
+  - url: "https://ntworm.github.io/phaseslip-desktop/"
+    label: "Product page"
   - url: "https://github.com/ntworm/phaseslip-luna"
     label: "GitHub (LUNA Add On)"
 tags: ["code", "ableton", "tool", "post-production", "phase"]
@@ -19,7 +15,7 @@ tags: ["code", "ableton", "tool", "post-production", "phase"]
 
 ## PhaseSlip
 
-A tool that lines up the phase of clips recorded by more than one microphone at once, such as the boom and the lavalier on the same line of dialogue, so the voice stays full when both play together. It works on the clips themselves, inside the session. It comes as an extension for <a class="entity-link" href="https://www.ableton.com" target="_blank" rel="noopener noreferrer">Ableton Live</a> 12, as an Add On for LUNA and as a standalone app, each with a free trial; a plugin for hosts with ARA 2 is on the way.
+A tool that lines up the phase of clips recorded by more than one microphone at once, such as the boom and the lavalier on the same line of dialogue, so the voice stays full when both play together. It works on the clips themselves, inside the session. It comes as an extension for <a class="entity-link" href="https://www.ableton.com" target="_blank" rel="noopener noreferrer">Ableton Live</a> 12, as an Add On for LUNA and as a standalone app that reads an AAF from any program; a plugin for hosts with ARA 2 is in development.
 
 ## Why I built it
 
@@ -37,9 +33,6 @@ It works beyond dialogue too: two mics on a guitar amp, a drum with two mics, a 
 
 The measuring engine is also written in C++, for the plugin. On the 1,200 recording pairs of the test corpus it gives the same result as the original engine, 2.4 times faster.
 
-## Status
+## Licence
 
-- **Available now**: the Ableton Live 12 extension (Windows, 10-day trial), the standalone app (Windows, 10-day trial) and the LUNA Add On (20-day trial, also on UA Universe)
-- **macOS**: the Live and standalone builds for Apple Silicon and Intel are in testing
-- **In development**: an ARA 2 plugin in VST3 and AU
-- **Licence**: each version has its own key and its own trial, one per computer; everything runs on the computer, and the only connection is the licence check
+Each version has its own key and its own trial, one per computer. The audio never leaves the computer, and the only connection is the licence check. The Mac builds are tested on macOS, but not yet inside Live or LUNA on a Mac.

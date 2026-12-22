@@ -5,6 +5,8 @@ import { getProjectMedia } from '../../utils/project-images';
 import dimensionsData from '../../data/asset-dimensions.json';
 import { buildCanonical, excerptMarkdown } from '../../utils/seo.mjs';
 import { LOCALE_META, localeFromPath, localizePath } from '../../i18n/locales.mjs';
+import ProductEditions from '../../components/portfolio/ProductEditions.astro';
+import { getProducts, withProductFacts } from '../../data/products.mjs';
 import { useTranslations } from '../../i18n/ui.mjs';
 
 interface Props {
@@ -36,7 +38,9 @@ const { entry, prev, next, act, media } = Astro.props;
 const locale = localeFromPath(Astro.url);
 const t = useTranslations(locale);
 const { Content } = await render(entry);
-const data = entry.data;
+const data = withProductFacts(entry.id, entry.data, locale);
+const product = getProducts(locale).find(({ id }: { id: string }) => id === entry.id);
+const editions = product?.group === 'sale' ? product.editions : (product?.editions ?? []).filter((edition: { available: boolean }) => edition.available);
 const year = data.year ?? '';
 const role = data.role ?? '';
 // An undated case (no confirmed year) shows only its role.
@@ -139,7 +143,6 @@ function galleryStyle(dim?: { w: number; h: number }) {
                 loading="lazy"
                 allow="encrypted-media; picture-in-picture; fullscreen"
                 referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen
               ></iframe>
               <figcaption>{v.title}</figcaption>
             </figure>
@@ -171,6 +174,12 @@ function galleryStyle(dim?: { w: number; h: number }) {
           <ul>
             {awards.map((a: string) => <li>{a}</li>)}
           </ul>
+        </div>
+      )}
+      {editions.length > 0 && (
+        <div class="case__links">
+          <span class="eyebrow">{t('case.editions')}</span>
+          <ProductEditions editions={editions} label={t('case.editions')} />
         </div>
       )}
       {links.length > 0 && (
@@ -342,9 +351,9 @@ function galleryStyle(dim?: { w: number; h: number }) {
 
     <dialog class="case__lightbox" data-lightbox aria-label={t('case.visuals')}>
       <img data-lightbox-img alt={t('case.visual')} />
-      <button type="button" class="case__lightbox-btn case__lightbox-prev mono" data-lightbox-prev aria-label="Previous">&larr;</button>
-      <button type="button" class="case__lightbox-btn case__lightbox-next mono" data-lightbox-next aria-label="Next">&rarr;</button>
-      <button type="button" class="case__lightbox-btn case__lightbox-close mono" data-lightbox-close autofocus aria-label="Close">&times;</button>
+      <button type="button" class="case__lightbox-btn case__lightbox-prev mono" data-lightbox-prev aria-label={t('case.lightbox.previous')}>&larr;</button>
+      <button type="button" class="case__lightbox-btn case__lightbox-next mono" data-lightbox-next aria-label={t('case.lightbox.next')}>&rarr;</button>
+      <button type="button" class="case__lightbox-btn case__lightbox-close mono" data-lightbox-close autofocus aria-label={t('case.lightbox.close')}>&times;</button>
       <p class="case__lightbox-count mono" data-lightbox-count></p>
     </dialog>
 
@@ -781,7 +790,7 @@ function galleryStyle(dim?: { w: number; h: number }) {
   }
   :global(.case__sec-text > ul) { margin: 0 0 var(--s-4); padding-left: 1.2em; }
   :global(.case__sec > figure) { margin: var(--s-2) 0 0; }
-  :global(.case__sec > figure img) { width: 100%; height: auto; display: block; border: 1px solid var(--muted-graphite); cursor: zoom-in; }
+  :global(.case__sec > figure img) { width: auto; max-width: 100%; max-height: 85vh; height: auto; display: block; border: 1px solid var(--muted-graphite); cursor: zoom-in; }
   :global(.case__sec-text > h2) { font-size: clamp(1.6rem, 2.2vw, 2.25rem); margin: 0 0 var(--s-3); }
   :global(.case__sec-text > p) { margin: 0 0 var(--s-4); max-width: none; }
   @media (max-width: 1100px) {
@@ -836,7 +845,7 @@ function galleryStyle(dim?: { w: number; h: number }) {
     .case__media .case__meta { order: -1; }
   }
   .case__body :global(figure) { margin: var(--s-4) 0 var(--s-5); }
-  .case__body :global(figure img) { width: 100%; height: auto; display: block; border: 1px solid var(--muted-graphite); cursor: zoom-in; }
+  .case__body :global(figure img) { width: auto; max-width: 100%; max-height: 85vh; height: auto; display: block; border: 1px solid var(--muted-graphite); cursor: zoom-in; }
   .case__body :global(p) { margin-bottom: var(--s-4); max-width: none; }
   /* <em> in case bodies stays plain italic — project mentions get amber
      through .entity-link wrapping (see global.css), not via a blanket
@@ -950,7 +959,7 @@ function galleryStyle(dim?: { w: number; h: number }) {
     border-bottom: 0;
   }
   .case__nav-link--prev { text-align: left; }
-  .case__nav-link--all { text-align: center; }
+  .case__nav-link--all { justify-content: center; min-height: 44px; text-align: center; }
   .case__nav-link--next { text-align: right; }
   .case__nav-link .mono { color: var(--fg-muted); }
   .case__nav-title {

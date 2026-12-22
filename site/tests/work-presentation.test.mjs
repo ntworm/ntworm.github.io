@@ -213,6 +213,12 @@ test('builds a frozen presentation of all 37 real projects', () => {
     expectedDisciplineById,
   );
 
+  assert.deepEqual(presentation.archiveGroups.map(({ id }) => id), ['cinema', 'music', 'generative', 'tools']);
+  assert.deepEqual(
+    presentation.archiveGroups.flatMap(({ projects: group }) => group.map(({ id }) => id)).sort(),
+    presentation.archive.map(({ id }) => id).sort(),
+  );
+
   assert.ok(Object.isFrozen(presentation));
   assert.ok(Object.isFrozen(presentation.featured));
   assert.ok(Object.isFrozen(presentation.more));
@@ -244,7 +250,7 @@ test('every project card has the complete editorial metadata pattern', () => {
 test('opening panel alternates music, cinema, tools and generative projects in both languages', () => {
   const expectedIds = [
     'ep-rinoceronte', 'o-compositor', 'rc-surface', 'kakofoni-orquestra',
-    'em-agosto-chove', 'this-feminine-side', 'rc-setlist', 'lucy',
+    'em-agosto-chove', 'this-feminine-side', 'rc-setlist-app', 'lucy',
   ];
   assert.deepEqual(OVERVIEW_WORK_IDS, expectedIds);
   assert.ok(Object.isFrozen(OVERVIEW_WORK_IDS));
@@ -353,8 +359,8 @@ test('sorts the archive by latest year descending and title ascending, undated w
     'fxhash',
     'interakt',
     'phaseslip',
-    'rc-setlist',
     'rc-setlist-app',
+    'rc-setlist',
     'rc-surface',
     'sopru',
     'trisal',

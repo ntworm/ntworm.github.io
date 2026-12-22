@@ -15,7 +15,7 @@
 //
 // Run from site/ directory. Idempotent. Safe to re-run.
 
-import { readdirSync, writeFileSync, statSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import sharp from 'sharp';
 import { execFileSync } from 'node:child_process';
@@ -38,7 +38,15 @@ function naturalSort(a, b) {
   return a.localeCompare(b);
 }
 
+// sharp cannot open an animated AVIF; its size is in the av01 sample entry.
+function animatedAvifDims(path) {
+  const bytes = readFileSync(path);
+  const entry = bytes.indexOf('av01', bytes.indexOf('stsd'));
+  return { w: bytes.readUInt16BE(entry + 28), h: bytes.readUInt16BE(entry + 30) };
+}
+
 async function imageDims(path) {
+  if (/\.avif$/i.test(path) && readFileSync(path).toString('latin1', 8, 12) === 'avis') return animatedAvifDims(path);
   try {
     const meta = await sharp(path).metadata();
     return { w: meta.width ?? null, h: meta.height ?? null };

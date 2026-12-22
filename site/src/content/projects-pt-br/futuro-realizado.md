@@ -10,5 +10,5 @@ Filme publicitário de 2024 para a campanha “Futuro Realizado”, da Universid
 
 ## Links
 
-- Lusófona: https://www.ulusofona.pt/noticias/futuro-realizado-2024
-- YouTube: https://www.youtube.com/watch?v=-fCFNeRiaFQ
+- [Lusófona](https://www.ulusofona.pt/noticias/futuro-realizado-2024)
+- [YouTube](https://www.youtube.com/watch?v=-fCFNeRiaFQ)

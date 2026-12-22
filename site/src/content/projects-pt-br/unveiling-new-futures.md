@@ -12,6 +12,6 @@ A campanha foi pensada como duas peças separadas, cada uma com desenho de som e
 
 ## Links
 
-- Campanha da Lusófona: https://www.ulusofona.pt/noticias/descobrir-novos-futuros-2025
-- Filme 01: https://youtu.be/vJerV7M5ZXQ
-- Filme 02: https://youtu.be/sb1MNIL_vzo
+- [Campanha da Lusófona](https://www.ulusofona.pt/noticias/descobrir-novos-futuros-2025)
+- [Filme 01](https://youtu.be/vJerV7M5ZXQ)
+- [Filme 02](https://youtu.be/sb1MNIL_vzo)

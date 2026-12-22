@@ -2,16 +2,12 @@
 role: "Autor"
 country: "Palmas, Tocantins, Brasil"
 type: "Extensão para Ableton Live"
-production: "Live 2.1 · Código-fonte disponível · PolyForm Noncommercial 1.0.0 · LUNA 1.0 · US$ 19,90"
+production: "PolyForm Noncommercial 1.0.0"
 links:
   - url: "https://ntworm.github.io/rc-surface/"
     label: "Página do projeto"
   - url: "https://github.com/ntworm/rc-surface/releases/latest"
     label: "Versão mais recente"
-  - url: "https://gabworm.gumroad.com/l/rc-surface-luna"
-    label: "RC Surface para LUNA (US$ 19,90)"
-  - url: "https://gabworm.gumroad.com/l/rc-surface-luna-trial"
-    label: "Teste grátis de 30 dias no LUNA"
 ---
 
 ## RC Surface
@@ -50,4 +46,4 @@ A parte de rede foi feita para o palco. A aba Network escolhe o endereço que o 
 
 ## RC Surface para LUNA
 
-Desde dezembro de 2026 a superfície também roda dentro do LUNA, a DAW da Universal Audio, como Add On: o RC Surface for LUNA 1.0. Ele controla a sessão do LUNA pelo celular, sem aplicativo à parte, e o celular se conecta por WebRTC na mesma rede. Precisa do LUNA 3.1.3 ou mais novo, e do 3.1.4 ou mais novo para o acesso aos fones. Custa US$ 19,90 no Gumroad, uma chave por computador, e o teste grátis dura 30 dias. O envio de relatórios de falha é opcional e vem desligado.
+Uma versão da superfície para o LUNA, a DAW da Universal Audio, ainda não foi lançada. Ela roda dentro do LUNA como Add On, controla a sessão pelo celular, sem aplicativo à parte, e o celular se conecta por WebRTC na mesma rede.

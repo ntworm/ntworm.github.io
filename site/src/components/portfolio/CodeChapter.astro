@@ -1,5 +1,6 @@
 ---
 import GaussianBackground from '../GaussianBackground.astro';
+import Products from './ProductsShowcase.astro';
 import { localeFromPath, localizePath } from '../../i18n/locales.mjs';
 
 const locale = localeFromPath(Astro.url);
@@ -41,87 +42,17 @@ const GH_REPOS = [
   },
 ];
 
-const TOOLS = [
-  {
-    slug: 'aafton',
-    title: 'AAFton',
-    year: '2026',
-    status: { en: '1.0 · not on sale', pt: '1.0 · fora de venda' },
-    role: { en: 'Author', pt: 'Autor' },
-    desc: {
-      en: 'A Windows and macOS app that opens AAF sessions from DaVinci Resolve, Premiere Pro, Media Composer and Pro Tools in Ableton Live 12, with every clip placed to the sample, and writes the Live set back to AAF for the mix. A closed product, not on sale yet.',
-      pt: 'Aplicativo para Windows e macOS que abre no Ableton Live 12 sessões AAF do DaVinci Resolve, do Premiere Pro, do Media Composer e do Pro Tools, com cada clip no sample certo, e devolve o set do Live em AAF para a mixagem. Produto fechado, ainda não está à venda.',
-    },
-    img: '/work/aafton/1.png',
-    href: '/work/aafton',
-  },
-  {
-    slug: 'phaseslip',
-    title: 'PhaseSlip',
-    year: '2026',
-    status: { en: '1.0 · free trial', pt: '1.0 · teste grátis' },
-    role: { en: 'Author', pt: 'Autor' },
-    desc: {
-      en: 'Lines up the phase of clips recorded by more than one microphone, such as the boom and the lavalier on the same line, so the voice stays full. Out for Ableton Live, LUNA and as a standalone app, each with a free trial on Gumroad; an ARA 2 plugin (VST3 and AU) is in development.',
-      pt: 'Alinha a fase de clips gravados por mais de um microfone, como o boom e a lapela na mesma fala, para que a voz continue cheia. Lançada para Ableton Live, LUNA e como aplicativo standalone, cada um com teste grátis no Gumroad; um plugin ARA 2 (VST3 e AU) está em desenvolvimento.',
-    },
-    img: '/work/phaseslip/1.png',
-    href: '/work/phaseslip',
-    source: 'https://gabworm.gumroad.com/l/phaseslip-live-trial',
-    sourceLabel: { en: 'Gumroad', pt: 'Gumroad' },
-  },
-  {
-    slug: 'rc-surface',
-    title: 'RC Surface',
-    year: '2026',
-    status: { en: '2.1 · LUNA 1.0', pt: '2.1 · LUNA 1.0' },
-    role: { en: 'Author', pt: 'Autor' },
-    desc: {
-      en: 'An Ableton Live extension that turns a phone browser into a wireless MIDI and sensor controller, with performance pads, XY controls, knobs, faders and a mapping editor. Pads can jump to the Set’s locators, and a show can run on the phone’s own hotspot. Source-available under PolyForm Noncommercial 1.0.0. Since December 2026 it also runs inside LUNA as an Add On, US$19.90 with a 30-day trial.',
-      pt: 'Extensão para Ableton Live que transforma o navegador do celular em controlador MIDI sem fio e de sensores, com pads de performance, controles XY, knobs, faders e editor de mapeamentos. Pads podem saltar para os locators do Set, e um show pode rodar no hotspot do próprio celular. Código-fonte disponível sob PolyForm Noncommercial 1.0.0. Desde dezembro de 2026 também roda dentro do LUNA como Add On, por US$ 19,90, com teste de 30 dias.',
-    },
-    img: '/work/rc-surface/1.jpg',
-    href: '/work/rc-surface',
-    source: 'https://github.com/ntworm/rc-surface',
-  },
-  {
-    slug: 'rc-setlist',
-    title: 'RC Setlist',
-    year: '2026',
-    status: { en: '1.4', pt: '1.4' },
-    role: { en: 'Author', pt: 'Autor' },
-    desc: {
-      en: 'An Ableton Live extension that turns Arrangement locators into a show setlist, with synchronized lyrics, tempo and click, a transport lock, operator and stage views on the local network, and a second computer that follows the first. The standalone app, RC Setlist 1.0.1, is out with a free 10-day trial. Source-available under PolyForm Noncommercial 1.0.0.',
-      pt: 'Extensão para Ableton Live que organiza locators do Arrangement em setlist, com letras sincronizadas, andamento e click, trava do transporte, telas para operação e palco na rede local e um segundo computador que segue o primeiro. O aplicativo standalone, RC Setlist 1.0.1, já saiu, com teste grátis de 10 dias. Código-fonte disponível sob PolyForm Noncommercial 1.0.0.',
-    },
-    img: '/work/rc-setlist/1.jpg',
-    href: '/work/rc-setlist',
-    source: 'https://github.com/ntworm/rc-setlist',
-  },
-  {
-    slug: 'ableton-mcp-server',
-    title: 'Ableton MCP Server',
-    year: '2026',
-    status: { en: '0.8 · open source', pt: '0.8 · código aberto' },
-    role: { en: 'Author', pt: 'Autor' },
-    desc: {
-      en: 'Model Context Protocol server for Ableton Live 12 bridging the Ableton Extensions SDK and MIDI Remote Scripts. Exposes 97 tools over TCP and WebSockets for AI agents and Python scripts to query parameters, drive transport, automate clips, analyze mix audio in non-realtime, and run batch commands. Open-source.',
-      pt: 'Servidor de Model Context Protocol para o Ableton Live 12 que faz a ponte entre o Ableton Extensions SDK e os MIDI Remote Scripts. Expõe 97 ferramentas, via TCP e WebSockets, para que agentes de IA e scripts em Python consultem parâmetros, controlem o transporte, automatizem clips, analisem o áudio da mixagem fora do tempo real e executem comandos em lote. Código aberto.',
-    },
-    img: '/work/ableton-mcp-server/1.jpg',
-    href: '/work/ableton-mcp-server',
-    source: 'https://github.com/ntworm/ableton-mcp-server',
-  },
+const ARTWORKS = [
   {
     slug: 'lucy',
     title: 'LUCY',
     year: '2021',
     role: { en: 'Creator', pt: 'Criador' },
     desc: {
-      en: 'Generative audiovisual automaton. Max + Ableton + Hydra.js. Probabilistic MIDI control with scale maps, real-time section transitions, frequency-mask-aware final mix. Published on Teia as the `lucy` collection.',
-      pt: 'Autômato audiovisual generativo. Max + Ableton + Hydra.js. Controle MIDI probabilístico com mapas de escala, transições de seção em tempo real e uma mixagem final atenta ao mascaramento de frequências. Publicado na Teia como a coleção `lucy`.',
+      en: 'Generative audiovisual automaton. Max + Ableton + Hydra.js. Probabilistic MIDI control with scale maps, real-time section transitions, frequency-mask-aware final mix. Published on Teia as the lucy collection.',
+      pt: 'Autômato audiovisual generativo. Max + Ableton + Hydra.js. Controle MIDI probabilístico com mapas de escala, transições de seção em tempo real e uma mixagem final atenta ao mascaramento de frequências. Publicado na Teia como a coleção lucy.',
     },
-    img: '/work/lucy/1.webp',
+    img: '/work/lucy/thumb/cover.avif',
     href: '/work/lucy',
   },
   {
@@ -133,7 +64,7 @@ const TOOLS = [
       en: 'Audiovisual performance system developed in the Sonic Arts course at Universidade Lusófona, mentored by Adriana Sá. A custom Max patch turns signals from an induction coil into sound synthesis and MIDI composition for Ableton Live instruments. Audio descriptors I coded and customized, based on SP Descriptors, send data via WebSocket to modulate Hydra.js visuals. Presented for one day to the university community.',
       pt: 'Sistema de performance audiovisual desenvolvido na disciplina de Artes Sónicas da Universidade Lusófona, com orientação de Adriana Sá. Um patch próprio no Max transforma sinais de uma bobina de indução em síntese sonora e composição MIDI para instrumentos no Ableton Live. Descritores de áudio que programei e customizei, baseados em SP Descriptors, enviam dados via WebSocket para modular imagens no Hydra.js. Apresentado por um dia à comunidade universitária.',
     },
-    img: '/work/eletronik-fields/1.webp',
+    img: '/work/eletronik-fields/thumb/cover.webp',
     href: '/work/eletronik-fields',
   },
   {
@@ -145,17 +76,15 @@ const TOOLS = [
       en: 'Generative audiovisual on fxhash. Hydra.js visuals by Rangga Purnama Aji, audio and reactivity by me. Inspired by Brian Eno\'s Ambient 1: Music for Airports. Edition #37 acquired by the Madison Museum.',
       pt: 'Audiovisual generativo no fxhash. Visuais em Hydra.js de Rangga Purnama Aji; áudio e reatividade feitos por mim. Inspirado em Ambient 1: Music for Airports, de Brian Eno. A edição #37 foi adquirida pelo Madison Museum.',
     },
-    img: '/work/kakofoni-orquestra/1.jpg',
+    img: '/work/kakofoni-orquestra/thumb/cover.webp',
     href: '/work/kakofoni-orquestra',
   },
 ];
-const tools = TOOLS.map((tool) => ({
-  ...tool,
-  role: tool.role[locale],
-  status: tool.status?.[locale],
-  sourceLabel: tool.sourceLabel?.[locale],
-  desc: tool.desc[locale],
-  href: localizePath(tool.href, locale),
+const artworks = ARTWORKS.map((work) => ({
+  ...work,
+  role: work.role[locale],
+  desc: work.desc[locale],
+  href: localizePath(work.href, locale),
 }));
 const repos = GH_REPOS.map((repo) => ({ ...repo, note: repo.note?.[locale] }));
 
@@ -167,16 +96,9 @@ const copy = {
     avatarAlt: (name: string) => `${name} GitHub avatar`,
     reposLabel: 'Public repositories',
     profileCta: 'View full profile on GitHub →',
-    toolsHeading: 'Tools & instruments',
-    toolsLabel: 'Tools and instruments',
-    viewProject: 'View project',
-    sourceCode: 'Source code',
-    projectActions: (title: string) => `${title} links`,
     contactLead: 'Building something for music or live performance?',
     contactCta: 'Let’s talk',
-    imagePending: 'image pending',
     lowerLabel: 'Generative and Gaussian projects',
-    fxhashLabel: 'Generative pieces on fxhash',
     fxhashHeading: 'Generative pieces',
     fxhashCta: 'Browse all on fxhash ↗',
     splatsLabel: 'Gaussian Splatting captures',
@@ -189,16 +111,9 @@ const copy = {
     avatarAlt: (name: string) => `Avatar de ${name} no GitHub`,
     reposLabel: 'Repositórios públicos',
     profileCta: 'Ver o perfil completo no GitHub →',
-    toolsHeading: 'Ferramentas e instrumentos',
-    toolsLabel: 'Ferramentas e instrumentos',
-    viewProject: 'Ver projeto',
-    sourceCode: 'Código',
-    projectActions: (title: string) => `Links de ${title}`,
     contactLead: 'Criando algo para música ou performance ao vivo?',
     contactCta: 'Vamos conversar',
-    imagePending: 'imagem em breve',
     lowerLabel: 'Projetos generativos e em Gaussian Splatting',
-    fxhashLabel: 'Peças generativas no fxhash',
     fxhashHeading: 'Peças generativas',
     fxhashCta: 'Ver todas no fxhash ↗',
     splatsLabel: 'Capturas em Gaussian Splatting',
@@ -274,47 +189,75 @@ const SPLATS = [
 
   <article class="code wrap" data-section="code">
 
-    <section class="tools" aria-label={copy.toolsLabel}>
-      <h2 class="tools__heading">{copy.toolsHeading}</h2>
-      <div class="tools__grid">
-        {tools.map((t) => (
-          <article class="tool-card" data-tool={t.slug} data-featured={t.status ? 'true' : undefined}>
-            <div class="tool-card__media" aria-hidden="true">
-              {t.img ? (
-                <img src={t.img} alt="" loading="lazy" width="800" height="450" />
-              ) : (
-                <div class="tool-card__placeholder">
-                  <span class="mono">{copy.imagePending}</span>
-                </div>
-              )}
-            </div>
-            <div class="tool-card__body">
-              <span class="tool-card__year mono">{t.year}{t.status && <span class="tool-card__status"> · {t.status}</span>}</span>
-              <h3 class="tool-card__name">
-                {t.href ? (
-                  <a href={t.href} rel="noopener">{t.title}</a>
-                ) : (
-                  t.title
-                )}
-              </h3>
-              {!t.status && <span class="tool-card__role mono">{t.role}</span>}
-              <p class="tool-card__desc">{t.desc}</p>
-              <div class="tool-card__actions" aria-label={copy.projectActions(t.title)}>
-                <a href={t.href}>{copy.viewProject} <span aria-hidden="true">→</span></a>
-                {t.source && (
-                  <a href={t.source} rel="noopener">{t.sourceLabel ?? copy.sourceCode} <span aria-hidden="true">↗</span></a>
-                )}
-              </div>
-            </div>
-          </article>
+    <section class="artworks" id="generative" aria-labelledby="artworks-title">
+      <h2 id="artworks-title">{copy.fxhashHeading}</h2>
+      <div class="artworks__grid">
+        {artworks.map((work) => (
+          <a class="art-card" href={work.href} data-artwork={work.slug}>
+            <span class="art-card__media" aria-hidden="true"><img src={work.img} alt="" loading="lazy" width="400" height="400" /></span>
+            <span class="art-card__body">
+              <strong class="art-card__name">{work.title}</strong>
+              <span class="mono">{work.role} · {work.year}</span>
+              <span class="art-card__desc">{work.desc}</span>
+            </span>
+          </a>
         ))}
       </div>
     </section>
+
+    <Products />
 
     <p class="code__contact">
       {copy.contactLead}{' '}
       <a href={localizePath('/#contact', locale)}>{copy.contactCta} <span aria-hidden="true">→</span></a>
     </p>
+
+    <section class="code__lower-showcase" aria-label={copy.lowerLabel}>
+      <GaussianBackground splats={[SPLATS[1]]} contained={true} placement="section-left" cameraMotion={true} particleEffects={true} />
+      <div class="code__lower-copy">
+        <section class="fxhash" aria-labelledby="fxhash-title">
+          <h2 id="fxhash-title" class="fxhash__heading">fxhash</h2>
+          {locale === 'pt' ? (
+          <p class="fxhash__intro">
+            <strong>{FXHASH.count} tokens generativos</strong> publicados no fxhash como{' '}
+            <span class="mono">{FXHASH.handle}</span>, entre 2021 e 2026. Hydra.js no visual,
+            Web Audio API + OSC na reatividade sonora. Entre os destaques está Kakofoni
+            Orquestra (edição #37, adquirida pelo Madison Museum).
+          </p>
+          ) : (
+          <p class="fxhash__intro">
+            <strong>{FXHASH.count} generative tokens</strong> published on fxhash as{' '}
+            <span class="mono">{FXHASH.handle}</span>, between 2021 and 2026. Hydra.js
+            for visuals, Web Audio API + OSC for sound reactivity. Highlights include
+            Kakofoni Orquestra (edition #37, acquired by the Madison Museum).
+          </p>
+          )}
+          <a href={FXHASH.url} class="fxhash__cta mono" rel="noopener">{copy.fxhashCta}</a>
+        </section>
+
+        <section class="splats-card" aria-label={copy.splatsLabel}>
+          <span class="eyebrow">{copy.splatsEyebrow}</span>
+          <h2 class="splats-card__heading">Gaussian Splatting</h2>
+          {locale === 'pt' ? (
+          <p class="splats-card__intro">
+            Capturas de fotogrametria 3D renderizadas no navegador. O pipeline passa pelo
+            Gaussian Splatting TOP do TouchDesigner e chega aqui como um <code>.splat</code> leve
+            para a web, depois de comprimido no{' '}
+            <a href="https://playcanvas.com/supersplat/" rel="noopener" target="_blank">PlayCanvas SuperSplat</a>.
+            A segunda captura roda ao lado desta seção como uma cena WebGL ao vivo.
+          </p>
+          ) : (
+          <p class="splats-card__intro">
+            3D photogrammetry captures rendered in the browser. The pipeline runs
+            through TouchDesigner's Gaussian Splatting TOP and lands here as a
+            web-friendly <code>.splat</code> after compression in{' '}
+            <a href="https://playcanvas.com/supersplat/" rel="noopener" target="_blank">PlayCanvas SuperSplat</a>.
+            The second capture streams beside this section as a live WebGL scene.
+          </p>
+          )}
+        </section>
+      </div>
+    </section>
 
     <section class="gh-card" aria-label={copy.profileLabel}>
       <a href={GH.url} class="gh-card__avatar" rel="noopener" aria-label={copy.viewOnGitHub(GH.login)}>
@@ -337,53 +280,6 @@ const SPLATS = [
           ))}
         </ul>
         <a href={GH.url} class="gh-card__cta" rel="noopener">{copy.profileCta}</a>
-      </div>
-    </section>
-
-    <section class="code__lower-showcase" id="generative" aria-label={copy.lowerLabel}>
-      <GaussianBackground splats={[SPLATS[1]]} contained={true} placement="section-left" cameraMotion={true} particleEffects={true} />
-      <div class="code__lower-copy">
-        <section class="fxhash" aria-label={copy.fxhashLabel}>
-          <h2 class="fxhash__heading">{copy.fxhashHeading}</h2>
-          {locale === 'pt' ? (
-          <p class="fxhash__intro">
-            <strong>{FXHASH.count} tokens generativos</strong> publicados no fxhash como
-            <span class="mono">{FXHASH.handle}</span>, entre 2021 e 2026. Hydra.js no visual,
-            Web Audio API + OSC na reatividade sonora. Entre os destaques está Kakofoni
-            Orquestra (edição #37, adquirida pelo Madison Museum).
-          </p>
-          ) : (
-          <p class="fxhash__intro">
-            <strong>{FXHASH.count} generative tokens</strong> published on fxhash as
-            <span class="mono">{FXHASH.handle}</span>, between 2021 and 2026. Hydra.js
-            for visuals, Web Audio API + OSC for sound reactivity. Highlights include
-            Kakofoni Orquestra (edition #37, acquired by the Madison Museum).
-          </p>
-          )}
-          <a href={FXHASH.url} class="fxhash__cta mono" rel="noopener">{copy.fxhashCta}</a>
-        </section>
-
-        <section class="splats-card" aria-label={copy.splatsLabel}>
-          <span class="eyebrow">{copy.splatsEyebrow}</span>
-          <h2 class="splats-card__heading">Gaussian Splatting</h2>
-          {locale === 'pt' ? (
-          <p class="splats-card__intro">
-            Capturas de fotogrametria 3D renderizadas no navegador. O pipeline passa pelo
-            Gaussian Splatting TOP do TouchDesigner e chega aqui como um <code>.splat</code> leve
-            para a web, depois de comprimido no
-            <a href="https://playcanvas.com/supersplat/" rel="noopener" target="_blank">PlayCanvas SuperSplat</a>.
-            A segunda captura roda ao lado desta seção como uma cena WebGL ao vivo.
-          </p>
-          ) : (
-          <p class="splats-card__intro">
-            3D photogrammetry captures rendered in the browser. The pipeline runs
-            through TouchDesigner's Gaussian Splatting TOP and lands here as a
-            web-friendly <code>.splat</code> after compression in
-            <a href="https://playcanvas.com/supersplat/" rel="noopener" target="_blank">PlayCanvas SuperSplat</a>.
-            The second capture streams beside this section as a live WebGL scene.
-          </p>
-          )}
-        </section>
       </div>
     </section>
   </article>
@@ -445,8 +341,7 @@ const SPLATS = [
   }
 
   /* GitHub profile card */
-  .gh-card,
-  .tools {
+  .gh-card {
     position: relative;
     z-index: 2;
   }
@@ -454,16 +349,14 @@ const SPLATS = [
   /* The Gaussian remains visible as atmosphere through these surfaces, but
      the content itself always paints above it. Backdrop filtering affects
      only the pixels behind each card, never its text or media. */
-  .gh-card,
-  .tool-card {
+  .gh-card {
     background: rgba(11, 11, 12, 0.64);
     backdrop-filter: blur(18px) brightness(0.72) saturate(0.75);
     -webkit-backdrop-filter: blur(18px) brightness(0.72) saturate(0.75);
   }
 
   @media (max-width: 767px), (pointer: coarse), (hover: none) {
-    .gh-card,
-    .tool-card {
+    .gh-card {
       background: rgba(11, 11, 12, 0.9);
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
@@ -506,6 +399,9 @@ const SPLATS = [
     color: var(--fg-bone);
   }
   .gh-card__handle {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
     color: var(--fg-muted);
     font-size: var(--t-mono);
   }
@@ -533,6 +429,7 @@ const SPLATS = [
     border: 1px solid var(--muted-graphite);
   }
   .gh-card__repo-name {
+    min-height: 28px;
     display: flex;
     align-items: baseline;
     justify-content: space-between;
@@ -549,7 +446,9 @@ const SPLATS = [
     font-size: var(--t-body-sm);
   }
   .gh-card__cta {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
     color: var(--accent-amber);
     font-size: var(--t-mono);
     letter-spacing: 0.05em;
@@ -564,109 +463,20 @@ const SPLATS = [
     .gh-card__avatar { width: 64px; height: 64px; }
   }
 
-  /* Tools grid */
-  .tools { margin-bottom: var(--s-9); }
-  .tools__heading {
-    font-size: var(--t-h2);
-    margin-bottom: var(--s-6);
-    color: var(--fg-muted);
-    font-weight: 500;
-  }
-  .tools__grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--s-6);
-  }
-  .tool-card {
-    display: flex;
-    flex-direction: column;
-    border: 1px solid var(--muted-graphite);
-    transition: border-color var(--d-fast) var(--ease-out);
-  }
-  .tool-card:hover { border-color: var(--accent-amber); }
-  .tool-card__media {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    background: rgba(11, 11, 12, 0.64);
-    border-bottom: 1px solid var(--muted-graphite);
-    min-height: 200px;
-  }
-  .tool-card__media img {
-    width: auto;
-    height: auto;
-    max-width: 100%;
-    max-height: 220px;
-    display: block;
-    object-fit: contain;
-  }
-  .tool-card[data-featured="true"] .tool-card__media img {
-    width: 100%;
-    max-height: none;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-  }
-  .tool-card__placeholder {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--fg-muted);
-  }
-  .tool-card__body {
-    padding: var(--s-4) var(--s-4) var(--s-5);
-    display: flex;
-    flex-direction: column;
-    gap: var(--s-2);
-    flex: 1;
-  }
-  .tool-card__year {
-    color: var(--fg-muted);
-    font-size: var(--t-eyebrow);
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-  }
-  .tool-card__status { color: var(--accent-amber); }
-  .tool-card__name {
-    font-family: var(--font-display);
-    font-size: var(--t-h3);
-    line-height: 1.15;
-    margin-top: var(--s-1);
-  }
-  .tool-card__name a {
-    color: var(--fg-bone);
-    border-bottom: 0;
-  }
-  .tool-card__name a:hover { color: var(--accent-amber); }
-  .tool-card__role {
-    color: var(--fg-muted);
-    font-size: var(--t-eyebrow);
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-  }
-  .tool-card__desc {
-    color: var(--fg-bone);
-    line-height: 1.55;
-    font-size: var(--t-body-sm);
-    flex: 1;
-  }
-  .tool-card__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s-2) var(--s-5);
-    margin-top: var(--s-3);
-  }
-  .tool-card__actions a {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--s-2);
-    min-height: 44px;
-    color: var(--accent-amber);
-    font-family: var(--font-mono);
-    font-size: var(--t-body-sm);
-  }
+  /* Artworks: one large image each, before the software. */
+  .artworks { position: relative; z-index: 2; margin-bottom: var(--s-9); }
+  .artworks > h2 { margin-bottom: var(--s-5); }
+  .artworks__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); }
+  .art-card { display: flex; flex-direction: column; color: inherit; background: rgba(11, 11, 12, 0.72); }
+  .art-card__media { display: block; overflow: hidden; }
+  .art-card__media img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; transition: transform 720ms var(--ease-out); }
+  .art-card:hover .art-card__media img { transform: scale(1.05); }
+  .art-card__body { display: grid; gap: var(--s-2); padding: var(--s-4); }
+  .art-card__name { font-family: var(--font-display); font-size: var(--t-h3); line-height: 1.1; }
+  .art-card__desc { font-size: var(--t-body-sm); line-height: 1.55; }
+  @media (max-width: 880px) { .artworks__grid { grid-template-columns: minmax(0, 1fr); } }
+  .art-card:hover .art-card__name { color: var(--accent-amber); }
+
   .code__contact {
     position: relative;
     z-index: 2;
@@ -680,15 +490,11 @@ const SPLATS = [
     gap: var(--s-2);
     color: var(--accent-amber);
   }
-  .tool-card__actions a:focus-visible,
-  .tool-card__name a:focus-visible,
+  .art-card:focus-visible,
   .gh-card a:focus-visible,
   .code__contact a:focus-visible {
     outline: 2px solid var(--accent-amber);
     outline-offset: 4px;
-  }
-  @media (max-width: 720px) {
-    .tools__grid { grid-template-columns: 1fr; }
   }
 
   /* Lower opening: the second Gaussian and copy invert the hero composition,

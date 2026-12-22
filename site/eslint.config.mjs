@@ -17,7 +17,7 @@ const structure = {
 };
 
 export default [
-  { ignores: ['dist/', '.astro/', 'public/hydra/hydra-synth.js'] },
+  { ignores: ['dist/', '.astro/', 'public/hydra/hydra-synth.js', 'public/live/'] },
   ...astro.configs.base,
   {
     files: ['**/*.ts'],

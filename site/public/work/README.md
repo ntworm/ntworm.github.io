@@ -18,6 +18,8 @@ Public case-study media lives in one folder per project slug under `site/public/
 - Images: `.jpg`, `.jpeg`, `.png`, `.webp`, `.avif`, `.gif`
 - Videos: `.mp4`, `.webm`, `.mov`
 
+Each folder can hold `thumb/cover.webp` (or `cover.avif` when the cover is animated): the light copy the cards use. `node scripts/make-thumbs.mjs` writes the still ones; run it after changing a cover. Animated images are AVIF, at most about 4 MB each.
+
 Use numbered image filenames when presentation order matters. Image and video dimensions are recorded by `site/scripts/asset-dimensions.mjs` in `site/src/data/asset-dimensions.json`.
 
 ## Asset state (2026-10-14)
@@ -33,16 +35,16 @@ All 30 project cases currently have an image cover. The table reflects the exact
 | bed-time | 1.jpg | — | — |
 | bem-ali-sessions | 1.png | — | — |
 | caio | 1.jpg | — | — |
-| eletronik-fields | 1.webp | — | 2.webp, 3.webp, 4.webp, 6.webp |
+| eletronik-fields | 1.webp | — | 2.webp, 3.avif, 4.webp, 6.avif |
 | el-tono-del-mar | 2.jpg | trailer1.mp4 | 3.jpg, trailer2.mp4, trailermain.mp4 |
 | em-agosto-chove | 1.png | — | 2.webp |
 | ep-rinoceronte | 1.jpg | — | 2.jpg |
 | errant-space-podcast-117 | 1.jpg | — | — |
 | futuro-realizado | 1.jpg | — | — |
-| fxhash | 1.webp | — | 2.webp, 3.webp, 4.webp |
+| fxhash | 1.avif | — | 2.avif, 3.avif, 4.avif |
 | invasao-do-pequi | 1.jpg | — | — |
 | kakofoni-orquestra | 1.jpg | — | 2.webp (discovered, hidden on the case page) |
-| lucy | 1.webp | — | 2.webp, 3.webp, 4.webp |
+| lucy | 1.avif | — | 2.avif, 3.avif, 4.avif |
 | o-clube | 1.jpg | — | 2.jpg |
 | o-compositor | 1.jpg | trailer.mp4 | 2.jpg–7.jpg |
 | noise-machine | 1.jpg | — | 2.jpg, 3.jpg |

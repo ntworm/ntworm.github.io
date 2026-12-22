@@ -30,8 +30,8 @@ const copy = {
     practice: [
       { label: 'Film & television', href: '/#work' },
       { label: 'Music & live sound', href: '/#work' },
-      { label: 'Performance interfaces', href: '/#code' },
       { label: 'Generative art', href: '/#generative' },
+      { label: 'Software', href: '/#products' },
     ],
     spotlightLabel: 'Project spotlight',
     spotlightFallbackRole: 'Work',
@@ -50,8 +50,8 @@ const copy = {
     practice: [
       { label: 'Cinema e televisão', href: '/#work' },
       { label: 'Música e som ao vivo', href: '/#work' },
-      { label: 'Interfaces de performance', href: '/#code' },
       { label: 'Arte generativa', href: '/#generative' },
+      { label: 'Programas', href: '/#products' },
     ],
     spotlightLabel: 'Projetos em destaque',
     spotlightFallbackRole: 'Trabalho',
@@ -133,7 +133,7 @@ function coverDimensions(project: (typeof spotlightProjects)[number]) {
           {project.media.cover && (
             <span class="portfolio-work__card-image" aria-hidden="true" style={`--card-drift-delay: ${index * -2.5}s`}>
               <img
-                src={project.media.cover}
+                src={project.media.thumb ?? project.media.cover}
                 alt=""
                 loading="lazy"
                 decoding="async"

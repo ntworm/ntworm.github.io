@@ -19,4 +19,4 @@ This sits in the long tail of the Palmas music-video work I did throughout the 2
 
 ## Links
 
-- Desalinho feature: https://www.desalinho.com/post/invas%C3%A3o-do-pequi
+- [Desalinho feature](https://www.desalinho.com/post/invas%C3%A3o-do-pequi)

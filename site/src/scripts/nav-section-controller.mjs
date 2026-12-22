@@ -1,4 +1,4 @@
-const SECTION_IDS = Object.freeze(['about', 'projects', 'code', 'work', 'contact']);
+const SECTION_IDS = Object.freeze(['about', 'projects', 'work', 'code', 'contact']);
 const STICKY_NAVIGATION_LINE = 80;
 const controllers = new WeakMap();
 const lifecycleDocuments = new WeakSet();

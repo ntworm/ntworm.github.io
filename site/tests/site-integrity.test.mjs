@@ -394,8 +394,6 @@ test('public identity, chapter links, and media documentation match verified sit
     code,
     /Building tools for Ableton Live, real-time systems, and audiovisual work\./,
   );
-  assert.equal((code.match(/Exposes 97 tools over TCP and WebSockets/g) ?? []).length, 1);
-  assert.equal((code.match(/and run batch commands/g) ?? []).length, 1);
   assert.doesNotMatch(code, /97 tools in v0\.7\.0|grouped batch commands/);
   assert.doesNotMatch(code, /atomic batch|with rollback/i);
   assert.match(
@@ -587,11 +585,12 @@ test('predictive Gaussian controllers load once and preserve poster continuity',
 test('code cards stay above softened Gaussian spill', () => {
   const source = readFileSync(codeChapterSourcePath, 'utf8');
 
-  assert.match(source, /\.gh-card,\s*\.tools\s*\{[^}]*position:\s*relative;[^}]*z-index:\s*2;/s);
+  const products = readFileSync(join(process.cwd(), 'src', 'components', 'portfolio', 'ProductsShowcase.astro'), 'utf8');
+  assert.match(source, /\.gh-card\s*\{[^}]*position:\s*relative;[^}]*z-index:\s*2;/s);
+  assert.match(products, /\.products\s*\{[^}]*position:\s*relative;[^}]*z-index:\s*2;/s);
   assert.match(source, /background:\s*rgba\(11, 11, 12, 0\.64\)/);
   assert.match(source, /backdrop-filter:\s*blur\(18px\) brightness\(0\.72\) saturate\(0\.75\)/);
   assert.match(source, /-webkit-backdrop-filter:\s*blur\(18px\) brightness\(0\.72\) saturate\(0\.75\)/);
-  assert.match(source, /\.tool-card__media\s*\{[^}]*background:\s*rgba\(11, 11, 12, 0\.64\)/s);
 });
 
 test('code hero keeps the layout flow while navigation owns its backing', () => {
@@ -757,7 +756,7 @@ test('Kakofoni case lazy-loads the live fxhash work and foregrounds the museum a
   assert.match(schema, /interactiveEmbed:\s*z\.object/);
   assert.match(template, /data-interactive-launch/);
   assert.match(template, /document\.addEventListener\('astro:page-load'/);
-  assert.match(project, /gateway\.pinit\.io\/ipfs\/Qmau3NDFiN3UtNscCsv7J7aNV9BEsP8pT7m3YHamap387y/);
+  assert.match(project, /url: "\/live\/kakofoni-orquestra\/index\.html\?fxhash=/);
   assert.match(project, /Madison Museum of Art and Technology/);
   assert.match(project, /16 loops/);
   assert.match(project, /89 BPM/);
@@ -838,17 +837,6 @@ test('case-study media keeps motion, gallery labels, and interactive focus safe'
   assert.match(template, /nextFrame\.addEventListener\('error', \(\) => restoreRetry\(token\), \{ once: true \}\);/);
   assert.doesNotMatch(template, /button\.remove\(\);/);
   assert.doesNotMatch(template, /function attachInteractiveCases\(\): void/);
-});
-
-test('Code tool cards expose each project destination only once to keyboard users', () => {
-  const source = readFileSync(codeChapterSourcePath, 'utf8');
-
-  assert.match(source, /<div class="tool-card__media" aria-hidden="true">/);
-  assert.doesNotMatch(source, /<a class="tool-card__media"/);
-  assert.doesNotMatch(source, /href=\{t\.href \|\| '#'/);
-  assert.doesNotMatch(source, /href=['"]#['"]/);
-  assert.match(source, /<img src=\{t\.img\} alt="" loading="lazy"/);
-  assert.match(source, /<h3 class="tool-card__name">[\s\S]*?<a href=\{t\.href\}/);
 });
 
 test('each homepage chapter keeps its own hero copy and reveal language', () => {

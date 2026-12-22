@@ -39,7 +39,6 @@ Pre-Árvore Seca work in the Palmas scene is documented separately — see <a cl
 - [Gazeta do Cerrado — Seletiva de bandas para o Festival Bem Ali 2019](https://gazetadocerrado.com.br/tocantins/seletiva-de-bandas-para-o-festival-bem-ali-acontece-nesse-sabado10/)
 - [Conexão TO — Palmas recebe homenagem tecnológica em festival de vídeo mapping (Festival Miragem, Árvore Seca)](https://conexaoto.com.br/2021/08/11/palmas-recebe-homenagem-tecnologica-em-festival-de-video-mapping)
 - [Conexão TO — Oito bandas selecionadas para a Seletiva do Festival Bem Ali 2019](https://conexaoto.com.br/2019/07/30/oito-bandas-selecionadas-para-participar-da-seletiva-do-festival-bem-ali-2019)
-- [Argusfy — Oito bandas selecionadas para a Seletiva do Festival Bem Ali 2019](https://argusfy.net/2019/07/30/oito-bandas-selecionadas-para-participar-da-seletiva-do-festival-bem-ali-2019)
 - [Rock On Stage — Outubro de 2019 (Árvore Seca como uma das produtoras mais ativas da região Norte)](https://www.rockonstage.org/stagenews/2019/stagenews10_2019.htm)
 - [Rock On Stage — Julho de 2019 (programação Árvore Seca)](https://www.rockonstage.org/stagenews/2019/stagenews07_2019.htm)
 - [Rock On Stage — Janeiro de 2018 (cancelamento conjunto Abraxas + Árvore Seca + SUJO)](http://www.rockonstage.org/stagenews/2018/stagenews01_2018.htm)

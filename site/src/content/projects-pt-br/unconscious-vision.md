@@ -12,4 +12,4 @@ O terror é uma disciplina à parte para o som: o trabalho vive naquilo que voc�
 
 ## Links
 
-- Letterboxd: https://letterboxd.com/film/unconscious-vision/
+- [Letterboxd](https://letterboxd.com/film/unconscious-vision/)

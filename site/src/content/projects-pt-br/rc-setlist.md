@@ -1,4 +1,5 @@
 ---
+title: "RC Setlist, a extensão"
 role: "Autor"
 country: "Palmas, Tocantins, Brasil"
 type: "Extensão para Ableton Live"
@@ -10,7 +11,7 @@ links:
     label: "Versão mais recente"
 ---
 
-## RC Setlist
+## RC Setlist, a extensão
 
 Uma extensão para o <a class="entity-link" href="https://www.ableton.com" target="_blank" rel="noopener noreferrer">Ableton Live</a>, com código-fonte disponível, que transforma os locators do Arrangement no setlist do show. Ela lê os marcadores nomeados do projeto, monta um setlist ordenado e o publica na rede local em duas telas web: <code>/setlist</code> para o operador (próxima música, letra atual, andamento, click, trava do transporte) e <code>/performance</code> para o palco (os próximos versos em fonte grande e um QR code para os celulares na mesma rede). As letras vêm de arquivos <code>.lrc</code> sincronizados.
 
@@ -22,7 +23,7 @@ Um segundo computador pode seguir o primeiro. Cada computador escolhe o próprio
 
 ## Aplicativo standalone
 
-Já saiu, com [página própria](/pt-br/work/rc-setlist-app) e teste grátis de 10 dias: um aplicativo standalone que roda o show fora do host de extensões do Live, com o show, os setlists, os ajustes e a rede numa só janela, e a tela de palco nos celulares pelo QR code. Ele começa pelo Live; outras DAWs vêm depois.
+O [aplicativo RC Setlist](/pt-br/work/rc-setlist-app) roda o show fora do host de extensões do Live, com o show, os setlists, os ajustes e a rede numa só janela, e a tela de palco nos celulares pelo QR code. Ele começa pelo Live; outras DAWs vêm depois.
 
 ## Situação
 

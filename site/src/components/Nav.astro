@@ -9,8 +9,8 @@ const languagePaths = alternatePaths(Astro.url.pathname);
 const links = [
   { href: '/#about', label: 'nav.about' },
   { href: '/#projects', label: 'nav.projects' },
-  { href: '/#code', label: 'nav.code' },
   { href: '/#work', label: 'nav.work' },
+  { href: '/#code', label: 'nav.code' },
   { href: '/#contact', label: 'nav.contact' },
 ];
 
@@ -198,7 +198,7 @@ function isActive(href: string): boolean {
     .nav__lang-link {
       display: inline-flex;
       align-items: center;
-      min-height: 22px;
+      min-height: 28px;
       font-size: 10px;
       letter-spacing: 0.1em;
     }

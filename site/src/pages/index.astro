@@ -41,11 +41,11 @@ const structuredData = {
 >
   <PortfolioOpening>
     <AboutChapter />
-    <AboutChapter part="practice" />
     <WorkChapter presentation={work} mode="overview" />
   </PortfolioOpening>
-  <CodeChapter />
   <WorkChapter presentation={work} />
-  <WorkArchive projects={work.archive} />
+  <CodeChapter />
+  <WorkArchive groups={work.archiveGroups} />
+  <AboutChapter part="practice" />
   <ContactChapter />
 </Layout>

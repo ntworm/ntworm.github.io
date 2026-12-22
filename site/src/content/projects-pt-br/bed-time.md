@@ -13,4 +13,4 @@ A trilha de terror vive de contenção. A música precisa ficar por trás da ima
 
 ## Links
 
-- Letterboxd: https://letterboxd.com/film/bed-time-2024/
+- [Letterboxd](https://letterboxd.com/film/bed-time-2024/)

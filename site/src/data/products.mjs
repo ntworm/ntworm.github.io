@@ -1,0 +1,200 @@
+/**
+ * One place for the facts of every tool: version, price, trial, systems and
+ * store links. The Code chapter, the archive cards and the case pages all read
+ * from here, so a release changes this file and nothing else.
+ *
+ * To put an edition on sale, set `available: true` and its `version`, and drop
+ * `returnsWith`. An edition that is not available never renders a store link.
+ */
+const GUMROAD = 'https://gabworm.gumroad.com/l/';
+const both = (text) => ({ en: text, pt: text });
+
+export const PRODUCTS = Object.freeze([
+  {
+    id: 'rc-setlist-app',
+    group: 'sale',
+    name: 'RC Setlist',
+    kind: { en: 'Setlist app for Ableton Live', pt: 'App de setlist para o Ableton Live' },
+    desc: {
+      en: 'Reads the locators of the Arrangement and builds the setlist of the show: click a song or a section and Live jumps to it. Phones on the same network show the lyrics to the singer or run the setlist from the stage, and a second computer can follow the first.',
+      pt: 'Lê os locators do Arrangement e monta o setlist do show: um clique na música ou na seção e o Live pula para ela. Celulares na mesma rede mostram a letra para quem canta ou comandam o setlist do palco, e um segundo computador pode seguir o primeiro.',
+    },
+    shot: '/work/rc-setlist-app/inline/stage.png',
+    shotSize: [1040, 900],
+    shotAlt: {
+      en: 'RC Setlist: the setlist window on the computer and the Control page on a phone',
+      pt: 'RC Setlist: a janela do setlist no computador e a página Control no celular',
+    },
+    page: { en: 'https://ntworm.github.io/rc-setlist-desktop/', pt: 'https://ntworm.github.io/rc-setlist-desktop/pt-br/' },
+    price: 19.9,
+    editions: [
+      { name: both('Ableton Live'), system: both('Windows, macOS'), version: '1.0.1', available: true, trialDays: 10, buy: `${GUMROAD}rc-setlist`, trial: `${GUMROAD}rc-setlist-trial` },
+    ],
+  },
+  {
+    id: 'phaseslip',
+    group: 'sale',
+    name: 'PhaseSlip',
+    kind: { en: 'Phase alignment for multi-mic recordings', pt: 'Alinhamento de fase para gravações com vários microfones' },
+    desc: {
+      en: 'Lines up the phase of clips recorded by more than one microphone, such as the boom and the lavalier on the same line. It measures each clip against a reference track, cuts where the delay changes and slides the audio by whole samples. You hear the aligned version before anything is written.',
+      pt: 'Alinha a fase de clips gravados por mais de um microfone, como o boom e a lapela na mesma fala. Mede cada clip contra uma faixa de referência, corta onde o atraso muda e desliza o áudio em samples inteiros. Dá para ouvir a versão alinhada antes de gravar qualquer mudança.',
+    },
+    shot: '/work/phaseslip/3.png',
+    shotAlt: {
+      en: 'The PhaseSlip panel: the boom as reference and four tracks with the shift measured on each clip',
+      pt: 'O painel do PhaseSlip: o boom como referência e quatro faixas com o deslocamento medido em cada clip',
+    },
+    page: { en: 'https://ntworm.github.io/phaseslip-desktop/', pt: 'https://ntworm.github.io/phaseslip-desktop/pt-BR/' },
+    price: 19.9,
+    editions: [
+      { name: both('Ableton Live'), system: both('Live 12 Suite Beta'), version: '1.0.2', available: true, trialDays: 10, buy: `${GUMROAD}phaseslip-live`, trial: `${GUMROAD}phaseslip-live-trial` },
+      { name: both('LUNA'), system: { en: 'LUNA 3.1.1 or newer', pt: 'LUNA 3.1.1 ou mais novo' }, version: '1.0.2', available: true, trialDays: 20, buy: `${GUMROAD}phaseslip-luna`, trial: `${GUMROAD}phaseslip-luna-trial` },
+      { name: both('Standalone'), system: { en: 'AAF from any program', pt: 'AAF de qualquer programa' }, version: '1.0.3', available: false, returnsWith: '1.0.3', trialDays: 10, buy: `${GUMROAD}phaseslip-standalone`, trial: `${GUMROAD}phaseslip-standalone-trial` },
+    ],
+  },
+  {
+    id: 'rc-surface',
+    group: 'free',
+    name: 'RC Surface',
+    kind: { en: 'Extension for Ableton Live', pt: 'Extensão para o Ableton Live' },
+    desc: {
+      en: 'Turns a phone browser into a wireless controller for Live: pads, XY pads, knobs, faders, motion sensors, camera and microphone.',
+      pt: 'Transforma o navegador do celular em controlador sem fio do Live: pads, pads XY, knobs, faders, sensores de movimento, câmera e microfone.',
+    },
+    shot: '/work/rc-surface/inline/aud.jpg',
+    version: '2.1.1',
+    system: both('Live 12.4.5+ Suite'),
+    license: both('PolyForm Noncommercial 1.0.0'),
+    source: 'https://github.com/ntworm/rc-surface',
+    page: both('https://ntworm.github.io/rc-surface/'),
+    // RC Surface for LUNA: not launched yet. Turn it on here when it is.
+    editions: [
+      { name: both('LUNA'), system: { en: 'LUNA 3.1.3 or newer', pt: 'LUNA 3.1.3 ou mais novo' }, version: '1.0', available: false, price: 19.9, trialDays: 30, buy: `${GUMROAD}rc-surface-luna`, trial: `${GUMROAD}rc-surface-luna-trial` },
+    ],
+  },
+  {
+    id: 'rc-setlist',
+    group: 'free',
+    name: { en: 'RC Setlist, the extension', pt: 'RC Setlist, a extensão' },
+    kind: { en: 'Extension for Ableton Live', pt: 'Extensão para o Ableton Live' },
+    desc: {
+      en: 'The first RC Setlist, which runs inside Live: a setlist from the locators, synchronized lyrics and stage views on the local network.',
+      pt: 'O primeiro RC Setlist, que roda dentro do Live: setlist a partir dos locators, letras sincronizadas e telas de palco na rede local.',
+    },
+    shot: '/work/rc-setlist/2.jpg',
+    version: '1.4.0',
+    system: both('Live 12.4.5+ Suite'),
+    license: both('PolyForm Noncommercial 1.0.0'),
+    source: 'https://github.com/ntworm/rc-setlist',
+    page: both('https://ntworm.github.io/rc-setlist/'),
+  },
+  {
+    id: 'ableton-mcp-server',
+    group: 'free',
+    name: 'Ableton MCP Server',
+    kind: { en: 'Server for AI agents and Python', pt: 'Servidor para agentes de IA e Python' },
+    desc: {
+      en: 'Lets AI agents and Python scripts read and control Ableton Live 12: 97 tools for tracks, clips, devices, transport and mix analysis.',
+      pt: 'Permite que agentes de IA e scripts em Python leiam e controlem o Ableton Live 12: 97 ferramentas para faixas, clips, devices, transporte e análise da mixagem.',
+    },
+    shot: '/work/ableton-mcp-server/2.jpg',
+    version: '0.8.1',
+    system: both('Live 12'),
+    license: { en: 'MIT, open source', pt: 'MIT, código aberto' },
+    source: 'https://github.com/ntworm/ableton-mcp-server',
+    page: both('https://ntworm.github.io/ableton-mcp-server/'),
+  },
+  {
+    id: 'aafton',
+    group: 'unreleased',
+    name: 'AAFton',
+    kind: { en: 'Session converter for Windows and macOS', pt: 'Conversor de sessões para Windows e macOS' },
+    desc: {
+      en: 'Opens in Ableton Live 12 the AAF sessions that come from DaVinci Resolve, Premiere Pro, Media Composer and Pro Tools, and writes the Live set back to AAF for the mix.',
+      pt: 'Abre no Ableton Live 12 as sessões AAF que vêm do DaVinci Resolve, do Premiere Pro, do Media Composer e do Pro Tools, e devolve o set do Live em AAF para a mixagem.',
+    },
+    shot: '/work/aafton/2.png',
+  },
+  {
+    id: 'interakt',
+    group: 'unreleased',
+    name: 'INTER:AKT',
+    kind: { en: 'Live visuals for Gaussian splats', pt: 'Visuais ao vivo para Gaussian splats' },
+    desc: {
+      en: 'Plays Gaussian splat captures live in the browser, with light, fog, glitch and camera driven by Ableton Live over MIDI.',
+      pt: 'Toca capturas em Gaussian splat ao vivo no navegador, com luz, névoa, glitch e câmera comandados pelo Ableton Live por MIDI.',
+    },
+    shot: '/work/interakt/1.jpg',
+  },
+]);
+
+const COPY = {
+  en: { and: ' and ', trial: (d) => `Free ${d}-day trial`, buy: (p) => `Buy, ${p}`, page: 'Product page', back: (v) => `Back with version ${v}`, soon: 'Not released yet', free: 'Free for noncommercial use', open: 'Free and open source', each: 'each', trials: 'Free trials' },
+  pt: { and: ' e ', trial: (d) => `Teste grátis de ${d} dias`, buy: (p) => `Comprar, ${p}`, page: 'Página do produto', back: (v) => `Volta na versão ${v}`, soon: 'Ainda não lançado', free: 'Grátis para uso não comercial', open: 'Grátis e de código aberto', each: 'cada', trials: 'Testes grátis' },
+};
+
+export function formatPrice(value, locale) {
+  return locale === 'pt' ? `US$ ${value.toFixed(2).replace('.', ',')}` : `US$${value.toFixed(2)}`;
+}
+
+function localizeProduct(product, locale) {
+  const c = COPY[locale];
+  const pick = (value) => (value && typeof value === 'object' && 'en' in value ? value[locale] : value);
+  const editions = (product.editions ?? []).map((edition) => {
+    const price = formatPrice(edition.price ?? product.price, locale);
+    return {
+      name: pick(edition.name),
+      system: pick(edition.system),
+      version: edition.version,
+      available: edition.available,
+      price,
+      ...(edition.available
+        ? { trial: { url: edition.trial, label: c.trial(edition.trialDays) }, buy: { url: edition.buy, label: c.buy(price) } }
+        : { note: edition.returnsWith ? c.back(edition.returnsWith) : c.soon }),
+    };
+  });
+  const status = product.group === 'free'
+    ? (product.id === 'ableton-mcp-server' ? c.open : c.free)
+    : product.group === 'unreleased' ? c.soon : null;
+  return {
+    ...product,
+    name: pick(product.name),
+    kind: pick(product.kind),
+    desc: pick(product.desc),
+    shotAlt: pick(product.shotAlt),
+    page: pick(product.page),
+    pageLabel: c.page,
+    system: pick(product.system),
+    license: pick(product.license),
+    status,
+    price: product.price ? formatPrice(product.price, locale) : null,
+    editions,
+  };
+}
+
+export function getProducts(locale = 'en', group) {
+  return PRODUCTS.filter((product) => !group || product.group === group).map((product) => localizeProduct(product, locale));
+}
+
+/** The one-line facts of a tool, for the archive card and the case page. */
+export function productFacts(id, locale = 'en') {
+  const source = PRODUCTS.find((product) => product.id === id);
+  if (!source) return null;
+  const product = localizeProduct(source, locale);
+  const c = COPY[locale];
+  if (source.group === 'unreleased') return { production: c.soon };
+  if (source.group === 'free') return { production: [product.version, product.license].join(' · ') };
+  const open = product.editions.filter((edition) => edition.available);
+  if (open.length === 0) return { production: c.soon };
+  const production = source.editions.length === 1
+    ? [open[0].version, open[0].system, product.price, open[0].trial.label]
+    : [open.map((edition) => edition.name).join(c.and), `${product.price}${open.length > 1 ? ` ${c.each}` : ''}`, open.length > 1 ? c.trials : open[0].trial.label];
+  return { production: production.join(' · ') };
+}
+
+/** Overlays the current facts of a tool on its project data. */
+export function withProductFacts(id, data, locale = 'en') {
+  const facts = productFacts(id, locale);
+  return facts ? { ...data, ...facts } : data;
+}

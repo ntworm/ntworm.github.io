@@ -5,6 +5,8 @@ export type ProjectMedia = {
   /** First IMAGE in natural-sort order; null if none. */
   cover: string | null;
   coverType: 'image' | 'video' | null;
+  /** Light copy of the cover (thumb/cover.*, from scripts/make-thumbs.mjs). */
+  thumb: string | null;
   /** First video file matching /trailer/i; null if none. */
   trailer: string | null;
   /** All remaining files (excluding cover and trailer), sorted naturally. */
@@ -39,7 +41,7 @@ function classify(filename: string): 'image' | 'video' | null {
 
 export function getProjectMedia(slug: string): ProjectMedia {
   const dir = join(process.cwd(), 'public', 'work', slug);
-  const empty: ProjectMedia = { cover: null, coverType: null, trailer: null, gallery: [], galleryTypes: [] };
+  const empty: ProjectMedia = { cover: null, coverType: null, thumb: null, trailer: null, gallery: [], galleryTypes: [] };
   if (!existsSync(dir)) return empty;
 
   const files = readdirSync(dir)
@@ -68,5 +70,8 @@ export function getProjectMedia(slug: string): ProjectMedia {
   const gallery = galleryFiles.map((f: string) => `/work/${slug}/${f}`);
   const galleryTypes = galleryFiles.map((f: string) => classify(f) ?? 'image');
 
-  return { cover, coverType, trailer, gallery, galleryTypes };
+  const thumbFile = ['cover.avif', 'cover.webp'].find((f) => existsSync(join(dir, 'thumb', f)));
+  const thumb = thumbFile ? `/work/${slug}/thumb/${thumbFile}` : null;
+
+  return { cover, coverType, thumb, trailer, gallery, galleryTypes };
 }

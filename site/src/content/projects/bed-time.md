@@ -16,4 +16,4 @@ Horror scoring lives in restraint. The music has to sit behind the picture witho
 
 ## Links
 
-- Letterboxd: https://letterboxd.com/film/bed-time-2024/
+- [Letterboxd](https://letterboxd.com/film/bed-time-2024/)
