@@ -469,7 +469,7 @@ test('opening leads to the general panel and musical tools keep project-to-sourc
       assert.equal(attr(card, 'data-featured'), 'true');
     }
     const aafton = cards[0].match(/<div class="tool-card__actions"[^>]*>[\s\S]*?<\/div>/)?.[0] ?? '';
-    assert.deepEqual([...aafton.matchAll(/<a\b[^>]*>/g)].map((match) => attr(match[0], 'href')), [`${routePrefix}/work/aafton`, 'https://gabworm.gumroad.com/l/imubtk']);
+    assert.deepEqual([...aafton.matchAll(/<a\b[^>]*>/g)].map((match) => attr(match[0], 'href')), [`${routePrefix}/work/aafton`]);
     for (const card of cards.slice(2, 4)) {
       const slug = attr(card, 'data-tool');
       assert.equal(attr(card, 'data-featured'), 'true');

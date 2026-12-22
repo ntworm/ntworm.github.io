@@ -2,12 +2,7 @@
 role: "Autor"
 country: "Palmas, Tocantins, Brasil"
 type: "Conversor de sessões (aplicativo para Windows e macOS)"
-production: "1.0 · US$ 19,90 no Gumroad"
-links:
-  - url: "https://gabworm.gumroad.com/l/imubtk"
-    label: "Comprar no Gumroad"
-  - url: "https://gabworm.gumroad.com/l/mzpwjg"
-    label: "Teste grátis de 10 dias"
+production: "1.0 · Produto fechado, fora de venda"
 ---
 
 ## AAFton
@@ -39,4 +34,4 @@ Quatro sessões reais do Pro Tools e uma do Premiere Pro foram ao Live e voltara
 
 - **Versão**: 1.0
 - **Roda em**: Windows 10 ou 11 (64 bits) e macOS em Apple Silicon ou Intel, com Ableton Live 12
-- **Licença**: US$ 19,90 por computador, pagamento único, no Gumroad; o teste grátis é o produto completo por 10 dias
+- **Disponibilidade**: produto fechado, ainda não está à venda

@@ -4,12 +4,7 @@ year: 2026
 role: "Author"
 country: "Palmas, Tocantins, Brazil"
 type: "Session converter (Windows and macOS app)"
-production: "1.0 · US$19.90 on Gumroad"
-links:
-  - url: "https://gabworm.gumroad.com/l/imubtk"
-    label: "Buy on Gumroad"
-  - url: "https://gabworm.gumroad.com/l/mzpwjg"
-    label: "Free 10-day trial"
+production: "1.0 · Closed product, not on sale"
 tags: ["code", "ableton", "tool", "post-production", "aaf"]
 ---
 
@@ -42,4 +37,4 @@ Four real Pro Tools sessions and one Premiere Pro session went to Live and back,
 
 - **Version**: 1.0
 - **Runs on**: Windows 10 or 11 (64-bit) and macOS on Apple Silicon or Intel, with Ableton Live 12
-- **Licence**: US$19.90 for one computer, one-time payment, on Gumroad; the free trial is the full product for 10 days
+- **Availability**: a closed product, not on sale yet
