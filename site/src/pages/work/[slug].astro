@@ -48,7 +48,10 @@ const tagline = [role, year].filter((part) => part !== '').join(' · ');
 const country = data.country ?? '';
 const type = data.type ?? '';
 const production = data.production ?? '';
-const links = data.links ?? [];
+const links = [
+  ...(product?.group === 'sale' ? [{ url: product.page, label: product.pageLabel }] : []),
+  ...(data.links ?? []),
+];
 const awards = data.awards ?? [];
 const interactiveEmbed = data.interactiveEmbed ?? null;
 const youtubeShorts = data.youtubeShorts ?? [];
@@ -179,7 +182,7 @@ function galleryStyle(dim?: { w: number; h: number }) {
       {editions.length > 0 && (
         <div class="case__links">
           <span class="eyebrow">{t('case.editions')}</span>
-          <ProductEditions editions={editions} label={t('case.editions')} />
+          <ProductEditions editions={editions} label={t('case.editions')} product={data.title} note={product?.note} />
         </div>
       )}
       {links.length > 0 && (

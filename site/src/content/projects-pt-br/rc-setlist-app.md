@@ -2,9 +2,6 @@
 role: "Autor"
 country: "Palmas, Tocantins, Brasil"
 type: "App para desktop para o Ableton Live"
-links:
-  - url: "https://ntworm.github.io/rc-setlist-desktop/"
-    label: "Página do produto"
 ---
 
 ## RC Setlist

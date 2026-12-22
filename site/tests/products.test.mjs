@@ -19,16 +19,29 @@ test('only editions on sale link to the store, on every built page', () => {
   assert.deepEqual([...found].sort(), [...allowed].sort());
 });
 
-test('the home page and the case page show the same version and price', () => {
-  for (const [locale, prefix, price] of [['en', '', 'US$19.90'], ['pt', 'pt-br/', 'US$ 19,90']]) {
+test('each product shows its own versions, prices and links, on the home page and on its case page', () => {
+  const slice = (html, start, end) => {
+    const from = html.indexOf(start);
+    assert.ok(from >= 0, `missing ${start}`);
+    return html.slice(from, html.indexOf(end, from));
+  };
+  for (const [locale, prefix] of [['en', ''], ['pt', 'pt-br/']]) {
     for (const product of getProducts(locale, 'sale')) {
-      for (const html of [page(prefix), page(`${prefix}work/${product.id}`)]) {
-        assert.ok(html.includes(price), `${product.id} ${locale}: price`);
-        for (const edition of product.editions) {
-          assert.ok(html.includes(edition.available ? edition.version : edition.note), `${product.id} ${edition.name} ${locale}`);
-        }
+      const card = page(prefix).split('data-product="').find((part) => part.startsWith(`${product.id}"`)) ?? '';
+      const facts = slice(page(`${prefix}work/${product.id}`), 'class="case__meta"', '</section>');
+      assert.ok(facts.includes(productFacts(product.id, locale).production), `${product.id} ${locale}: facts line`);
+      for (const [place, html] of [['home', card], ['case', facts]]) {
+        const label = `${product.id} ${locale} ${place}`;
+        assert.ok(html.includes(product.note), `${label}: note`);
+        assert.ok(html.includes(`href="${product.page}"`), `${label}: product page in its language`);
+        const rows = html.match(/<li class="edition[\s\S]*?<\/li>/g) ?? [];
+        assert.equal(rows.length, product.editions.length, label);
+        product.editions.forEach((edition, index) => {
+          const stores = [...rows[index].matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
+          assert.deepEqual(stores, edition.available ? [edition.trial.url, edition.buy.url] : [], `${label} ${edition.name}`);
+          for (const text of edition.available ? [edition.version, edition.price] : [edition.note]) assert.ok(rows[index].includes(text), `${label} ${edition.name}: ${text}`);
+        });
       }
-      assert.ok(page(`${prefix}work/${product.id}`).includes(productFacts(product.id, locale).production));
     }
   }
 });

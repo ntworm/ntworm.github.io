@@ -5,8 +5,8 @@ interface Edition {
   name: string; system: string; version: string; available: boolean; note?: string;
   trial?: { url: string; label: string }; buy?: { url: string; label: string };
 }
-interface Props { editions: Edition[]; label: string; }
-const { editions, label } = Astro.props;
+interface Props { editions: Edition[]; label: string; product: string; note?: string; }
+const { editions, label, product, note } = Astro.props;
 ---
 <ul class="editions" aria-label={label}>
   {editions.map((edition) => (
@@ -14,13 +14,14 @@ const { editions, label } = Astro.props;
       <p class="edition__name"><strong>{edition.name}</strong> <span class="mono">{edition.available && `${edition.version} · `}{edition.system}</span></p>
       {edition.trial && edition.buy ? (
         <p class="edition__links">
-          <a class="edition__trial" href={edition.trial.url} rel="noopener">{edition.trial.label} <span aria-hidden="true">↗</span></a>
-          <a href={edition.buy.url} rel="noopener">{edition.buy.label} <span aria-hidden="true">↗</span></a>
+          <a class="edition__trial" href={edition.trial.url} rel="noopener" aria-label={`${edition.trial.label}: ${product}, ${edition.name}`}>{edition.trial.label} <span aria-hidden="true">↗</span></a>
+          <a href={edition.buy.url} rel="noopener" aria-label={`${edition.buy.label}: ${product}, ${edition.name}`}>{edition.buy.label} <span aria-hidden="true">↗</span></a>
         </p>
       ) : <p class="edition__note mono">{edition.note}</p>}
     </li>
   ))}
 </ul>
+{note && <p class="editions__note">{note}</p>}
 
 <style>
   .editions { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--muted-graphite); }
@@ -33,6 +34,7 @@ const { editions, label } = Astro.props;
   .edition__links a.edition__trial { color: var(--accent-amber); }
   .edition__links a:hover { color: var(--accent-amber); }
   .edition__links a:focus-visible { outline: 2px solid var(--accent-amber); outline-offset: 2px; }
+  .editions__note { margin: var(--s-3) 0 0; font-size: var(--t-body-sm); color: var(--fg-muted); }
   .edition--off .edition__name { color: var(--fg-muted); }
   .edition__note { display: inline-flex; align-items: center; min-height: 44px; }
 </style>

@@ -25,6 +25,7 @@ export const PRODUCTS = Object.freeze([
       en: 'RC Setlist: the setlist window on the computer and the Control page on a phone',
       pt: 'RC Setlist: a janela do setlist no computador e a página Control no celular',
     },
+    note: { en: 'The Mac version has not been tested with Live on a Mac yet.', pt: 'A versão para Mac ainda não foi testada com o Live num Mac.' },
     page: { en: 'https://ntworm.github.io/rc-setlist-desktop/', pt: 'https://ntworm.github.io/rc-setlist-desktop/pt-br/' },
     price: 19.9,
     editions: [
@@ -41,10 +42,12 @@ export const PRODUCTS = Object.freeze([
       pt: 'Alinha a fase de clips gravados por mais de um microfone, como o boom e a lapela na mesma fala. Mede cada clip contra uma faixa de referência, corta onde o atraso muda e desliza o áudio em samples inteiros. Dá para ouvir a versão alinhada antes de gravar qualquer mudança.',
     },
     shot: '/work/phaseslip/3.png',
+    shotSize: [1600, 777],
     shotAlt: {
       en: 'The PhaseSlip panel: the boom as reference and four tracks with the shift measured on each clip',
       pt: 'O painel do PhaseSlip: o boom como referência e quatro faixas com o deslocamento medido em cada clip',
     },
+    note: { en: 'Tested on Windows. The Mac version has not been tested inside Live or LUNA yet.', pt: 'Testado no Windows. A versão para Mac ainda não foi testada dentro do Live ou do LUNA.' },
     page: { en: 'https://ntworm.github.io/phaseslip-desktop/', pt: 'https://ntworm.github.io/phaseslip-desktop/pt-BR/' },
     price: 19.9,
     editions: [
@@ -115,6 +118,7 @@ export const PRODUCTS = Object.freeze([
       pt: 'Abre no Ableton Live 12 as sessões AAF que vêm do DaVinci Resolve, do Premiere Pro, do Media Composer e do Pro Tools, e devolve o set do Live em AAF para a mixagem.',
     },
     shot: '/work/aafton/2.png',
+    status: { en: 'Closed product, not on sale', pt: 'Produto fechado, fora de venda' },
   },
   {
     id: 'interakt',
@@ -126,6 +130,7 @@ export const PRODUCTS = Object.freeze([
       pt: 'Toca capturas em Gaussian splat ao vivo no navegador, com luz, névoa, glitch e câmera comandados pelo Ableton Live por MIDI.',
     },
     shot: '/work/interakt/1.jpg',
+    status: { en: 'In development, private repository', pt: 'Em desenvolvimento, repositório privado' },
   },
 ]);
 
@@ -156,13 +161,14 @@ function localizeProduct(product, locale) {
   });
   const status = product.group === 'free'
     ? (product.id === 'ableton-mcp-server' ? c.open : c.free)
-    : product.group === 'unreleased' ? c.soon : null;
+    : pick(product.status) ?? null;
   return {
     ...product,
     name: pick(product.name),
     kind: pick(product.kind),
     desc: pick(product.desc),
     shotAlt: pick(product.shotAlt),
+    note: pick(product.note),
     page: pick(product.page),
     pageLabel: c.page,
     system: pick(product.system),
@@ -183,7 +189,7 @@ export function productFacts(id, locale = 'en') {
   if (!source) return null;
   const product = localizeProduct(source, locale);
   const c = COPY[locale];
-  if (source.group === 'unreleased') return { production: c.soon };
+  if (source.group === 'unreleased') return { production: product.status };
   if (source.group === 'free') return { production: [product.version, product.license].join(' · ') };
   const open = product.editions.filter((edition) => edition.available);
   if (open.length === 0) return { production: c.soon };

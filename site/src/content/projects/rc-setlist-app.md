@@ -5,9 +5,6 @@ role: "Author"
 country: "Palmas, Tocantins, Brazil"
 type: "Desktop app for Ableton Live"
 # Version, price, trial and store links come from src/data/products.mjs.
-links:
-  - url: "https://ntworm.github.io/rc-setlist-desktop/"
-    label: "Product page"
 tags: ["code", "ableton", "tool", "setlist"]
 hideGallery: true
 ---

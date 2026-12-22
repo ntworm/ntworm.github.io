@@ -24,7 +24,7 @@ const unreleased = getProducts(locale, 'unreleased');
         <h4 class="product__name"><a href={caseHref(p.id)}>{p.name}</a></h4>
         <p class="product__kind mono">{p.kind}</p>
         <p class="product__desc">{p.desc}</p>
-        <ProductEditions editions={p.editions} label={copy.editions(p.name)} />
+        <ProductEditions editions={p.editions} label={copy.editions(p.name)} product={p.name} note={p.note} />
         <p class="product__links">
           <a href={p.page} rel="noopener">{p.pageLabel} <span aria-hidden="true">↗</span></a>
           <a href={caseHref(p.id)}>{copy.details} <span aria-hidden="true">→</span></a>
@@ -59,6 +59,7 @@ const unreleased = getProducts(locale, 'unreleased');
         <div>
           <h4 class="product-card__name"><a href={caseHref(p.id)}>{p.name}</a></h4>
           <p class="product-card__desc">{p.desc}</p>
+          <p class="product-card__facts mono">{p.status}</p>
         </div>
       </article>
     ))}
@@ -80,7 +81,7 @@ const unreleased = getProducts(locale, 'unreleased');
   @media (min-width: 981px) {
     .product__media { position: relative; min-height: 420px; }
     .product__media img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: left center; }
-    .product[data-product="rc-setlist-app"] .product__media img { object-position: center; }
+    .product[data-product="rc-setlist-app"] .product__media img { object-fit: contain; object-position: center; }
   }
   .product__name { font-size: clamp(1.9rem, 2.8vw, 3.2rem); line-height: 1; }
   .product p, .product-card p, .product-row p { margin: 0; }
@@ -100,6 +101,7 @@ const unreleased = getProducts(locale, 'unreleased');
   .product-card__facts { margin-top: auto !important; line-height: 1.7; }
   .product-row { display: grid; grid-template-columns: 38% minmax(0, 1fr); gap: var(--s-4); padding: var(--s-4); align-items: start; }
   .product-row__media img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: left top; display: block; }
+  .product-row .product-card__facts { margin-top: var(--s-3) !important; }
   .product-row .product-card__desc { margin-top: var(--s-2); }
   @media (max-width: 980px) {
     .product { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }

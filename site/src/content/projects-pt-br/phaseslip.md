@@ -3,15 +3,13 @@ role: "Autor"
 country: "Palmas, Tocantins, Brasil"
 type: "Alinhamento de fase para gravações com vários microfones"
 links:
-  - url: "https://ntworm.github.io/phaseslip-desktop/"
-    label: "Página do produto"
   - url: "https://github.com/ntworm/phaseslip-luna"
     label: "GitHub (Add On do LUNA)"
 ---
 
 ## PhaseSlip
 
-Uma ferramenta que alinha a fase de clips gravados por mais de um microfone ao mesmo tempo, como o boom e a lapela na mesma fala, para que a voz continue cheia quando os dois tocam juntos. Ela trabalha nos próprios clips, dentro da sessão. Ela sai como extensão para o <a class="entity-link" href="https://www.ableton.com" target="_blank" rel="noopener noreferrer">Ableton Live</a> 12, como Add On para o LUNA e como aplicativo standalone, que lê o AAF de qualquer programa; um plugin para programas com ARA 2 está em desenvolvimento.
+Uma ferramenta que alinha a fase de clips gravados por mais de um microfone ao mesmo tempo, como o boom e a lapela na mesma fala, para que a voz continue cheia quando os dois tocam juntos. Ela trabalha nos próprios clips, dentro da sessão. Ela sai como extensão para o <a class="entity-link" href="https://www.ableton.com" target="_blank" rel="noopener noreferrer">Ableton Live</a> 12 e como Add On para o LUNA. O aplicativo standalone, que lê o AAF de qualquer programa, está fora de venda por enquanto, e um plugin para programas com ARA 2 está em desenvolvimento.
 
 ## Por que construí
 
