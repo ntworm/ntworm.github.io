@@ -62,7 +62,7 @@ export const PRODUCTS = Object.freeze([
       en: 'Turns a phone browser into a wireless controller for Live: pads, XY pads, knobs, faders, motion sensors, camera and microphone.',
       pt: 'Transforma o navegador do celular em controlador sem fio do Live: pads, pads XY, knobs, faders, sensores de movimento, câmera e microfone.',
     },
-    shot: '/work/rc-surface/inline/aud.jpg',
+    shot: '/work/rc-surface/inline/mix.jpg',
     version: '2.1.1',
     system: both('Live 12.4.5+ Suite'),
     license: both('PolyForm Noncommercial 1.0.0'),
