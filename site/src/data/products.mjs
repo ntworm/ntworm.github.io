@@ -29,7 +29,7 @@ export const PRODUCTS = Object.freeze([
     page: { en: 'https://ntworm.github.io/rc-setlist-desktop/', pt: 'https://ntworm.github.io/rc-setlist-desktop/pt-br/' },
     price: 19.9,
     editions: [
-      { name: both('Ableton Live'), system: both('Windows, macOS'), version: '1.0.1', available: true, trialDays: 10, buy: `${GUMROAD}rc-setlist`, trial: `${GUMROAD}rc-setlist-trial` },
+      { name: both('Ableton Live'), system: both('Windows, macOS'), version: '1.0.2', available: true, trialDays: 10, buy: `${GUMROAD}rc-setlist`, trial: `${GUMROAD}rc-setlist-trial` },
     ],
   },
   {
@@ -38,8 +38,8 @@ export const PRODUCTS = Object.freeze([
     name: 'PhaseSlip',
     kind: { en: 'Phase alignment for multi-mic recordings', pt: 'Alinhamento de fase para gravações com vários microfones' },
     desc: {
-      en: 'Lines up the phase of clips recorded by more than one microphone, such as the boom and the lavalier on the same line. It measures each clip against a reference track, cuts where the delay changes and slides the audio by whole samples. You hear the aligned version before anything is written.',
-      pt: 'Alinha a fase de clips gravados por mais de um microfone, como o boom e a lapela na mesma fala. Mede cada clip contra uma faixa de referência, corta onde o atraso muda e desliza o áudio em samples inteiros. Dá para ouvir a versão alinhada antes de gravar qualquer mudança.',
+      en: 'Lines up the phase of clips recorded by more than one microphone, such as the boom and the lavalier on the same line. It measures each clip against a reference track, cuts where the delay changes and slides the audio into time. You hear the aligned version before anything is written.',
+      pt: 'Alinha a fase de clips gravados por mais de um microfone, como o boom e a lapela na mesma fala. Mede cada clip contra uma faixa de referência, corta onde o atraso muda e desliza o áudio até alinhar. Dá para ouvir a versão alinhada antes de gravar qualquer mudança.',
     },
     shot: '/work/phaseslip/3.png',
     shotSize: [1600, 777],
@@ -51,9 +51,9 @@ export const PRODUCTS = Object.freeze([
     page: { en: 'https://ntworm.github.io/phaseslip-desktop/', pt: 'https://ntworm.github.io/phaseslip-desktop/pt-BR/' },
     price: 19.9,
     editions: [
-      { name: both('Ableton Live'), system: both('Live 12 Suite Beta'), version: '1.0.2', available: true, trialDays: 10, buy: `${GUMROAD}phaseslip-live`, trial: `${GUMROAD}phaseslip-live-trial` },
-      { name: both('LUNA'), system: { en: 'LUNA 3.1.1 or newer', pt: 'LUNA 3.1.1 ou mais novo' }, version: '1.0.2', available: true, trialDays: 20, buy: `${GUMROAD}phaseslip-luna`, trial: `${GUMROAD}phaseslip-luna-trial` },
-      { name: both('Standalone'), system: { en: 'AAF from any program', pt: 'AAF de qualquer programa' }, version: '1.0.3', available: false, returnsWith: '1.0.3', trialDays: 10, buy: `${GUMROAD}phaseslip-standalone`, trial: `${GUMROAD}phaseslip-standalone-trial` },
+      { name: both('Ableton Live'), system: both('Live 12 Suite Beta'), version: '1.0.4', available: true, trialDays: 10, buy: `${GUMROAD}phaseslip-live`, trial: `${GUMROAD}phaseslip-live-trial` },
+      { name: both('LUNA'), system: { en: 'LUNA 3.1.1 or newer', pt: 'LUNA 3.1.1 ou mais novo' }, version: '1.0.4', available: true, trialDays: 20, buy: `${GUMROAD}phaseslip-luna`, trial: `${GUMROAD}phaseslip-luna-trial` },
+      { name: both('Standalone'), system: { en: 'AAF from any program', pt: 'AAF de qualquer programa' }, version: '1.0.4', available: true, trialDays: 10, buy: `${GUMROAD}phaseslip-standalone`, trial: `${GUMROAD}phaseslip-standalone-trial` },
     ],
   },
   {
@@ -66,14 +66,13 @@ export const PRODUCTS = Object.freeze([
       pt: 'Transforma o navegador do celular em controlador sem fio do Live: pads, pads XY, knobs, faders, sensores de movimento, câmera e microfone.',
     },
     shot: '/work/rc-surface/inline/mix.jpg',
-    version: '2.1.1',
+    version: '2.1.2',
     system: both('Live 12.4.5+ Suite'),
     license: both('PolyForm Noncommercial 1.0.0'),
     source: 'https://github.com/ntworm/rc-surface',
     page: both('https://ntworm.github.io/rc-surface/'),
-    // RC Surface for LUNA: not launched yet. Turn it on here when it is.
     editions: [
-      { name: both('LUNA'), system: { en: 'LUNA 3.1.3 or newer', pt: 'LUNA 3.1.3 ou mais novo' }, version: '1.0', available: false, price: 19.9, trialDays: 30, buy: `${GUMROAD}rc-surface-luna`, trial: `${GUMROAD}rc-surface-luna-trial` },
+      { name: both('LUNA'), system: { en: 'LUNA 3.1.3 or newer', pt: 'LUNA 3.1.3 ou mais novo' }, version: '1.0.0', available: true, price: 19.9, trialDays: 30, buy: `${GUMROAD}rc-surface-luna`, trial: `${GUMROAD}rc-surface-luna-trial` },
     ],
   },
   {
