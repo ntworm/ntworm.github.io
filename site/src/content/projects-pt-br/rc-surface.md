@@ -46,4 +46,4 @@ A parte de rede foi feita para o palco. A aba Network escolhe o endereço que o 
 
 ## RC Surface para LUNA
 
-Uma versão da superfície para o LUNA, a DAW da Universal Audio, ainda não foi lançada. Ela roda dentro do LUNA como Add On, controla a sessão pelo celular, sem aplicativo à parte, e o celular se conecta por WebRTC na mesma rede.
+O RC Surface para LUNA é a versão para a DAW da Universal Audio, vendida à parte. Ele roda dentro do LUNA como Add On e controla a sessão pelo celular, sem aplicativo à parte, e o celular se conecta por WebRTC na mesma rede. Precisa do LUNA 3.1.3 ou mais novo e tem teste grátis de 30 dias.

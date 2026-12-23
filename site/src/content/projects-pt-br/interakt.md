@@ -1,75 +1,52 @@
 ---
 role: "Autor"
 country: "Palmas, Tocantins, Brasil"
-type: "Visuais em tempo real para Gaussian splats"
-production: "Em desenvolvimento · repositório privado"
+type: "App de navegador para Gaussian splats"
+links:
+  - url: "https://github.com/ntworm/inter-akt"
+    label: "GitHub"
 ---
 
 ## INTER:AKT
 
-Um painel de controle no navegador para capturas em Gaussian splat, feito para tocá-las ao vivo com a música. Ele carrega até dois splats de lugares reais, desenha com o <a class="entity-link" href="https://sparkjs.dev" target="_blank" rel="noopener noreferrer">Spark</a> sobre o three.js e põe luz, névoa, glitch e câmera em cima da captura. O <a class="entity-link" href="https://www.ableton.com" target="_blank" rel="noopener noreferrer">Ableton Live</a> comanda tudo: cada controle responde a um CC de MIDI que chega por uma porta virtual, então o mesmo clipe que automatiza as luzes pode mexer na imagem. Roda local, no Edge ou no Chrome, e nada é buscado na rede durante um show.
+O INTER:AKT abre capturas em Gaussian splatting no navegador, move uma câmera por dentro delas e põe luz, névoa, linhas, expansão e glitch nos pontos delas. Dá para tocar pelo painel, por um toque na imagem ou por MIDI, e a imagem sai como foto PNG ou vídeo WebM. Não precisa instalar nada nem criar conta: o <a class="entity-link" href="https://ntworm.github.io/inter-akt/app/?lang=pt" target="_blank" rel="noopener noreferrer">app</a> vem com três capturas e abre outras em `.ply`, `.spz`, `.splat`, `.ksplat` e `.sog`. O arquivo fica no computador, porque o app não tem servidor.
 
-As imagens desta página são capturas de tela do app rodando na captura de *Luz & Breno*, feitas na minha máquina.
+O desenho é feito com o <a class="entity-link" href="https://sparkjs.dev" target="_blank" rel="noopener noreferrer">Spark</a> sobre o three.js, e os efeitos mudam os próprios pontos da captura: a cor, o brilho e a posição. As imagens desta página são o app rodando em *Carro*, uma captura que fiz de um carro abandonado.
 
 ## Zonas
 
-Uma captura é uma nuvem de milhões de pontos sem objeto nenhum dentro, então eu a corto por profundidade: FRENTE, MEIO e FUNDO. Cada efeito diz em quais das três ele age, e um tempo ao lado delas define quanto o efeito leva para aparecer ou sumir. Assim a névoa pode ficar no fundo da imagem e as linhas cruzar só a frente.
+Uma captura é uma nuvem de milhões de pontos sem objeto nenhum dentro. O app divide essa nuvem em três zonas em volta de um ponto: centro, entorno e fundo. Um toque na imagem muda o ponto e dois faders dão o tamanho das zonas, então os mesmos efeitos servem para qualquer captura. Cada efeito diz em quais zonas age, e um tempo define quanto ele leva para aparecer ou sumir.
 
-<figure><img src="/work/interakt/inline/zonas.jpg" alt="A aba Visual do INTER:AKT com as guias de zona desenhadas sobre a captura e a lista de efeitos de zona à direita" width="1600" height="900" loading="lazy" /></figure>
+<figure><img src="/work/interakt/inline/zones-pt.jpg" alt="A aba Efeitos do INTER:AKT com as guias das zonas em volta de um carro abandonado e os faders que dão o tamanho delas" width="1600" height="900" loading="lazy" /></figure>
 
-## Luzes
+## Luz
 
-A luz também é feita de pontos: o efeito muda a cor e o brilho dos próprios splats da captura, então nada é desenhado por cima da imagem.
+A luz tem três formas, ponto, feixe e anel, e fica numa das zonas. Dá para somar quatro focos, cada um posto na imagem e se movendo na batida da música. A luz da própria captura tem um fader, então o lugar pode escurecer antes de as lâmpadas entrarem.
 
-**Focos direcionais.** São quatro, e eu coloco cada um com um clique na imagem e aponto com outro clique. Cada foco tem altura, alcance, força, abertura e borda, e um conjunto de movimentos tirados da biblioteca de shows do LumiKit (vai e vem, oito, sobe e desce, onda, estrela, cruz, aleatório, livre). O movimento corre em batidas do andamento do Live, pode pulsar no tempo, e os quatro podem se perseguir. Dá para editar um por vez, em pares ou todos juntos.
-
-<figure><img src="/work/interakt/inline/focos.jpg" alt="O painel dos quatro focos direcionais: movimentos, batidas por volta, perseguição e cor, com a luz caindo sobre a captura" width="1600" height="900" loading="lazy" /></figure>
-
-**Sombras.** As pessoas da captura param a luz. O app assa uma sombra para cada posição de lâmpada a partir de uma grade da captura, então uma pessoa na frente de uma lâmpada faz sombra no que está atrás dela.
-
-**Rig do show.** Para o show do Soprü, o painel desenha os onze equipamentos do rig real, lidos do DMX que o software de luz manda, com os moving heads pendurados nos seus motores. Os equipamentos seguem o mesmo DMX que vai para as luzes de verdade.
-
-**G-LUZ.** Uma luz só, com três formas, ponto, feixe e anel, posta numa zona.
-
-<figure><img src="/work/interakt/inline/g-luz.jpg" alt="Uma G-LUZ quente iluminando as duas pessoas da captura enquanto o resto fica no escuro" width="1220" height="852" loading="lazy" /></figure>
+<figure><img src="/work/interakt/inline/light-pt.jpg" alt="A aba Luz: um feixe laranja ilumina o carro e as folhas em volta, com o resto da mata no escuro" width="1600" height="900" loading="lazy" /></figure>
 
 ## Névoa
 
-A névoa é uma nuvem de pontos própria, não uma camada sobre a tela, então um feixe de luz pode atravessá-la e aparecer como feixe. Ela tem três modos: ponto fixo, cobrindo a zona toda ou andando dentro dela. Pega a cor das lâmpadas que chegam nela e, quando o alvo muda, desliza até o lugar novo em vez de pular. Os pontos a menos de trinta centímetros da câmera se dissolvem, então a câmera nunca acaba dentro de um bolo de névoa.
+A névoa é uma nuvem de pontos dentro da captura, então passa por trás e pela frente do que está lá. Ela fica num ponto fixo, cobre uma zona inteira ou anda dentro dela.
 
-<figure><img src="/work/interakt/inline/nevoa.jpg" alt="Uma nuvem de névoa azul pairando na mata da captura" width="1220" height="852" loading="lazy" /></figure>
+<figure><img src="/work/interakt/inline/fog-pt.jpg" alt="Uma nuvem de névoa azul atrás do carro, na mata escura da captura" width="1600" height="900" loading="lazy" /></figure>
+
+## Linhas e expansão
+
+As linhas de transformação cruzam a captura e a desfazem em poeira por onde passam, com direção, velocidade, ondulação, grão e caos em faders. A expansão do mundo se espalha do centro pela captura.
+
+<figure><img src="/work/interakt/inline/lines-pt.jpg" alt="Linhas de transformação cruzando o chão na frente do carro, que vira poeira por onde elas passam" width="1600" height="900" loading="lazy" /></figure>
 
 ## Glitch
 
-Três tipos, escolhidos por um botão: DESLOCAR leva um pedaço da captura para o lugar errado e deixa lá, TELEPORTE o põe lá de uma vez, e CORROMPER mantém o pedaço no lugar e desliza os blocos dele para o lado, como um vídeo quebrado. Uma rajada é uma série de ações, e cada ação sorteia um grupo novo de pedaços. Um botão de caos define o intervalo entre as ações, a parte dos pedaços e o tamanho do salto. Dá para marcar objetos na captura, como uma pessoa, o tronco ou o carro, e então o glitch quebra o objeto inteiro em vez de cortar cubos.
+O glitch tem três tipos: um desloca pedaços da captura, outro faz os pedaços aparecerem em outro lugar, e o terceiro desliza os blocos dentro deles. Dá para marcar um objeto na imagem, e então o glitch quebra o objeto inteiro.
 
-Eu julguei o glitch numa página só dele, `?lab=glitch`, que mostra só o glitch num enquadramento fixo e dispara rajadas pelos mesmos CCs do show. O quadro desta seção vem dela.
+<figure><img src="/work/interakt/inline/glitch-pt.jpg" alt="O glitch puxando faixas da mata e do chão pela imagem" width="1600" height="900" loading="lazy" /></figure>
 
-<figure><img src="/work/interakt/inline/glitch.jpg" alt="O glitch DESLOCAR na captura: faixas da imagem deslocadas e esticadas para o lado, com as duas pessoas ainda legíveis" width="1220" height="782" loading="lazy" /></figure>
+## Câmera, cenas e MIDI
 
-## Outros efeitos
+A câmera segue movimentos montados por quem usa, uma órbita, uma linha ou um percurso por pontos, com duração em compassos ou segundos, ou um dos sete estilos que se movem sozinhos. Um Set guarda até 32 cenas, e uma timeline automatiza até 16 controles. Pela timeline, o app desenha e grava quadro a quadro, até 3840 × 2160 a 60 quadros por segundo, com um arquivo de áudio, se houver.
 
-- **Grid**: uma grade no chão na escala do próprio mundo, que entra e sai com fade em vez de ligar de uma vez.
-- **Linhas de transformação**: de uma a oito linhas cruzam a captura numa direção definida, com borda colorida, ondulação, grão e poeira, e um botão de caos que entorta a ordem delas.
-- **Expansão do mundo**: uma frente que se espalha pela captura com a borda macia, fica parada por um tempo definido e solta poeira.
-- **Filtro de câmera**: um lens flare feito da difração de uma íris de sete lâminas, com núcleo queimado e fantasmas fracos da íris, mais aberração cromática. Três CCs controlam a força dele.
+O <a class="entity-link" href="https://www.ableton.com" target="_blank" rel="noopener noreferrer">Ableton Live</a> toca o app por uma porta MIDI virtual, sem plugin, e com o MIDI clock ligado a câmera e os focos seguem os compassos e as batidas da música. Controladores físicos também funcionam: aperte `M`, clique num controle e mexa num botão.
 
-<figure><img src="/work/interakt/inline/grid.jpg" alt="A grade sobre o chão da captura" width="1220" height="852" loading="lazy" /></figure>
-
-## Câmera
-
-A câmera tem oito estilos ao vivo, com um olhar que vagueia, e não para quando chega um enquadramento novo. Por cima disso eu gravo movimentos: enquadro a captura na tela, salvo o ponto, e o app viaja entre os pontos em compassos do andamento do Live. O set do Soprü leva dezessete enquadramentos da captura. Um movimento pode ser testado sem o Ableton, com um botão que o roda em oito segundos.
-
-<figure><img src="/work/interakt/inline/camera-1.jpg" alt="Um enquadramento do movimento de câmera, fechado nas duas pessoas" width="1220" height="852" loading="lazy" /></figure>
-
-## Por dentro
-
-- **Entrada**: Web MIDI vindo do Ableton por uma porta virtual (loopMIDI no Windows, IAC no macOS), o teclado do computador e um modo de aprender controle para botões físicos, com pickup para o fader não fazer o valor saltar.
-- **Controle do show**: um set guarda o estado inteiro, pode ser exportado e reaberto, e um modo de proteção bloqueia troca de cena enquanto o show está armado. Blackout e bypass da modulação são uma tecla cada.
-- **Andamento**: uma ponte pequena manda o relógio do Live para o software de luz por OS2L.
-
-## Estado
-
-- **Fase**: em desenvolvimento; o repositório é privado e não há versão pública
-- **Roda em**: Windows, Edge ou Chrome com WebGL 2
-- **Stack**: TypeScript, three.js, Spark, Web MIDI
+Roda no Edge ou no Chrome, num computador com placa de vídeo, e a tela se ajusta ao celular. É grátis para uso não comercial, na licença PolyForm Noncommercial 1.0.0. O <a class="entity-link" href="https://github.com/ntworm/inter-akt" target="_blank" rel="noopener noreferrer">repositório público</a> tem a página e o app compilado; o código-fonte é fechado.

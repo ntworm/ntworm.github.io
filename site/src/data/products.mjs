@@ -120,22 +120,33 @@ export const PRODUCTS = Object.freeze([
     status: { en: 'Closed product, not on sale', pt: 'Produto fechado, fora de venda' },
   },
   {
+    // Shown beside the Gaussian Splatting captures, not in the software list.
     id: 'interakt',
-    group: 'unreleased',
+    group: 'splats',
     name: 'INTER:AKT',
-    kind: { en: 'Live visuals for Gaussian splats', pt: 'Visuais ao vivo para Gaussian splats' },
+    kind: { en: 'Browser app for Gaussian splats', pt: 'App de navegador para Gaussian splats' },
     desc: {
-      en: 'Plays Gaussian splat captures live in the browser, with light, fog, glitch and camera driven by Ableton Live over MIDI.',
-      pt: 'Toca capturas em Gaussian splat ao vivo no navegador, com luz, névoa, glitch e câmera comandados pelo Ableton Live por MIDI.',
+      en: 'Opens Gaussian splatting captures in the browser, moves a camera through them and puts light, fog, lines, expansion and glitch on their points. You play it from the panel, from a tap on the image or from MIDI, and save a PNG photo or a WebM video. It comes with three captures and opens yours.',
+      pt: 'Abre capturas em Gaussian splatting no navegador, move uma câmera por dentro delas e põe luz, névoa, linhas, expansão e glitch nos pontos delas. Você toca pelo painel, por um toque na imagem ou por MIDI, e salva foto em PNG ou vídeo em WebM. Vem com três capturas e abre a sua.',
     },
-    shot: '/work/interakt/1.jpg',
-    status: { en: 'In development, private repository', pt: 'Em desenvolvimento, repositório privado' },
+    shot: { en: '/work/interakt/inline/card-en.jpg', pt: '/work/interakt/inline/card-pt.jpg' },
+    shotSize: [1560, 1010],
+    shotAlt: {
+      en: 'INTER:AKT: an abandoned car captured in 3D, lit by an orange beam, with the light controls on the right',
+      pt: 'INTER:AKT: um carro abandonado capturado em 3D, iluminado por um feixe laranja, com os controles de luz à direita',
+    },
+    system: { en: 'Edge or Chrome, with a graphics card', pt: 'Edge ou Chrome, com placa de vídeo' },
+    status: { en: 'Free for noncommercial use', pt: 'Grátis para uso não comercial' },
+    license: { en: 'PolyForm Noncommercial 1.0.0, closed source', pt: 'PolyForm Noncommercial 1.0.0, código-fonte fechado' },
+    app: { en: 'https://ntworm.github.io/inter-akt/app/?lang=en', pt: 'https://ntworm.github.io/inter-akt/app/?lang=pt' },
+    page: { en: 'https://ntworm.github.io/inter-akt/?lang=en', pt: 'https://ntworm.github.io/inter-akt/?lang=pt' },
+    repo: 'https://github.com/ntworm/inter-akt',
   },
 ]);
 
 const COPY = {
-  en: { and: ' and ', trial: (d) => `Free ${d}-day trial`, buy: (p) => `Buy, ${p}`, page: 'Product page', back: (v) => `Back with version ${v}`, soon: 'Not released yet', free: 'Free for noncommercial use', open: 'Free and open source', each: 'each', trials: 'Free trials' },
-  pt: { and: ' e ', trial: (d) => `Teste grátis de ${d} dias`, buy: (p) => `Comprar, ${p}`, page: 'Página do produto', back: (v) => `Volta na versão ${v}`, soon: 'Ainda não lançado', free: 'Grátis para uso não comercial', open: 'Grátis e de código aberto', each: 'cada', trials: 'Testes grátis' },
+  en: { and: ' and ', trial: (d) => `Free ${d}-day trial`, buy: (p) => `Buy, ${p}`, app: 'Open the app', page: 'Product page', back: (v) => `Back with version ${v}`, soon: 'Not released yet', free: 'Free for noncommercial use', open: 'Free and open source', each: 'each', trials: 'Free trials' },
+  pt: { and: ' e ', trial: (d) => `Teste grátis de ${d} dias`, buy: (p) => `Comprar, ${p}`, app: 'Abrir o app', page: 'Página do produto', back: (v) => `Volta na versão ${v}`, soon: 'Ainda não lançado', free: 'Grátis para uso não comercial', open: 'Grátis e de código aberto', each: 'cada', trials: 'Testes grátis' },
 };
 
 export function formatPrice(value, locale) {
@@ -166,9 +177,12 @@ function localizeProduct(product, locale) {
     name: pick(product.name),
     kind: pick(product.kind),
     desc: pick(product.desc),
+    shot: pick(product.shot),
     shotAlt: pick(product.shotAlt),
     note: pick(product.note),
+    app: pick(product.app),
     page: pick(product.page),
+    appLabel: c.app,
     pageLabel: c.page,
     system: pick(product.system),
     license: pick(product.license),
@@ -189,6 +203,7 @@ export function productFacts(id, locale = 'en') {
   const product = localizeProduct(source, locale);
   const c = COPY[locale];
   if (source.group === 'unreleased') return { production: product.status };
+  if (source.group === 'splats') return { production: [product.status, product.license].join(' · ') };
   if (source.group === 'free') return { production: [product.version, product.license].join(' · ') };
   const open = product.editions.filter((edition) => edition.available);
   if (open.length === 0) return { production: c.soon };

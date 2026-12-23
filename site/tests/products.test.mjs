@@ -27,7 +27,7 @@ test('each product shows its own versions, prices and links, on the home page an
   };
   for (const [locale, prefix] of [['en', ''], ['pt', 'pt-br/']]) {
     for (const product of getProducts(locale, 'sale')) {
-      const card = page(prefix).split('data-product="').find((part) => part.startsWith(`${product.id}"`)) ?? '';
+      const card = page(prefix).split('data-product="').find((part) => part.startsWith(`${product.id}"`))?.split('</article>')[0] ?? '';
       const facts = slice(page(`${prefix}work/${product.id}`), 'class="case__meta"', '</section>');
       assert.ok(facts.includes(productFacts(product.id, locale).production), `${product.id} ${locale}: facts line`);
       for (const [place, html] of [['home', card], ['case', facts]]) {
@@ -43,6 +43,21 @@ test('each product shows its own versions, prices and links, on the home page an
         });
       }
     }
+  }
+});
+
+test('INTER:AKT sits beside the Gaussian captures, with the app, its page and its repository', () => {
+  for (const [locale, prefix] of [['en', ''], ['pt', 'pt-br/']]) {
+    const [app] = getProducts(locale, 'splats');
+    const html = page(prefix);
+    const start = html.indexOf('data-product="interakt"');
+    assert.ok(start > html.indexOf('class="splats-card"') && start < html.indexOf('class="gh-card"'), `${locale}: place`);
+    const card = html.slice(start, html.indexOf('</article>', start));
+    for (const url of [app.app, app.page, app.repo]) {
+      assert.ok(card.includes(`href="${url}"`), `${locale}: ${url}`);
+      assert.ok(page(`${prefix}work/interakt`).includes(`href="${url}"`), `${locale} case: ${url}`);
+    }
+    for (const text of [app.desc, app.status, app.license]) assert.ok(card.includes(text), `${locale}: ${text}`);
   }
 });
 

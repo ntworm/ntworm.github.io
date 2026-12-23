@@ -1,6 +1,8 @@
 ---
 import GaussianBackground from '../GaussianBackground.astro';
+import ProductCard from './ProductCard.astro';
 import Products from './ProductsShowcase.astro';
+import { getProducts } from '../../data/products.mjs';
 import { localeFromPath, localizePath } from '../../i18n/locales.mjs';
 
 const locale = localeFromPath(Astro.url);
@@ -31,6 +33,10 @@ const GH_REPOS = [
   {
     name: 'ableton-mcp-server',
     url: 'https://github.com/ntworm/ableton-mcp-server',
+  },
+  {
+    name: 'inter-akt',
+    url: 'https://github.com/ntworm/inter-akt',
   },
   {
     name: 'Fxhash_Template_HYDRA_with_P5',
@@ -103,6 +109,9 @@ const copy = {
     fxhashCta: 'Browse all on fxhash ↗',
     splatsLabel: 'Gaussian Splatting captures',
     splatsEyebrow: '2026 · in progress',
+    appPage: 'INTER:AKT page',
+    appRepo: 'GitHub repository',
+    appDetails: 'About the project',
   },
   pt: {
     eyebrow: 'Código',
@@ -118,8 +127,18 @@ const copy = {
     fxhashCta: 'Ver todas no fxhash ↗',
     splatsLabel: 'Capturas em Gaussian Splatting',
     splatsEyebrow: '2026 · em andamento',
+    appPage: 'Página do INTER:AKT',
+    appRepo: 'Repositório no GitHub',
+    appDetails: 'Sobre o projeto',
   },
 }[locale];
+
+const [interakt] = getProducts(locale, 'splats');
+const interaktLinks = [
+  { url: interakt.app, label: interakt.appLabel },
+  { url: interakt.page, label: copy.appPage },
+  { url: interakt.repo, label: copy.appRepo },
+];
 
 // fxhash profile shows "Created (30)" as the count for nt_worm.
 // We don't name individual piece titles here — those need to come from
@@ -244,7 +263,8 @@ const SPLATS = [
             Gaussian Splatting TOP do TouchDesigner e chega aqui como um <code>.splat</code> leve
             para a web, depois de comprimido no{' '}
             <a href="https://playcanvas.com/supersplat/" rel="noopener" target="_blank">PlayCanvas SuperSplat</a>.
-            A segunda captura roda ao lado desta seção como uma cena WebGL ao vivo.
+            A segunda captura roda ao lado desta seção como uma cena WebGL ao vivo. As duas também abrem
+            no INTER:AKT, o app que fiz para tocar essas capturas.
           </p>
           ) : (
           <p class="splats-card__intro">
@@ -252,12 +272,19 @@ const SPLATS = [
             through TouchDesigner's Gaussian Splatting TOP and lands here as a
             web-friendly <code>.splat</code> after compression in{' '}
             <a href="https://playcanvas.com/supersplat/" rel="noopener" target="_blank">PlayCanvas SuperSplat</a>.
-            The second capture streams beside this section as a live WebGL scene.
+            The second capture streams beside this section as a live WebGL scene. Both also open in
+            INTER:AKT, the app I made to play these captures.
           </p>
           )}
         </section>
       </div>
     </section>
+
+    <div class="code__splat-app">
+      <ProductCard product={interakt} detailsLabel={copy.appDetails} links={interaktLinks}>
+        <p class="code__splat-app-facts mono">{interakt.system}<br />{interakt.status}<br />{interakt.license}</p>
+      </ProductCard>
+    </div>
 
     <section class="gh-card" aria-label={copy.profileLabel}>
       <a href={GH.url} class="gh-card__avatar" rel="noopener" aria-label={copy.viewOnGitHub(GH.login)}>
@@ -339,6 +366,9 @@ const SPLATS = [
     .code__hero-copy { width: 100%; max-width: 560px; }
     .code__intro { max-width: 38ch; }
   }
+
+  .code__splat-app { position: relative; z-index: 3; margin: 0 0 var(--s-8); }
+  .code__splat-app-facts { margin: 0 0 var(--s-3) !important; line-height: 1.7; }
 
   /* GitHub profile card */
   .gh-card {

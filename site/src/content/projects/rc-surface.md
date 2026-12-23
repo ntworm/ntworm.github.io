@@ -51,4 +51,4 @@ The network side was built for the stage. The Network tab picks the address the 
 
 ## RC Surface for LUNA
 
-A version of the surface for LUNA, Universal Audio's DAW, is not released yet. It runs inside LUNA as an Add On, controls the session from the phone with no separate app, and the phone connects over WebRTC on the same network.
+RC Surface for LUNA is the version for Universal Audio's DAW, sold separately. It runs inside LUNA as an Add On and controls the session from the phone with no separate app, and the phone connects over WebRTC on the same network. It needs LUNA 3.1.3 or newer and has a free 30-day trial.

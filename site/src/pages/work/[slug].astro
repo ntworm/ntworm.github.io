@@ -49,7 +49,8 @@ const country = data.country ?? '';
 const type = data.type ?? '';
 const production = data.production ?? '';
 const links = [
-  ...(product?.group === 'sale' ? [{ url: product.page, label: product.pageLabel }] : []),
+  ...(product?.app ? [{ url: product.app, label: product.appLabel }] : []),
+  ...(['sale', 'splats'].includes(product?.group) ? [{ url: product.page, label: product.pageLabel }] : []),
   ...(data.links ?? []),
 ];
 const awards = data.awards ?? [];
