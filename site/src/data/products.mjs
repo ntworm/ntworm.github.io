@@ -29,7 +29,7 @@ export const PRODUCTS = Object.freeze([
     page: { en: 'https://ntworm.github.io/rc-setlist-desktop/', pt: 'https://ntworm.github.io/rc-setlist-desktop/pt-br/' },
     price: 19.9,
     editions: [
-      { name: both('Ableton Live'), system: both('Windows, macOS'), version: '1.0.2', available: true, trialDays: 10, buy: `${GUMROAD}rc-setlist`, trial: `${GUMROAD}rc-setlist-trial` },
+      { name: both('Ableton Live'), system: both('Windows, macOS'), version: '1.0.1', available: true, trialDays: 10, buy: `${GUMROAD}rc-setlist`, trial: `${GUMROAD}rc-setlist-trial` },
     ],
   },
   {
@@ -51,9 +51,9 @@ export const PRODUCTS = Object.freeze([
     page: { en: 'https://ntworm.github.io/phaseslip-desktop/', pt: 'https://ntworm.github.io/phaseslip-desktop/pt-BR/' },
     price: 19.9,
     editions: [
-      { name: both('Ableton Live'), system: both('Live 12 Suite Beta'), version: '1.0.4', available: true, trialDays: 10, buy: `${GUMROAD}phaseslip-live`, trial: `${GUMROAD}phaseslip-live-trial` },
-      { name: both('LUNA'), system: { en: 'LUNA 3.1.1 or newer', pt: 'LUNA 3.1.1 ou mais novo' }, version: '1.0.4', available: true, trialDays: 20, buy: `${GUMROAD}phaseslip-luna`, trial: `${GUMROAD}phaseslip-luna-trial` },
-      { name: both('Standalone'), system: { en: 'AAF from any program', pt: 'AAF de qualquer programa' }, version: '1.0.4', available: true, trialDays: 10, buy: `${GUMROAD}phaseslip-standalone`, trial: `${GUMROAD}phaseslip-standalone-trial` },
+      { name: both('Ableton Live'), system: both('Live 12 Suite Beta'), version: '1.0.2', available: true, trialDays: 10, buy: `${GUMROAD}phaseslip-live`, trial: `${GUMROAD}phaseslip-live-trial` },
+      { name: both('LUNA'), system: { en: 'LUNA 3.1.1 or newer', pt: 'LUNA 3.1.1 ou mais novo' }, version: '1.0.2', available: true, trialDays: 20, buy: `${GUMROAD}phaseslip-luna`, trial: `${GUMROAD}phaseslip-luna-trial` },
+      { name: both('Standalone'), system: { en: 'AAF from any program', pt: 'AAF de qualquer programa' }, version: '1.0.4', available: false, returnsWith: '1.0.4', trialDays: 10, buy: `${GUMROAD}phaseslip-standalone`, trial: `${GUMROAD}phaseslip-standalone-trial` },
     ],
   },
   {
@@ -66,13 +66,13 @@ export const PRODUCTS = Object.freeze([
       pt: 'Transforma o navegador do celular em controlador sem fio do Live: pads, pads XY, knobs, faders, sensores de movimento, câmera e microfone.',
     },
     shot: '/work/rc-surface/inline/mix.jpg',
-    version: '2.1.2',
+    version: '2.1.1',
     system: both('Live 12.4.5+ Suite'),
     license: both('PolyForm Noncommercial 1.0.0'),
     source: 'https://github.com/ntworm/rc-surface',
     page: both('https://ntworm.github.io/rc-surface/'),
     editions: [
-      { name: both('LUNA'), system: { en: 'LUNA 3.1.3 or newer', pt: 'LUNA 3.1.3 ou mais novo' }, version: '1.0.1', available: true, price: 19.9, trialDays: 30, buy: `${GUMROAD}rc-surface-luna`, trial: `${GUMROAD}rc-surface-luna-trial` },
+      { name: both('LUNA'), system: { en: 'LUNA 3.1.3 or newer', pt: 'LUNA 3.1.3 ou mais novo' }, version: '1.0.0', available: true, price: 19.9, trialDays: 30, buy: `${GUMROAD}rc-surface-luna`, trial: `${GUMROAD}rc-surface-luna-trial` },
     ],
   },
   {
