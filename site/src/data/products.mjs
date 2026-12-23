@@ -130,7 +130,7 @@ export const PRODUCTS = Object.freeze([
       pt: 'Abre capturas em Gaussian splatting no navegador, move uma câmera por dentro delas e põe luz, névoa, linhas, expansão e glitch nos pontos delas. Você toca pelo painel, por um toque na imagem ou por MIDI, e salva foto em PNG ou vídeo em WebM. Vem com três capturas e abre a sua.',
     },
     shot: { en: '/work/interakt/inline/card-en.jpg', pt: '/work/interakt/inline/card-pt.jpg' },
-    shotSize: [1560, 1010],
+    shotSize: [1560, 1128],
     shotAlt: {
       en: 'INTER:AKT: an abandoned car captured in 3D, lit by an orange beam, with the light controls on the right',
       pt: 'INTER:AKT: um carro abandonado capturado em 3D, iluminado por um feixe laranja, com os controles de luz à direita',

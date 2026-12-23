@@ -34,7 +34,7 @@ const href = localizePath(`/work/${product.id}`, localeFromPath(Astro.url));
   @media (min-width: 981px) {
     .product__media { position: relative; min-height: 420px; }
     .product__media img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: left center; }
-    .product[data-product="rc-setlist-app"] .product__media img { object-fit: contain; object-position: center; }
+    .product:is([data-product="rc-setlist-app"], [data-product="interakt"]) .product__media img { object-fit: contain; object-position: center; }
   }
   .product__name { font-size: clamp(1.9rem, 2.8vw, 3.2rem); line-height: 1; }
   .product p { margin: 0; }
