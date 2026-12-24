@@ -8,6 +8,8 @@ links:
     label: "Página do projeto"
   - url: "https://github.com/ntworm/rc-surface/releases/latest"
     label: "Versão mais recente"
+  - url: "https://github.com/ntworm/rc-surface-for-luna"
+    label: "GitHub (Add On do LUNA)"
 ---
 
 ## RC Surface

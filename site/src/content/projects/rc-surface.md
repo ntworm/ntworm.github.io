@@ -12,6 +12,8 @@ links:
     label: "Landing"
   - url: "https://github.com/ntworm/rc-surface/releases/latest"
     label: "Latest release"
+  - url: "https://github.com/ntworm/rc-surface-for-luna"
+    label: "GitHub (LUNA Add On)"
 tags: ["code", "ableton", "tool"]
 ---
 
