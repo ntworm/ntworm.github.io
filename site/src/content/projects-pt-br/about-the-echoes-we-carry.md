@@ -7,6 +7,8 @@ links:
     label: "Página do filme no Kino Eyes"
   - url: "https://areebanaveed.com/about-the-echoes-we-carry/"
     label: "Página da diretora"
+  - url: "https://www.youtube.com/watch?v=uUg9cDjp8ho"
+    label: "Trailer"
   - url: "https://www.imdb.com/title/tt33124402/"
     label: "IMDB"
 ---

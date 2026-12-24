@@ -5,12 +5,18 @@ role: "Sound Assistant"
 country: "Lisbon, Portugal"
 type: "Short film"
 production: "Kino Eyes"
+trailer:
+  provider: "vimeo"
+  id: "1126470612"
+  aspect: "16 / 9"
 tags: ["audiovisual"]
 links:
   - url: "https://lsf.ulusofona.pt/noticias/459-filmo-kino-eyes-premiado-no-filmeu-film-festival"
     label: "FilmEU award, Lusófona Films"
   - url: "https://biaff.ge/films/98/"
     label: "BIAFF 2026"
+  - url: "https://vimeo.com/1126470612"
+    label: "Trailer"
 awards:
   - "FilmEU Film Festival 2026: Second Prize"
 ---

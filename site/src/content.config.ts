@@ -21,6 +21,13 @@ const projects = defineCollection({
     awards: z.array(z.string()).optional(),
     links: z.array(z.object({ url: httpUrl, label: z.string().min(1) })).optional(),
     youtubeId: z.string().optional(),
+    // The film's official trailer, played on its page next to the poster. The
+    // id comes from the channel of the school, the producer or the director.
+    // A fact shared by both languages, so it lives in the English file.
+    trailer: z.discriminatedUnion('provider', [
+      z.object({ provider: z.literal('youtube'), id: z.string().regex(YOUTUBE_ID_PATTERN), aspect: z.string().regex(/^\d+ \/ \d+$/) }),
+      z.object({ provider: z.literal('vimeo'), id: z.string().regex(/^\d+$/), aspect: z.string().regex(/^\d+ \/ \d+$/) }),
+    ]).optional(),
     // Vertical YouTube videos (Shorts) shown as a 9:16 grid after the case
     // text. A fact shared by both languages, so it lives in the English file.
     youtubeShorts: z.array(z.object({

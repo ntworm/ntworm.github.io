@@ -5,6 +5,10 @@ role: "Sound Assistant"
 country: "Lisbon, Portugal"
 type: "Short film"
 production: "Kino Eyes"
+trailer:
+  provider: "vimeo"
+  id: "1075638897"
+  aspect: "3 / 2"
 tags: ["audiovisual"]
 links:
   - url: "https://www.kinoeyes.eu/films-and-collaborations/905-as-maos-dela"

@@ -5,12 +5,18 @@ role: "Sound Assistant"
 country: "Lisbon, Portugal"
 type: "Short film"
 production: "Kino Eyes"
+trailer:
+  provider: "youtube"
+  id: "uUg9cDjp8ho"
+  aspect: "16 / 9"
 tags: ["audiovisual"]
 links:
   - url: "https://www.kinoeyes.eu/films-and-collaborations/940-echoes-we-carry"
     label: "Kino Eyes film page"
   - url: "https://areebanaveed.com/about-the-echoes-we-carry/"
     label: "Director’s page"
+  - url: "https://www.youtube.com/watch?v=uUg9cDjp8ho"
+    label: "Trailer"
   - url: "https://www.imdb.com/title/tt33124402/"
     label: "IMDB"
 ---

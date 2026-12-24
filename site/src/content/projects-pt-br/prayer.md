@@ -7,6 +7,8 @@ links:
     label: "Prêmio FilmEU, Lusófona Filmes"
   - url: "https://biaff.ge/films/98/"
     label: "BIAFF 2026"
+  - url: "https://vimeo.com/1126470612"
+    label: "Trailer"
 awards:
   - "FilmEU Film Festival 2026: Segundo Prêmio"
 ---

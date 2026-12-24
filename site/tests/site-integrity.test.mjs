@@ -1020,3 +1020,20 @@ test('every area button under Selected projects points at its own place on the h
     for (const id of targets) assert.ok(html.includes(`id="${id}"`), `${file}: #${id} exists`);
   }
 });
+
+test('Kino Eyes films play their official trailers in both languages', () => {
+  const trailers = {
+    'the-invitation': 'player.vimeo.com/video/1153999283',
+    'her-hands': 'player.vimeo.com/video/1075638897',
+    prayer: 'player.vimeo.com/video/1126470612',
+    'about-the-echoes-we-carry': 'youtube-nocookie.com/embed/uUg9cDjp8ho',
+  };
+  for (const [slug, player] of Object.entries(trailers)) {
+    for (const prefix of ['', 'pt-br/']) {
+      const page = `${prefix}work/${slug}/index.html`;
+      const frames = readFileSync(join(distDir, page), 'utf8').match(/<iframe[^>]*>/g) ?? [];
+      assert.equal(frames.length, 1, `${page}: one video`);
+      assert.ok(frames[0].includes(player), `${page}: official trailer`);
+    }
+  }
+});

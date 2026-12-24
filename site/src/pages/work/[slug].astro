@@ -76,6 +76,9 @@ const seasonFiles = new Set((seasons ?? []).map((s) => s.img));
 const coverFilename = media.cover?.split('/').pop() ?? '';
 const coverDim = dimFor(coverFilename);
 const coverAR = coverDim ? `${coverDim.w} / ${coverDim.h}` : fallbackAR;
+const trailerSrc = data.trailer && (data.trailer.provider === 'vimeo'
+  ? `https://player.vimeo.com/video/${data.trailer.id}?autoplay=1&muted=1&loop=1&dnt=1`
+  : `https://www.youtube-nocookie.com/embed/${data.trailer.id}?autoplay=1&mute=1&loop=1&playlist=${data.trailer.id}&rel=0`);
 const showCover = !seasons && !data.youtubeId && media.cover;
 // A portrait cover is the official poster: it opens the side column next to
 // the facts, beside the title, and any trailer plays under both. Other
@@ -250,6 +253,18 @@ function galleryStyle(dim?: { w: number; h: number }) {
     {media.trailer && (
       <figure class="case__trailer">
         <video src={media.trailer} controls autoplay muted loop playsinline preload="metadata" data-case-motion-video />
+      </figure>
+    )}
+
+    {trailerSrc && (
+      <figure class="case__cover case__cover--video" style={`aspect-ratio:${data.trailer.aspect};max-width:min(100%, calc(80vh * ${data.trailer.aspect}));`}>
+        <iframe
+          src={trailerSrc}
+          title={`${data.title} — Trailer`}
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
       </figure>
     )}
 
