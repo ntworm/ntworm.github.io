@@ -50,12 +50,13 @@ export const PRODUCTS = Object.freeze([
     note: { en: 'Tested on Windows. The Mac version has not been tested inside Live or LUNA yet.', pt: 'Testado no Windows. A versão para Mac ainda não foi testada dentro do Live ou do LUNA.' },
     page: { en: 'https://ntworm.github.io/phaseslip-desktop/', pt: 'https://ntworm.github.io/phaseslip-desktop/pt-BR/' },
     price: 19.9,
-    // One purchase, one key: it covers every platform listed below.
-    onePurchase: { buy: `${GUMROAD}phaseslip-live` },
+    // One purchase, one key: it covers every platform listed below. One free
+    // trial page serves the three of them; the days differ by platform.
+    onePurchase: { buy: `${GUMROAD}phaseslip`, trial: `${GUMROAD}phaseslip-trial` },
     editions: [
-      { name: both('Ableton Live'), system: both('Live 12 Suite Beta'), version: '1.0.4', available: true, trialDays: 10, buy: `${GUMROAD}phaseslip-live`, trial: `${GUMROAD}phaseslip-live-trial` },
-      { name: both('LUNA'), system: { en: 'LUNA 3.1.1 or newer', pt: 'LUNA 3.1.1 ou mais novo' }, version: '1.0.4', available: true, trialDays: 20, buy: `${GUMROAD}phaseslip-luna`, trial: `${GUMROAD}phaseslip-luna-trial` },
-      { name: both('Standalone'), system: { en: 'AAF from any program', pt: 'AAF de qualquer programa' }, version: '1.0.4', available: true, trialDays: 10, buy: `${GUMROAD}phaseslip-standalone`, trial: `${GUMROAD}phaseslip-standalone-trial` },
+      { name: both('Ableton Live'), system: both('Live 12 Suite Beta'), version: '1.0.5', available: true, trialDays: 10 },
+      { name: both('LUNA'), system: { en: 'LUNA 3.1.1 or newer', pt: 'LUNA 3.1.1 ou mais novo' }, version: '1.0.5', available: true, trialDays: 20 },
+      { name: both('Standalone'), system: { en: 'AAF from any program', pt: 'AAF de qualquer programa' }, version: '1.0.5', available: true, trialDays: 10 },
     ],
   },
   {
@@ -172,6 +173,12 @@ function listNames(names, c) {
   return names.length > 1 ? `${names.slice(0, -1).join(', ')}${c.and}${names.at(-1)}` : names[0];
 }
 
+/** "A and C, 10 days · B, 20 days": the platforms of one trial page, grouped by how long each trial runs. */
+function trialDaysLine(editions, c, pick) {
+  const days = [...new Set(editions.map((edition) => edition.trialDays))];
+  return days.map((d) => c.trialOf(listNames(editions.filter((edition) => edition.trialDays === d).map((edition) => pick(edition.name)), c), d)).join(' · ');
+}
+
 /** One price and one store link for every platform; the trials stay one per platform. */
 function purchaseOf(product, editions, locale, pick) {
   const once = product.onePurchase;
@@ -183,7 +190,9 @@ function purchaseOf(product, editions, locale, pick) {
     covers: c.covers(listNames(editions.map((edition) => edition.name), c)),
     buy: { url: pick(once.buy), label: c.buyOnce(price) },
     trialsLabel: c.trialsHead,
-    trials: product.editions.filter((edition) => edition.available).map((edition) => ({ url: edition.trial, label: c.trialOf(pick(edition.name), edition.trialDays) })),
+    trials: once.trial
+      ? [{ url: once.trial, label: trialDaysLine(product.editions.filter((edition) => edition.available), c, pick) }]
+      : product.editions.filter((edition) => edition.available).map((edition) => ({ url: edition.trial, label: c.trialOf(pick(edition.name), edition.trialDays) })),
   };
 }
 

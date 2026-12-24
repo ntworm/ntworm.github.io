@@ -7,7 +7,7 @@ import { PRODUCTS, getProducts, productFacts } from '../src/data/products.mjs';
 
 const page = (path) => readFileSync(join(process.cwd(), 'dist', path, 'index.html'), 'utf8');
 // A product sold once for every platform keeps one trial per platform and one store link for all of them.
-const editions = PRODUCTS.flatMap((product) => (product.editions ?? []).map((edition) => ({ id: product.id, ...edition, ...(product.onePurchase ? { buy: product.onePurchase.buy } : {}) })));
+const editions = PRODUCTS.flatMap((product) => (product.editions ?? []).map((edition) => ({ id: product.id, ...edition, ...(product.onePurchase ? { buy: product.onePurchase.buy, ...(product.onePurchase.trial ? { trial: product.onePurchase.trial } : {}) } : {}) })));
 
 test('only editions on sale link to the store, on every built page', () => {
   const paths = ['', 'pt-br', ...['work', 'pt-br/work'].flatMap((dir) => (
@@ -49,7 +49,8 @@ test('each product shows its own versions, prices and links, on the home page an
           assert.ok(html.includes(product.purchase.covers), `${label}: what one purchase covers`);
           assert.equal(html.split('class="purchase__buy"').length - 1, 1, `${label}: one store button`);
           for (const trial of product.purchase.trials) assert.ok(html.includes(`href="${trial.url}"`), `${label}: trial ${trial.label}`);
-          assert.equal(product.purchase.trials.length, product.editions.filter((edition) => edition.available).length, `${label}: one trial per platform`);
+          const source = PRODUCTS.find(({ id }) => id === product.id);
+          assert.equal(product.purchase.trials.length, source.onePurchase.trial ? 1 : product.editions.filter((edition) => edition.available).length, `${label}: one trial page, or one per platform`);
         }
       }
     }
