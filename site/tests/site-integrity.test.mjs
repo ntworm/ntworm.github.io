@@ -507,7 +507,7 @@ test('Gaussian runtime exposes an idempotent pausable and disposable controller'
   );
   assert.match(source, /onFrame: \(\{ deltaSeconds, activeSeconds \}\) => renderFrame\(\{ deltaSeconds, activeSeconds \}\)/);
   assert.match(source, /timeSeconds: activeSeconds/);
-  assert.match(source, /setActive\(active\) \{ frameLoop\.setActive\(active\); \}/);
+  assert.match(source, /setActive\(active\) \{ if \(isFullScene\) quality\.reset\(\); frameLoop\.setActive\(active\); \}/);
   assert.match(source, /if \(disposed\) return;[^]*disposed = true;[^]*frameLoop\.dispose\(\);[^]*renderer\.dispose\(\);[^]*renderer\.canvas\.remove\(\);/);
   assert.match(source, /stage\.dataset\.gsDisposed === '1'/);
   assert.match(source, /const runtime = await window\.__gsBgStart\(src, bg, options\);/);
@@ -579,7 +579,7 @@ test('predictive Gaussian controllers load once and preserve poster continuity',
   assert.match(source, /lod\.setActive\(insideActiveZone && !document\.hidden\)/);
   assert.match(source, /lod\.dispose\(\)/);
   assert.match(source, /bg\.dataset\.gsDisposed = '1'/);
-  assert.match(source, /window\.__gsBgDebug = \(\) => \[\.\.\.gaussianControllers\]\.map\(\(controller\) => controller\.getState\(\)\)/);
+  assert.match(source, /window\.__gsBgDebug = \(\) => \[\.\.\.gaussianControllers\]\.map\(\(controller\) => \(\{ \.\.\.controller\.getState\(\), quality: quality\.getState\(\) \}\)\)/);
 });
 
 test('code cards stay above softened Gaussian spill', () => {

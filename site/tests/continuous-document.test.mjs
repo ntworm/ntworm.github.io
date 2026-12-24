@@ -444,7 +444,7 @@ test('homepage renders the complete Code structure once', () => {
     lowerPlacement: 1,
     cameraMotion: 2,
     github: 1,
-    products: 7,
+    products: 8,
     artworks: 3,
     lower: 1,
     fxhash: 1,
@@ -463,8 +463,8 @@ test('opening leads to the general panel and musical tools keep project-to-sourc
     assert.equal(attr(entry[0][0], 'href'), `${routePrefix}/#projects`);
 
     const ids = [...code.matchAll(/data-product="([^"]+)"/g)].map((match) => match[1]);
-    assert.deepEqual(ids, ['rc-setlist-app', 'phaseslip', 'rc-surface', 'rc-setlist', 'ableton-mcp-server', 'aafton', 'interakt']);
-    for (const id of ids) assert.match(code, new RegExp(`href="${routePrefix}/work/${id}"`), id);
+    assert.deepEqual(ids, ['rc-setlist-app', 'phaseslip', 'rc-surface-paid', 'rc-surface', 'rc-setlist', 'ableton-mcp-server', 'aafton', 'interakt']);
+    for (const id of ids) assert.match(code, new RegExp(`href="${routePrefix}/work/${id.replace("-paid", "")}"`), id);
     assert.ok(code.indexOf('id="generative"') < code.indexOf('id="products"'));
     assert.ok(code.indexOf('id="products"') < code.indexOf('class="gh-card"'));
     assert.doesNotMatch(code, /class="gh-card__repo-desc"/);

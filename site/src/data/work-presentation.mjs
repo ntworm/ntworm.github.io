@@ -5,12 +5,12 @@ import { withProductFacts } from './products.mjs';
 export const OVERVIEW_WORK_IDS = Object.freeze([
   'ep-rinoceronte',
   'o-compositor',
-  'rc-surface',
-  'kakofoni-orquestra',
-  'em-agosto-chove',
-  'this-feminine-side',
   'rc-setlist-app',
-  'lucy',
+  'um-certo-joao-silvino',
+  'interakt',
+  'em-agosto-chove',
+  'phaseslip',
+  'rc-surface',
 ]);
 
 export const FEATURED_WORK_IDS = Object.freeze([

@@ -71,6 +71,18 @@ export const PRODUCTS = Object.freeze([
     license: both('PolyForm Noncommercial 1.0.0'),
     source: 'https://github.com/ntworm/rc-surface',
     page: both('https://ntworm.github.io/rc-surface/'),
+    // The paid version gets its own card under "For sale".
+    paid: {
+      name: { en: 'RC Surface for LUNA', pt: 'RC Surface para LUNA' },
+      kind: { en: 'Add On for Universal Audio LUNA', pt: 'Add On para o LUNA, da Universal Audio' },
+      desc: {
+        en: 'Turns the phone into a wireless controller for LUNA: transport and markers, mixer, plug-in parameters on knobs, faders and XY pads, MIDI pads and a recording page. The phone talks to LUNA over the local network.',
+        pt: 'Transforma o celular em controlador sem fio do LUNA: transporte e marcadores, mixer, parâmetros de plug-in em knobs, faders e pads XY, pads MIDI e uma página de gravação. O celular fala com o LUNA pela rede local.',
+      },
+      shot: '/work/rc-surface/inline/luna.jpg',
+      shotSize: [1600, 738],
+      shotAlt: { en: 'RC Surface for LUNA on the phone: eight knobs and eight faders', pt: 'RC Surface para LUNA no celular: oito knobs e oito faders' },
+    },
     editions: [
       { name: both('LUNA'), system: { en: 'LUNA 3.1.3 or newer', pt: 'LUNA 3.1.3 ou mais novo' }, version: '1.0.0', available: true, price: 19.9, trialDays: 30, buy: `${GUMROAD}rc-surface-luna`, trial: `${GUMROAD}rc-surface-luna-trial` },
     ],
@@ -189,6 +201,7 @@ function localizeProduct(product, locale) {
     status,
     price: product.price ? formatPrice(product.price, locale) : null,
     editions,
+    paid: product.paid && Object.fromEntries(Object.entries(product.paid).map(([key, value]) => [key, pick(value)])),
   };
 }
 

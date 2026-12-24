@@ -247,17 +247,17 @@ test('every project card has the complete editorial metadata pattern', () => {
   }
 });
 
-test('opening panel alternates music, cinema, tools and generative projects in both languages', () => {
+test('opening panel mixes music, cinema and tools in both languages', () => {
   const expectedIds = [
-    'ep-rinoceronte', 'o-compositor', 'rc-surface', 'kakofoni-orquestra',
-    'em-agosto-chove', 'this-feminine-side', 'rc-setlist-app', 'lucy',
+    'ep-rinoceronte', 'o-compositor', 'rc-setlist-app', 'um-certo-joao-silvino',
+    'interakt', 'em-agosto-chove', 'phaseslip', 'rc-surface',
   ];
   assert.deepEqual(OVERVIEW_WORK_IDS, expectedIds);
   assert.ok(Object.isFrozen(OVERVIEW_WORK_IDS));
   for (const locale of ['en', 'pt']) {
     const presentation = buildWorkPresentation(readProjects(), { locale });
     assert.deepEqual(presentation.overview.map(({ id }) => id), expectedIds);
-    assert.equal(new Set(presentation.overview.map(({ id }) => DISCIPLINE_BY_ID[id])).size, 4);
+    assert.equal(new Set(presentation.overview.map(({ id }) => DISCIPLINE_BY_ID[id])).size, 3);
     assert.ok(Object.isFrozen(presentation.overview));
     assert.equal(presentation.archive.length, 37);
   }

@@ -4,12 +4,12 @@
 import type { getProducts } from '../../data/products.mjs';
 import { localeFromPath, localizePath } from '../../i18n/locales.mjs';
 
-interface Props { product: ReturnType<typeof getProducts>[number]; detailsLabel: string; links?: Array<{ url: string; label: string }>; }
-const { product, detailsLabel } = Astro.props;
+interface Props { product: ReturnType<typeof getProducts>[number]; detailsLabel: string; card?: string; links?: Array<{ url: string; label: string }>; }
+const { product, detailsLabel, card = product.id } = Astro.props;
 const { links = [{ url: product.page, label: product.pageLabel }] } = Astro.props;
 const href = localizePath(`/work/${product.id}`, localeFromPath(Astro.url));
 ---
-<article class="product" data-product={product.id}>
+<article class="product" data-product={card}>
   <div class="product__media"><img src={product.shot} alt={product.shotAlt} loading="lazy" width={product.shotSize?.[0] ?? 1600} height={product.shotSize?.[1] ?? 900} /></div>
   <div class="product__body">
     <h4 class="product__name"><a href={href}>{product.name}</a></h4>
