@@ -9,7 +9,7 @@ export const OVERVIEW_WORK_IDS = Object.freeze([
   'um-certo-joao-silvino',
   'interakt',
   'em-agosto-chove',
-  'phaseslip',
+  'the-invitation',
   'rc-surface',
 ]);
 

@@ -18,7 +18,7 @@ tags: ["audiovisual"]
 
 Mateus and Marina, a young couple, are preparing their wedding invitations. When Mateus reluctantly decides to invite his estranged father, he finds out that Marina has already done it without telling him, and both are left questioning their trust and their future together. Portuguese title: O Convite.
 
-I composed the original music and did the sound design and sound editing.
+A Kino Eyes (KEM, The European Film Masters) short that I joined from outside the programme. I composed the original music and did the sound design and sound editing.
 
 ## Credits
 

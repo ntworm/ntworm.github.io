@@ -680,10 +680,10 @@
   "the-invitation": [
     {
       "file": "1.jpg",
-      "w": 1600,
-      "h": 1200,
+      "w": 1400,
+      "h": 2100,
       "type": "image",
-      "ar": "1600/1200"
+      "ar": "1400/2100"
     }
   ],
   "this-feminine-side": [

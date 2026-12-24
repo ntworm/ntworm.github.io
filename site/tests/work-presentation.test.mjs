@@ -260,7 +260,7 @@ test('every project card has the complete editorial metadata pattern', () => {
 test('opening panel mixes music, cinema and tools in both languages', () => {
   const expectedIds = [
     'ep-rinoceronte', 'o-compositor', 'rc-setlist-app', 'um-certo-joao-silvino',
-    'interakt', 'em-agosto-chove', 'phaseslip', 'rc-surface',
+    'interakt', 'em-agosto-chove', 'the-invitation', 'rc-surface',
   ];
   assert.deepEqual(OVERVIEW_WORK_IDS, expectedIds);
   assert.ok(Object.isFrozen(OVERVIEW_WORK_IDS));
