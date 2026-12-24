@@ -1,0 +1,192 @@
+---
+// The case page of a tool (anything listed in data/products.mjs). One reading
+// column with the screenshots at one width, and a side rail that stays in view
+// with the versions, the price and the facts. The way out to the product page
+// or the app is a button right under the title.
+import ProductEditions from './ProductEditions.astro';
+
+interface Fact { label: string; value: string | number; }
+interface Shot { src: string; w?: number; h?: number; alt: string; }
+interface Action { url: string; label: string; }
+interface Props {
+  act: string;
+  title: string;
+  kind: string;
+  actions: Action[];
+  hero: Shot | null;
+  facts: Fact[];
+  editions: Array<Record<string, unknown>>;
+  editionsLabel: string;
+  note?: string;
+  links: Action[];
+  linksLabel: string;
+  metaLabel: string;
+  gallery: Shot[];
+  galleryLabel: string;
+  bodyRepeatsTitle: boolean;
+}
+const { act, title, kind, actions, hero, facts, editions, editionsLabel, note, links, linksLabel, metaLabel, gallery, galleryLabel, bodyRepeatsTitle } = Astro.props;
+// Phone screenshots stand side by side at one height; wide ones share a grid.
+const tall = gallery.filter((shot) => (shot.h ?? 0) > (shot.w ?? 0));
+const wide = gallery.filter((shot) => !tall.includes(shot));
+const external = (url: string) => /^https?:/.test(url);
+---
+<header class="tool__header">
+  <span class="eyebrow case__act">{act}</span>
+  <h1 class="tool__title">{title}</h1>
+  {kind && <p class="tool__kind">{kind}</p>}
+  {actions.length > 0 && (
+    <p class="tool__actions">
+      {actions.map((action, i) => (
+        <a class:list={['tool__btn', i === 0 && 'tool__btn--main']} href={action.url} rel="noopener">
+          {action.label} {external(action.url) && <span aria-hidden="true">↗</span>}
+        </a>
+      ))}
+    </p>
+  )}
+</header>
+
+<div class="tool__grid">
+  {hero && (
+    <figure class="tool__hero">
+      <img src={hero.src} alt={hero.alt} width={hero.w} height={hero.h} loading="eager" />
+    </figure>
+  )}
+
+  <aside class="tool__rail">
+    <section class="case__meta" aria-label={metaLabel}>
+      {editions.length > 0 && (
+        <div class="tool__block">
+          <span class="eyebrow">{editionsLabel}</span>
+          <ProductEditions editions={editions as never} label={editionsLabel} product={title} note={note} />
+        </div>
+      )}
+      <dl class="tool__facts">
+        {facts.map((fact) => (<div><dt>{fact.label}</dt><dd>{fact.value}</dd></div>))}
+      </dl>
+      {links.length > 0 && (
+        <div class="tool__block">
+          <span class="eyebrow">{linksLabel}</span>
+          <ul class="tool__links">
+            {links.map((link) => (<li><a href={link.url} rel="noopener">{link.label}</a></li>))}
+          </ul>
+        </div>
+      )}
+    </section>
+  </aside>
+
+  <div class:list={['case__body', 'tool__body', bodyRepeatsTitle && 'case__body--titled']} data-tool-body>
+    <slot />
+  </div>
+  <script is:inline>
+    // A screenshot taller than wide (a phone, a narrow window) sits beside the
+    // text; a wide one takes the whole column.
+    document.querySelectorAll('[data-tool-body] figure img').forEach((img) => {
+      const w = Number(img.getAttribute('width')), h = Number(img.getAttribute('height'));
+      if (w > 0 && h > w) img.closest('figure').classList.add('is-tall');
+    });
+  </script>
+
+  {gallery.length > 0 && (
+    <section class="tool__gallery" aria-label={galleryLabel} data-lightbox-group>
+      {wide.length > 0 && (
+        <div class="tool__wide">
+          {wide.map((shot) => (
+            <figure class="tool__shot">
+              <button class="case__zoom" type="button" data-lightbox-src={shot.src}>
+                <img src={shot.src} alt={shot.alt} loading="lazy" width={shot.w} height={shot.h} />
+              </button>
+            </figure>
+          ))}
+        </div>
+      )}
+      {tall.length > 0 && (
+        <div class="tool__tall">
+          {tall.map((shot) => (
+            <figure class="tool__phone" style={`aspect-ratio:${shot.w} / ${shot.h};`}>
+              <button class="case__zoom" type="button" data-lightbox-src={shot.src}>
+                <img src={shot.src} alt={shot.alt} loading="lazy" width={shot.w} height={shot.h} />
+              </button>
+            </figure>
+          ))}
+        </div>
+      )}
+    </section>
+  )}
+</div>
+
+<style>
+  :global(body:has(.case--tool)) { --max-width: 1320px; }
+
+  .tool__header { margin-bottom: var(--s-6); }
+  .tool__title { font-size: clamp(2.75rem, 6vw, 5.25rem); line-height: 0.95; margin: var(--s-4) 0 0; }
+  .tool__kind { margin: var(--s-3) 0 0; max-width: none; font-family: var(--font-mono); font-size: var(--t-mono); letter-spacing: 0.04em; color: var(--fg-muted); }
+  .tool__actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin: var(--s-5) 0 0; max-width: none; }
+  .tool__btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+    min-height: 48px; padding: 0 var(--s-5);
+    border: 1px solid var(--muted-graphite) !important;
+    font-family: var(--font-mono); font-size: var(--t-mono); letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--fg-bone) !important; text-decoration: none;
+    transition: background var(--d-fast) var(--ease-out), color var(--d-fast) var(--ease-out), border-color var(--d-fast) var(--ease-out);
+  }
+  .tool__btn:hover { border-color: var(--accent-amber) !important; color: var(--accent-amber) !important; }
+  .tool__btn--main { background: var(--accent-amber); border-color: var(--accent-amber) !important; color: var(--bg-noir) !important; font-weight: 600; }
+  .tool__btn--main:hover { background: var(--fg-bone); border-color: var(--fg-bone) !important; color: var(--bg-noir) !important; }
+  .tool__btn:focus-visible { outline: 2px solid var(--accent-amber); outline-offset: 3px; }
+
+  /* Phone order: picture, versions and facts, text, screenshots. */
+  .tool__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
+  .tool__hero, .tool__shot { margin: 0; background: var(--bg-noir); border: 1px solid var(--muted-graphite); overflow: hidden; }
+  .tool__hero img { display: block; width: 100%; height: auto; }
+
+  .tool__rail .case__meta { display: grid; gap: var(--s-5); }
+  .tool__block { display: grid; gap: var(--s-2); min-width: 0; }
+  .tool__facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4) var(--s-5); margin: 0; }
+  .tool__facts div { display: grid; gap: var(--s-1); align-content: start; min-width: 0; }
+  .tool__facts dt { font-family: var(--font-mono); font-size: var(--t-eyebrow); text-transform: uppercase; letter-spacing: 0.18em; color: var(--fg-muted); }
+  .tool__facts dd { font-size: var(--t-body-sm); line-height: 1.45; overflow-wrap: anywhere; }
+  .tool__links { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); }
+  .tool__links a { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--font-mono); font-size: var(--t-mono); color: var(--accent-amber); }
+
+  .tool__body { min-width: 0; font-size: var(--t-body); line-height: 1.65; overflow-wrap: break-word; }
+  .tool__body.case__body--titled > :global(h2:first-child) { display: none; }
+  .tool__body > :global(:first-child) { margin-top: 0; }
+  .tool__body :global(h2) { font-size: clamp(1.6rem, 2.2vw, 2.1rem); margin: var(--s-7) 0 var(--s-3); clear: both; }
+  .tool__body :global(p),
+  .tool__body :global(ul),
+  .tool__body :global(ol) { max-width: 46rem; margin: 0 0 var(--s-4); }
+  .tool__body :global(ul), .tool__body :global(ol) { padding-left: 1.2em; }
+  .tool__body :global(li + li) { margin-top: var(--s-1); }
+  .tool__body :global(figure) { margin: var(--s-5) 0 var(--s-6); background: var(--bg-noir); border: 1px solid var(--muted-graphite); overflow: hidden; }
+  .tool__body :global(figure img) { display: block; width: 100%; max-width: none; max-height: none; height: auto; border: 0; cursor: zoom-in; }
+  /* Tall screenshot on a phone: centred, never taller than the screen. */
+  .tool__body :global(figure.is-tall) { width: fit-content; max-width: 100%; margin-inline: auto; }
+  .tool__body :global(figure.is-tall img) { width: auto; max-width: 100%; max-height: 70vh; }
+
+  .tool__gallery { display: grid; gap: var(--s-3); padding-top: var(--s-6); border-top: 1px solid var(--muted-graphite); }
+  .tool__wide { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
+  .tool__tall { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-4); padding: var(--s-5) var(--s-4); background: var(--bg-noir); border: 1px solid var(--muted-graphite); }
+  .tool__phone { margin: 0; flex: 0 1 calc(50% - var(--s-4)); max-width: 15rem; border: 1px solid var(--muted-graphite); overflow: hidden; }
+  .tool__phone .case__zoom, .tool__phone img { display: block; width: 100%; height: 100%; }
+  .tool__phone .case__zoom { padding: 0; border: 0; background: none; cursor: zoom-in; }
+  /* Every screenshot gets the same frame, whatever its own shape. */
+  .tool__shot { aspect-ratio: 16 / 10; }
+  .tool__shot .case__zoom { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+  .tool__shot .case__zoom:focus-visible { outline: 2px solid var(--accent-amber); outline-offset: -2px; }
+  .tool__shot img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+  @media (min-width: 620px) {
+    .tool__wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    /* An odd count opens with one wide screenshot, so no cell is left empty. */
+    .tool__shot:first-child:nth-last-child(odd) { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+    .tool__body :global(figure.is-tall) { float: right; clear: right; width: min(38%, 17rem); margin: var(--s-1) 0 var(--s-5) var(--s-6); }
+    .tool__body :global(figure.is-tall img) { width: 100%; max-height: none; }
+  }
+  @media (min-width: 1000px) {
+    .tool__grid { grid-template-columns: minmax(0, 1fr) 20rem; gap: var(--s-6) var(--s-8); align-items: start; }
+    .tool__hero, .tool__body, .tool__gallery { grid-column: 1; }
+    .tool__rail { grid-column: 2; grid-row: 1 / span 3; position: sticky; top: 96px; }
+    .tool__gallery { margin-top: var(--s-5); }
+  }
+</style>

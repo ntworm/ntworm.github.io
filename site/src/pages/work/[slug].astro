@@ -8,6 +8,7 @@ import { LOCALE_META, localeFromPath, localizePath } from '../../i18n/locales.mj
 import ProductEditions from '../../components/portfolio/ProductEditions.astro';
 import { getProducts, withProductFacts } from '../../data/products.mjs';
 import { useTranslations } from '../../i18n/ui.mjs';
+import ToolCase from '../../components/portfolio/ToolCase.astro';
 
 interface Props {
   entry: CollectionEntry<'projects'>;
@@ -110,6 +111,33 @@ const structuredData = {
   inLanguage: LOCALE_META[locale].htmlLang,
 };
 
+// Tools get their own page: the way out to the product page or the app under
+// the title, one picture at the top, and every screenshot at one size.
+const isTool = Boolean(product);
+const toolActions = [
+  ...(product?.app ? [{ url: product.app, label: product.appLabel }] : []),
+  ...(product?.page ? [{ url: product.page, label: product.pageLabel }] : []),
+  ...(product?.source ?? product?.repo ? [{ url: product.source ?? product.repo, label: 'GitHub' }] : []),
+];
+// The picture that opens the page: the product's own card screenshot when it
+// was made for that, otherwise the first full screenshot. The cover is cut for
+// the small tile and stays there.
+const firstShot = galleryItems.find((item) => item.type === 'image' && item.dim && item.dim.w > item.dim.h);
+const toolHero = product?.shotSize
+  ? { src: product.shot, w: product.shotSize[0], h: product.shotSize[1], alt: product.shotAlt ?? `${data.title} — ${t('work.cover')}` }
+  : firstShot
+    ? { src: firstShot.src, w: firstShot.dim?.w, h: firstShot.dim?.h, alt: `${data.title} — ${t('work.cover')}` }
+    : null;
+const toolFacts = [
+  { label: t('case.year'), value: year },
+  { label: t('case.role'), value: role },
+  { label: t('case.country'), value: country },
+  { label: t('case.production'), value: production },
+].filter((fact) => fact.value !== '');
+const toolGallery = hideGallery ? [] : galleryItems
+  .filter((item) => item.type === 'image' && item.src !== toolHero?.src)
+  .map((item, i) => ({ src: item.src, w: item.dim?.w, h: item.dim?.h, alt: `${data.title} \u2014 ${t('case.visual')} ${i + 1}` }));
+
 function mediaStyle(dim?: { ar: string }) {
   return dim ? `aspect-ratio:${dim.ar};` : '';
 }
@@ -122,7 +150,27 @@ function galleryStyle(dim?: { w: number; h: number }) {
 }
 ---
 <Layout title={data.title} description={description || (year === '' ? `${data.title} — ${role}` : `${data.title} — ${role} (${year})`)} image={media.cover} type="article" canonicalUrl={canonicalUrl} structuredData={structuredData}>
-  <article class:list={['case', 'wrap', leadPoster && 'case--poster']}>
+  <article class:list={['case', 'wrap', isTool ? 'case--tool' : leadPoster && 'case--poster']}>
+    {isTool ? (
+      <ToolCase
+        act={act}
+        title={data.title}
+        kind={type}
+        actions={toolActions}
+        hero={toolHero}
+        facts={toolFacts}
+        editions={editions}
+        editionsLabel={t('case.editions')}
+        note={product?.note}
+        links={links}
+        linksLabel={t('case.links')}
+        metaLabel={t('case.metadata')}
+        gallery={toolGallery}
+        galleryLabel={t('case.visuals')}
+        bodyRepeatsTitle={bodyRepeatsTitle}
+      ><Content /></ToolCase>
+    ) : (
+    <Fragment>
     <header class="case__header">
       <span class="eyebrow case__act">{act}</span>
       <h1 class="case__title">{data.title}</h1>
@@ -351,6 +399,9 @@ function galleryStyle(dim?: { w: number; h: number }) {
           </figure>
         ))}
       </section>
+    )}
+
+    </Fragment>
     )}
 
     <dialog class="case__lightbox" data-lightbox aria-label={t('case.visuals')}>
