@@ -52,9 +52,9 @@ export const PRODUCTS = Object.freeze([
     // trial page serves the three of them; the days differ by platform.
     onePurchase: { buy: `${GUMROAD}phaseslip`, trial: `${GUMROAD}phaseslip-trial` },
     editions: [
-      { name: both('Ableton Live'), system: both('Live 12 Suite Beta'), version: '1.0.5', available: true, trialDays: 10 },
-      { name: both('LUNA'), system: { en: 'LUNA 3.1.1 or newer', pt: 'LUNA 3.1.1 ou mais novo' }, version: '1.0.5', available: true, trialDays: 20 },
-      { name: both('Standalone'), system: { en: 'AAF from any program', pt: 'AAF de qualquer programa' }, version: '1.0.5', available: true, trialDays: 10 },
+      { name: both('Ableton Live'), system: both('Live 12 Suite Beta'), version: '1.0.6', available: true, trialDays: 10 },
+      { name: both('LUNA'), system: { en: 'LUNA 3.1.1 or newer', pt: 'LUNA 3.1.1 ou mais novo' }, version: '1.0.6', available: true, trialDays: 20 },
+      { name: both('Standalone'), system: { en: 'AAF from any program', pt: 'AAF de qualquer programa' }, version: '1.0.6', available: true, trialDays: 10 },
     ],
   },
   {
