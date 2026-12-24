@@ -34,7 +34,7 @@ const expectedMoreIds = [
   'about-the-echoes-we-carry',
   'prayer',
   'the-invitation',
-  'nightmare',
+  'unconscious-vision',
   'o-ciclo',
   'fragmentadas',
   'a-quermesse',
@@ -115,7 +115,7 @@ const expectedFeaturedPresentation = {
 const UNDATED_WORK_IDS = new Set(['errant-space-podcast-117']);
 
 const disciplineGroups = {
-  cinema: ['her-hands', 'about-the-echoes-we-carry', 'prayer', 'the-invitation', 'nightmare', 'o-ciclo', 'fragmentadas', 
+  cinema: ['her-hands', 'about-the-echoes-we-carry', 'prayer', 'the-invitation', 'o-ciclo', 'fragmentadas', 
     'a-quermesse',
     'aguas-passadas',
     'ai-am',
@@ -201,20 +201,20 @@ test('exports the exact frozen tiers and discipline map', () => {
   const tierIds = [...FEATURED_WORK_IDS, ...MORE_WORK_IDS];
   assert.equal(tierIds.length, 24);
   assert.equal(new Set(tierIds).size, 24);
-  assert.equal(Object.keys(DISCIPLINE_BY_ID).length, 46);
+  assert.equal(Object.keys(DISCIPLINE_BY_ID).length, 45);
   assert.ok(Object.isFrozen(FEATURED_WORK_IDS));
   assert.ok(Object.isFrozen(MORE_WORK_IDS));
   assert.ok(Object.isFrozen(DISCIPLINE_BY_ID));
 });
 
-test('builds a frozen presentation of all 46 real projects', () => {
+test('builds a frozen presentation of all 45 real projects', () => {
   const projects = readProjects();
   const presentation = buildWorkPresentation(projects);
 
-  assert.equal(projects.length, 46);
+  assert.equal(projects.length, 45);
   assert.deepEqual(presentation.featured.map(({ id }) => id), expectedFeaturedIds);
   assert.deepEqual(presentation.more.map(({ id }) => id), expectedMoreIds);
-  assert.equal(presentation.archive.length, 46);
+  assert.equal(presentation.archive.length, 45);
   assert.deepEqual(
     Object.fromEntries(presentation.archive.map(({ id, presentation: metadata }) => [id, metadata.discipline])),
     expectedDisciplineById,
@@ -251,7 +251,7 @@ test('every project card has the complete editorial metadata pattern', () => {
     }
     // Gabriel confirmed the credit but not these facts: left blank, never guessed.
     if (project.id !== 'o-ciclo') assert.ok(project.data.type, `${project.id} is missing a type`);
-    if (!['nightmare', 'o-ciclo'].includes(project.id)) {
+    if (project.id !== 'o-ciclo') {
       assert.ok(project.data.production, `${project.id} is missing a production/context`);
     }
   }
@@ -269,7 +269,7 @@ test('opening panel mixes music, cinema and tools in both languages', () => {
     assert.deepEqual(presentation.overview.map(({ id }) => id), expectedIds);
     assert.equal(new Set(presentation.overview.map(({ id }) => DISCIPLINE_BY_ID[id])).size, 3);
     assert.ok(Object.isFrozen(presentation.overview));
-    assert.equal(presentation.archive.length, 46);
+    assert.equal(presentation.archive.length, 45);
   }
 });
 
@@ -282,7 +282,7 @@ test('audiovisual chapter keeps sound and music work while tools and generative 
   for (const locale of ['en', 'pt']) {
     const presentation = buildWorkPresentation(readProjects(), { locale });
     assert.deepEqual(presentation.audiovisual.featured.map(({ id }) => id), expectedFeatured);
-    assert.deepEqual(presentation.audiovisual.more.map(({ id }) => id), ['her-hands', 'about-the-echoes-we-carry', 'prayer', 'the-invitation', 'nightmare', 'o-ciclo', 'fragmentadas', 'a-quermesse', 'ticha-penicheiro']);
+    assert.deepEqual(presentation.audiovisual.more.map(({ id }) => id), ['her-hands', 'about-the-echoes-we-carry', 'prayer', 'the-invitation', 'unconscious-vision', 'o-ciclo', 'fragmentadas', 'a-quermesse', 'ticha-penicheiro']);
     assert.ok(Object.isFrozen(presentation.audiovisual));
     assert.ok(Object.isFrozen(presentation.audiovisual.featured));
     assert.ok(Object.isFrozen(presentation.audiovisual.more));
@@ -389,7 +389,6 @@ test('sorts the archive by latest year descending and title ascending, undated w
     'futuro-realizado',
     'her-hands',
     'invasao-do-pequi',
-    'nightmare',
     'o-compositor',
     'the-invitation',
     'unconscious-vision',

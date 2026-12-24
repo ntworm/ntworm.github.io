@@ -69,8 +69,8 @@ test('built homepage and case studies expose parseable canonical discovery metad
   });
   const cases = casesIn('');
   const ptCases = casesIn('pt-br/');
-  assert.equal(cases.length, 46);
-  assert.equal(ptCases.length, 46);
+  assert.equal(cases.length, 45);
+  assert.equal(ptCases.length, 45);
   const caseCanonicals = new Set();
   const projectsSourceDir = join(process.cwd(), 'src', 'content', 'projects');
   const frontmatterOf = (file) => readFileSync(join(projectsSourceDir, file), 'utf8')

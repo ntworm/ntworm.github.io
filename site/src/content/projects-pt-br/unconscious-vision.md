@@ -6,9 +6,21 @@ type: "Curta de graduação (terror)"
 
 ## Unconscious Vision
 
-Curta de terror de 2024 da Universidade Lusófona. Fui sound designer e mixador da obra — todo o desenho de som, do zero até a mixagem final, trabalhando sobre a imagem montada.
+*A nightmare depiction.* Curta de terror de 7 minutos dirigido por Thomás Fenn, feito na Universidade Lusófona. Uma garota sozinha em casa à noite fica entre a realidade e o sonho, e alguma coisa está errada.
 
-O terror é uma disciplina à parte para o som: o trabalho vive naquilo que você quase ouve e quase vê. Ambiência, room tone, os pequenos sinais antes de um impacto, a cauda longa de um som que não chega a se resolver. O crédito aqui abrangeu tanto o desenho de som quanto a mixagem final. A obra irmã, do mesmo período, é <a class="entity-link" href="/pt-br/work/bed-time">Bed Time</a> — mesmo gênero, mesmo ano, mas lá o crédito foi de trilha original e mixagem, não de desenho de som.
+Fui sound designer e mixador: o desenho de som do zero até a mixagem final, trabalhando sobre a imagem montada.
+
+## Créditos
+
+- Direção: Thomás Fenn
+- Roteiro: Thomás Fenn, Beatriz Simões, Gonçalo Ouro
+- Elenco e produção: Madalena Busca
+- Fotografia: Gonçalo Ouro
+- Montagem e câmera: Gonçalo Reis
+- Assistência de direção: Beatriz Simões
+- Direção de arte: Carolina Santos
+- Iluminação: Henrique Afonso
+- Som: Marco Barbosa, Gabriel Worm, Tiago Lourenço, Inês Pereira
 
 ## Links
 
