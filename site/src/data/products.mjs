@@ -25,7 +25,6 @@ export const PRODUCTS = Object.freeze([
       en: 'RC Setlist: the setlist window on the computer and the Control page on a phone',
       pt: 'RC Setlist: a janela do setlist no computador e a página Control no celular',
     },
-    note: { en: 'The Mac version has not been tested with Live on a Mac yet.', pt: 'A versão para Mac ainda não foi testada com o Live num Mac.' },
     page: { en: 'https://ntworm.github.io/rc-setlist-desktop/', pt: 'https://ntworm.github.io/rc-setlist-desktop/pt-br/' },
     price: 19.9,
     editions: [
@@ -47,7 +46,6 @@ export const PRODUCTS = Object.freeze([
       en: 'The PhaseSlip panel: the boom as reference and four tracks with the shift measured on each clip',
       pt: 'O painel do PhaseSlip: o boom como referência e quatro faixas com o deslocamento medido em cada clip',
     },
-    note: { en: 'Tested on Windows. The Mac version has not been tested inside Live or LUNA yet.', pt: 'Testado no Windows. A versão para Mac ainda não foi testada dentro do Live ou do LUNA.' },
     page: { en: 'https://ntworm.github.io/phaseslip-desktop/', pt: 'https://ntworm.github.io/phaseslip-desktop/pt-BR/' },
     price: 19.9,
     // One purchase, one key: it covers every platform listed below. One free

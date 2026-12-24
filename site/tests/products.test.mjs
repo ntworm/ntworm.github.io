@@ -9,6 +9,9 @@ const page = (path) => readFileSync(join(process.cwd(), 'dist', path, 'index.htm
 // A product sold once for every platform keeps one trial per platform and one store link for all of them.
 const editions = PRODUCTS.flatMap((product) => (product.editions ?? []).map((edition) => ({ id: product.id, ...edition, ...(product.onePurchase ? { buy: product.onePurchase.buy, ...(product.onePurchase.trial ? { trial: product.onePurchase.trial } : {}) } : {}) })));
 
+// A product may carry no note.
+const noteOf = (product) => product.note ?? '';
+
 test('only editions on sale link to the store, on every built page', () => {
   const paths = ['', 'pt-br', ...['work', 'pt-br/work'].flatMap((dir) => (
     readdirSync(join(process.cwd(), 'dist', dir), { withFileTypes: true })
@@ -33,7 +36,7 @@ test('each product shows its own versions, prices and links, on the home page an
       assert.ok(facts.includes(productFacts(product.id, locale).production), `${product.id} ${locale}: facts line`);
       for (const [place, html] of [['home', card], ['case', facts]]) {
         const label = `${product.id} ${locale} ${place}`;
-        assert.ok(html.includes(product.note), `${label}: note`);
+        assert.ok(html.includes(noteOf(product)), `${label}: note`);
         assert.ok(html.includes(`href="${product.page}"`), `${label}: product page in its language`);
         const rows = html.match(/<li class="edition[\s\S]*?<\/li>/g) ?? [];
         assert.equal(rows.length, product.editions.length, label);
