@@ -6,7 +6,8 @@ import test from 'node:test';
 import { PRODUCTS, getProducts, productFacts } from '../src/data/products.mjs';
 
 const page = (path) => readFileSync(join(process.cwd(), 'dist', path, 'index.html'), 'utf8');
-const editions = PRODUCTS.flatMap((product) => (product.editions ?? []).map((edition) => ({ id: product.id, ...edition })));
+// A product sold once for every platform keeps one trial per platform and one store link for all of them.
+const editions = PRODUCTS.flatMap((product) => (product.editions ?? []).map((edition) => ({ id: product.id, ...edition, ...(product.onePurchase ? { buy: product.onePurchase.buy } : {}) })));
 
 test('only editions on sale link to the store, on every built page', () => {
   const paths = ['', 'pt-br', ...['work', 'pt-br/work'].flatMap((dir) => (
@@ -14,7 +15,7 @@ test('only editions on sale link to the store, on every built page', () => {
       .map((entry) => `${dir}/${entry.name}`)
       .filter((path) => existsSync(join(process.cwd(), 'dist', path, 'index.html')))
   ))];
-  const allowed = new Set(editions.filter((edition) => edition.available).flatMap((edition) => [edition.buy, edition.trial]));
+  const allowed = new Set(editions.filter((edition) => edition.available).flatMap((edition) => [edition.buy, edition.trial]).filter((url) => typeof url === 'string' && url.startsWith('https://gabworm.gumroad.com/')));
   const found = new Set(paths.flatMap((path) => [...page(path).matchAll(/href="(https:\/\/gabworm\.gumroad\.com\/[^"]*)"/g)].map((match) => match[1])));
   assert.deepEqual([...found].sort(), [...allowed].sort());
 });
@@ -38,9 +39,18 @@ test('each product shows its own versions, prices and links, on the home page an
         assert.equal(rows.length, product.editions.length, label);
         product.editions.forEach((edition, index) => {
           const stores = [...rows[index].matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
-          assert.deepEqual(stores, edition.available ? [edition.trial.url, edition.buy.url] : [], `${label} ${edition.name}`);
-          for (const text of edition.available ? [edition.version, edition.price] : [edition.note]) assert.ok(rows[index].includes(text), `${label} ${edition.name}: ${text}`);
+          assert.deepEqual(stores, edition.available && !product.purchase ? [edition.trial.url, edition.buy.url] : [], `${label} ${edition.name}`);
+          const texts = !edition.available ? [edition.note] : product.purchase ? [edition.version] : [edition.version, edition.price];
+          for (const text of texts) assert.ok(rows[index].includes(text), `${label} ${edition.name}: ${text}`);
         });
+        if (product.purchase) {
+          // One price and one store link for every platform, and one trial each.
+          assert.equal(html.split(`href="${product.purchase.buy.url}"`).length - 1 >= 1, true, `${label}: store link`);
+          assert.ok(html.includes(product.purchase.covers), `${label}: what one purchase covers`);
+          assert.equal(html.split('class="purchase__buy"').length - 1, 1, `${label}: one store button`);
+          for (const trial of product.purchase.trials) assert.ok(html.includes(`href="${trial.url}"`), `${label}: trial ${trial.label}`);
+          assert.equal(product.purchase.trials.length, product.editions.filter((edition) => edition.available).length, `${label}: one trial per platform`);
+        }
       }
     }
   }

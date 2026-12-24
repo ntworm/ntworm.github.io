@@ -50,10 +50,13 @@ export const PRODUCTS = Object.freeze([
     note: { en: 'Tested on Windows. The Mac version has not been tested inside Live or LUNA yet.', pt: 'Testado no Windows. A versão para Mac ainda não foi testada dentro do Live ou do LUNA.' },
     page: { en: 'https://ntworm.github.io/phaseslip-desktop/', pt: 'https://ntworm.github.io/phaseslip-desktop/pt-BR/' },
     price: 19.9,
+    // One purchase, one key: it covers every platform listed below. The store
+    // link is the product page until the single listing is live.
+    onePurchase: { buy: { en: 'https://ntworm.github.io/phaseslip-desktop/', pt: 'https://ntworm.github.io/phaseslip-desktop/pt-BR/' } },
     editions: [
       { name: both('Ableton Live'), system: both('Live 12 Suite Beta'), version: '1.0.2', available: true, trialDays: 10, buy: `${GUMROAD}phaseslip-live`, trial: `${GUMROAD}phaseslip-live-trial` },
       { name: both('LUNA'), system: { en: 'LUNA 3.1.1 or newer', pt: 'LUNA 3.1.1 ou mais novo' }, version: '1.0.2', available: true, trialDays: 20, buy: `${GUMROAD}phaseslip-luna`, trial: `${GUMROAD}phaseslip-luna-trial` },
-      { name: both('Standalone'), system: { en: 'AAF from any program', pt: 'AAF de qualquer programa' }, version: '1.0.4', available: false, returnsWith: '1.0.4', trialDays: 10, buy: `${GUMROAD}phaseslip-standalone`, trial: `${GUMROAD}phaseslip-standalone-trial` },
+      { name: both('Standalone'), system: { en: 'AAF from any program', pt: 'AAF de qualquer programa' }, version: '1.0.4', available: true, trialDays: 10, buy: `${GUMROAD}phaseslip-standalone`, trial: `${GUMROAD}phaseslip-standalone-trial` },
     ],
   },
   {
@@ -157,12 +160,32 @@ export const PRODUCTS = Object.freeze([
 ]);
 
 const COPY = {
-  en: { and: ' and ', trial: (d) => `Free ${d}-day trial`, buy: (p) => `Buy, ${p}`, app: 'Open the app', page: 'Product page', back: (v) => `Back with version ${v}`, soon: 'Not released yet', free: 'Free for noncommercial use', open: 'Free and open source', each: 'each', trials: 'Free trials' },
-  pt: { and: ' e ', trial: (d) => `Teste grátis de ${d} dias`, buy: (p) => `Comprar, ${p}`, app: 'Abrir o app', page: 'Página do produto', back: (v) => `Volta na versão ${v}`, soon: 'Ainda não lançado', free: 'Grátis para uso não comercial', open: 'Grátis e de código aberto', each: 'cada', trials: 'Testes grátis' },
+  en: { and: ' and ', trial: (d) => `Free ${d}-day trial`, buy: (p) => `Buy, ${p}`, app: 'Open the app', page: 'Product page', back: (v) => `Back with version ${v}`, soon: 'Not released yet', free: 'Free for noncommercial use', open: 'Free and open source', each: 'each', trials: 'Free trials', once: 'one purchase', covers: (list) => `One purchase covers ${list}.`, buyOnce: (p) => `Buy once, ${p}`, trialOf: (n, d) => `${n}, ${d} days`, trialsHead: 'Free trial:' },
+  pt: { and: ' e ', trial: (d) => `Teste grátis de ${d} dias`, buy: (p) => `Comprar, ${p}`, app: 'Abrir o app', page: 'Página do produto', back: (v) => `Volta na versão ${v}`, soon: 'Ainda não lançado', free: 'Grátis para uso não comercial', open: 'Grátis e de código aberto', each: 'cada', trials: 'Testes grátis', once: 'uma compra só', covers: (list) => `Uma compra só vale para ${list}.`, buyOnce: (p) => `Comprar uma vez, ${p}`, trialOf: (n, d) => `${n}, ${d} dias`, trialsHead: 'Teste grátis:' },
 };
 
 export function formatPrice(value, locale) {
   return locale === 'pt' ? `US$ ${value.toFixed(2).replace('.', ',')}` : `US$${value.toFixed(2)}`;
+}
+
+/** "A, B and C" in the language of the page. */
+function listNames(names, c) {
+  return names.length > 1 ? `${names.slice(0, -1).join(', ')}${c.and}${names.at(-1)}` : names[0];
+}
+
+/** One price and one store link for every platform; the trials stay one per platform. */
+function purchaseOf(product, editions, locale, pick) {
+  const once = product.onePurchase;
+  if (!once) return null;
+  const c = COPY[locale];
+  const price = formatPrice(product.price, locale);
+  return {
+    price,
+    covers: c.covers(listNames(editions.map((edition) => edition.name), c)),
+    buy: { url: pick(once.buy), label: c.buyOnce(price) },
+    trialsLabel: c.trialsHead,
+    trials: product.editions.filter((edition) => edition.available).map((edition) => ({ url: edition.trial, label: c.trialOf(pick(edition.name), edition.trialDays) })),
+  };
 }
 
 function localizeProduct(product, locale) {
@@ -176,11 +199,14 @@ function localizeProduct(product, locale) {
       version: edition.version,
       available: edition.available,
       price,
-      ...(edition.available
-        ? { trial: { url: edition.trial, label: c.trial(edition.trialDays) }, buy: { url: edition.buy, label: c.buy(price) } }
-        : { note: edition.returnsWith ? c.back(edition.returnsWith) : c.soon }),
+      ...(!edition.available
+        ? { note: edition.returnsWith ? c.back(edition.returnsWith) : c.soon }
+        : product.onePurchase
+          ? {}
+          : { trial: { url: edition.trial, label: c.trial(edition.trialDays) }, buy: { url: edition.buy, label: c.buy(price) } }),
     };
   });
+  const purchase = purchaseOf(product, editions, locale, pick);
   const status = product.group === 'free'
     ? (product.id === 'ableton-mcp-server' ? c.open : c.free)
     : pick(product.status) ?? null;
@@ -201,6 +227,7 @@ function localizeProduct(product, locale) {
     status,
     price: product.price ? formatPrice(product.price, locale) : null,
     editions,
+    purchase,
     paid: product.paid && Object.fromEntries(Object.entries(product.paid).map(([key, value]) => [key, pick(value)])),
   };
 }
@@ -218,12 +245,18 @@ export function productFacts(id, locale = 'en') {
   if (source.group === 'unreleased') return { production: product.status };
   if (source.group === 'splats') return { production: [product.status, product.license].join(' · ') };
   if (source.group === 'free') return { production: [product.version, product.license].join(' · ') };
+  if (product.purchase) return { production: [listNames(product.editions.map((edition) => edition.name), c), `${product.purchase.price}, ${c.once}`].join(' · ') };
+  return { production: saleLine(source, product, c) };
+}
+
+/** The facts line of a product whose editions are sold one by one. */
+function saleLine(source, product, c) {
   const open = product.editions.filter((edition) => edition.available);
-  if (open.length === 0) return { production: c.soon };
+  if (open.length === 0) return c.soon;
   const production = source.editions.length === 1
     ? [open[0].version, open[0].system, product.price, open[0].trial.label]
     : [open.map((edition) => edition.name).join(c.and), `${product.price}${open.length > 1 ? ` ${c.each}` : ''}`, open.length > 1 ? c.trials : open[0].trial.label];
-  return { production: production.join(' · ') };
+  return production.join(' · ');
 }
 
 /** Overlays the current facts of a tool on its project data. */

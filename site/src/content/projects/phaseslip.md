@@ -13,7 +13,7 @@ tags: ["code", "ableton", "tool", "post-production", "phase"]
 
 ## PhaseSlip
 
-A tool that lines up the phase of clips recorded by more than one microphone at once, such as the boom and the lavalier on the same line of dialogue, so the voice stays full when both play together. It works on the clips themselves, inside the session. It comes as an extension for <a class="entity-link" href="https://www.ableton.com" target="_blank" rel="noopener noreferrer">Ableton Live</a> 12 and as an Add On for LUNA. The standalone app, which reads an AAF from any program, is off sale for now, and a plugin for hosts with ARA 2 is in development.
+A tool that lines up the phase of clips recorded by more than one microphone at once, such as the boom and the lavalier on the same line of dialogue, so the voice stays full when both play together. It works on the clips themselves, inside the session. It comes as an extension for <a class="entity-link" href="https://www.ableton.com" target="_blank" rel="noopener noreferrer">Ableton Live</a> 12 as an Add On for LUNA and as a standalone app, which reads an AAF from any program. A plugin for hosts with ARA 2 is in development.
 
 ## Why I built it
 
@@ -33,4 +33,4 @@ The measuring engine is also written in C++, for the plugin. On the 1,200 record
 
 ## Licence
 
-Each version has its own key and its own trial, one per computer. The audio never leaves the computer, and the only connection is the licence check. The Mac builds are tested on macOS, but not yet inside Live or LUNA on a Mac.
+One purchase covers every version: the Live extension, the LUNA Add On and the standalone app. Each one has its own free trial, one per computer. The audio never leaves the computer, and the only connection is the licence check. The Mac builds are tested on macOS, but not yet inside Live or LUNA on a Mac.

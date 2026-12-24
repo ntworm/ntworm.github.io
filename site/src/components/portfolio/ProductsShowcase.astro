@@ -24,7 +24,7 @@ const unreleased = getProducts(locale, 'unreleased');
   <h3 class="products__group eyebrow">{copy.sale}</h3>
   {sale.map((p) => (
     <ProductCard product={p} detailsLabel={copy.details}>
-      <ProductEditions editions={p.editions} label={copy.editions(p.name)} product={p.name} note={p.note} />
+      <ProductEditions editions={p.editions} label={copy.editions(p.name)} product={p.name} note={p.note} purchase={p.purchase} />
     </ProductCard>
   ))}
   {paidVersions.map((p) => (

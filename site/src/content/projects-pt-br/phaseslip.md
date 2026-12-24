@@ -9,7 +9,7 @@ links:
 
 ## PhaseSlip
 
-Uma ferramenta que alinha a fase de clips gravados por mais de um microfone ao mesmo tempo, como o boom e a lapela na mesma fala, para que a voz continue cheia quando os dois tocam juntos. Ela trabalha nos próprios clips, dentro da sessão. Ela sai como extensão para o <a class="entity-link" href="https://www.ableton.com" target="_blank" rel="noopener noreferrer">Ableton Live</a> 12 e como Add On para o LUNA. O aplicativo standalone, que lê o AAF de qualquer programa, está fora de venda por enquanto, e um plugin para programas com ARA 2 está em desenvolvimento.
+Uma ferramenta que alinha a fase de clips gravados por mais de um microfone ao mesmo tempo, como o boom e a lapela na mesma fala, para que a voz continue cheia quando os dois tocam juntos. Ela trabalha nos próprios clips, dentro da sessão. Ela sai como extensão para o <a class="entity-link" href="https://www.ableton.com" target="_blank" rel="noopener noreferrer">Ableton Live</a> 12 e como Add On para o LUNA. Há também o aplicativo standalone, que lê o AAF de qualquer programa. Um plugin para programas com ARA 2 está em desenvolvimento.
 
 ## Por que construí
 
@@ -29,4 +29,4 @@ O motor de medição também foi escrito em C++, para o plugin. Nos 1.200 pares 
 
 ## Licença
 
-Cada versão tem a sua chave e o seu teste, um por computador. O áudio nunca sai do computador, e a única conexão é a verificação da licença. As versões para Mac foram testadas no macOS, mas ainda não dentro do Live ou do LUNA num Mac.
+Uma compra só vale para todas as versões: a extensão do Live, o Add On do LUNA e o aplicativo standalone. Cada uma tem o seu teste grátis, um por computador. O áudio nunca sai do computador, e a única conexão é a verificação da licença. As versões para Mac foram testadas no macOS, mas ainda não dentro do Live ou do LUNA num Mac.

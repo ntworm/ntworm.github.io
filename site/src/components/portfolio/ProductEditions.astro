@@ -5,9 +5,26 @@ interface Edition {
   name: string; system: string; version: string; available: boolean; note?: string;
   trial?: { url: string; label: string }; buy?: { url: string; label: string };
 }
-interface Props { editions: Edition[]; label: string; product: string; note?: string; }
-const { editions, label, product, note } = Astro.props;
+// A product sold once for every platform shows its price and its store link
+// one time, above the list; the rows then only say where it runs.
+interface Purchase { price: string; covers: string; buy: { url: string; label: string }; trialsLabel: string; trials: Array<{ url: string; label: string }>; }
+interface Props { editions: Edition[]; label: string; product: string; note?: string; purchase?: Purchase | null; }
+const { editions, label, product, note, purchase } = Astro.props;
 ---
+{purchase && (
+  <div class="purchase">
+    <p class="purchase__covers"><strong>{purchase.price}</strong> {purchase.covers}</p>
+    <p class="purchase__links">
+      <a class="purchase__buy" href={purchase.buy.url} rel="noopener" aria-label={`${purchase.buy.label}: ${product}`}>{purchase.buy.label} <span aria-hidden="true">↗</span></a>
+    </p>
+    {purchase.trials.length > 0 && (
+      <p class="purchase__trials mono">
+        <span>{purchase.trialsLabel}</span>
+        {purchase.trials.map((trial) => <a href={trial.url} rel="noopener" aria-label={`${purchase.trialsLabel} ${product}, ${trial.label}`}>{trial.label} <span aria-hidden="true">↗</span></a>)}
+      </p>
+    )}
+  </div>
+)}
 <ul class="editions" aria-label={label}>
   {editions.map((edition) => (
     <li class:list={['edition', !edition.available && 'edition--off']} data-available={String(edition.available)}>
@@ -17,13 +34,23 @@ const { editions, label, product, note } = Astro.props;
           <a class="edition__trial" href={edition.trial.url} rel="noopener" aria-label={`${edition.trial.label}: ${product}, ${edition.name}`}>{edition.trial.label} <span aria-hidden="true">↗</span></a>
           <a href={edition.buy.url} rel="noopener" aria-label={`${edition.buy.label}: ${product}, ${edition.name}`}>{edition.buy.label} <span aria-hidden="true">↗</span></a>
         </p>
-      ) : <p class="edition__note mono">{edition.note}</p>}
+      ) : edition.note && <p class="edition__note mono">{edition.note}</p>}
     </li>
   ))}
 </ul>
 {note && <p class="editions__note">{note}</p>}
 
 <style>
+  .purchase { display: grid; gap: var(--s-2); padding-bottom: var(--s-3); }
+  .purchase p { margin: 0; max-width: none; }
+  .purchase__covers { font-size: var(--t-body-sm); line-height: 1.5; }
+  .purchase__covers strong { display: block; font-family: var(--font-display); font-size: var(--t-h3); font-weight: 500; line-height: 1.1; margin-bottom: var(--s-1); }
+  .purchase__links { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); }
+  .purchase__links a { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; font-family: var(--font-mono); font-size: var(--t-mono); color: var(--fg-bone); }
+  .purchase__links a.purchase__buy { min-height: 48px; padding: 0 var(--s-5); background: var(--accent-amber); color: var(--bg-noir); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; border: 0; }
+  .purchase__links a.purchase__buy:hover { background: var(--fg-bone); color: var(--bg-noir); }
+  .purchase__trials { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s-4); font-size: var(--t-micro); color: var(--fg-muted); }
+  .purchase__trials a { display: inline-flex; align-items: center; gap: var(--s-1); min-height: 44px; color: var(--accent-amber); }
   .editions { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--muted-graphite); }
   .edition { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--s-5); padding: var(--s-2) 0; border-bottom: 1px solid var(--muted-graphite); }
   .edition p { margin: 0; max-width: none; }
