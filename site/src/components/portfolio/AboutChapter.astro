@@ -3,9 +3,6 @@ import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { localeFromPath, localizePath } from '../../i18n/locales.mjs';
 
-interface Props { part?: 'hero' | 'practice'; }
-const { part = 'hero' } = Astro.props;
-
 const PORTRAIT_DIR = join(process.cwd(), 'public', 'portrait');
 const IMG_EXTS = /\.(jpe?g|png|webp|avif|gif)$/i;
 
@@ -29,7 +26,6 @@ const portraitFiles = (() => {
 })();
 
 const locale = localeFromPath(Astro.url);
-const workHref = (slug: string) => localizePath(`/work/${slug}`, locale);
 const copy = {
   en: {
     eyebrow: 'About',
@@ -37,8 +33,6 @@ const copy = {
     projectsCta: 'Explore selected projects',
     portraits: 'Portraits',
     portraitAlt: (index: number, total: number) => `Portrait ${index} of ${total}`,
-    threadEyebrow: 'Practice',
-    threadTitle: 'Three movements. Four areas. One thread.',
   },
   pt: {
     eyebrow: 'Sobre',
@@ -46,48 +40,11 @@ const copy = {
     projectsCta: 'Explorar projetos selecionados',
     portraits: 'Retratos',
     portraitAlt: (index: number, total: number) => `Retrato ${index} de ${total}`,
-    threadEyebrow: 'Prática',
-    threadTitle: 'Três movimentos. Quatro áreas. Um fio condutor.',
   },
 }[locale];
-const areas = [
-  {
-    id: 'film-audio',
-    title: { en: 'Film Audio', pt: 'Som para cinema' },
-    text: {
-      en: 'Sound direction, production recording, design, editing, and mix for short film, television, animation, and documentary. The work moves from the first sonic idea through final delivery.',
-      pt: 'Direção de som, som direto, desenho, edição e mixagem para curta-metragem, televisão, animação e documentário. O trabalho vai da primeira ideia sonora até a entrega final.',
-    },
-  },
-  {
-    id: 'music-production',
-    title: { en: 'Music Production', pt: 'Produção musical' },
-    text: {
-      en: 'Production, recording, mix, and master for independent artists, shaped by the Palmas and Tocantins scene — small rooms, recurring collaborators, and records built from local continuity.',
-      pt: 'Produção, gravação, mixagem e masterização para artistas independentes, moldadas pela cena de Palmas e do Tocantins — salas pequenas, parceiros de longa data e discos que nascem da continuidade local.',
-    },
-  },
-  {
-    id: 'creative-coding',
-    title: { en: 'Creative Coding', pt: 'Programação criativa' },
-    text: {
-      en: 'Max4Live devices and generative audiovisual systems organized around real-time signal flow. The tools feed the art, the art feeds the tools, and both share patches, modules, and live risk.',
-      pt: 'Devices para Max4Live e sistemas audiovisuais generativos organizados em torno do fluxo de sinal em tempo real. As ferramentas alimentam a arte, a arte alimenta as ferramentas, e as duas dividem patches, módulos e o risco do ao vivo.',
-    },
-  },
-  {
-    id: 'live-experimental',
-    title: { en: 'Live & Experimental', pt: 'Ao vivo e experimental' },
-    text: {
-      en: 'Festival curation, live sound, livecoding, and installations rooted in collective production. A piece either survives the room or it does not; the stage keeps the studio work honest.',
-      pt: 'Curadoria de festivais, som ao vivo, livecoding e instalações enraizadas na produção coletiva. Ou uma peça sobrevive à sala, ou não sobrevive; é o palco que mantém honesto o trabalho de estúdio.',
-    },
-  },
-];
 ---
 
-<section id={part === 'hero' ? 'about' : 'practice'} class="portfolio-about wrap" data-portfolio-chapter={part === 'hero' ? 'about' : 'practice'}>
-  {part === 'hero' && (<>
+<section id="about" class="portfolio-about wrap" data-portfolio-chapter="about">
   <div class="portfolio-about__hero">
     <div class="portfolio-about__copy">
       <span class="eyebrow">{copy.eyebrow}</span>
@@ -134,87 +91,6 @@ const areas = [
       ))}
     </div>
   </div>
-
-  </>)}
-  {part === 'practice' && (<section class="portfolio-about__thread" aria-labelledby="about-thread-title">
-    <header class="portfolio-about__thread-heading">
-      <span class="eyebrow">{copy.threadEyebrow}</span>
-      <h2 id="about-thread-title">{copy.threadTitle}</h2>
-    </header>
-
-    {locale === 'pt' ? (
-    <div class="portfolio-about__thread-copy">
-      <p>
-        Trabalho no cruzamento entre o som para cinema, a produção musical e as ferramentas criativas.
-        Minha prática transita pelo <em>cinema</em> — direção, desenho e mixagem de som para filmes e
-        televisão; pela <em>música</em> — produção, mixagem e masterização para artistas e bandas
-        independentes brasileiras; e pelo <em>código</em> — devices para Max4Live, sistemas audiovisuais
-        generativos e instrumentos para tocar ao vivo.
-      </p>
-      <p>
-        Nas três frentes, o fio é o mesmo: construo instrumentos — acústicos, digitais, conceituais —
-        para fazer um trabalho específico, situado e comprometido com o lugar onde nasce. Entre os
-        trabalhos recentes estão <a class="entity-link" href={workHref('o-compositor')}>O Compositor</a>,
-        vencedor do prêmio de Melhor Curta de Terror Portuguesa no MOTELX 2025; o{' '}
-        <a class="entity-link" href={workHref('ep-rinoceronte')}>EP Rinoceronte</a>, de Luzo Cairo; e{' '}
-        <a class="entity-link" href={workHref('rc-surface')}>RC Surface</a> (PolyForm Noncommercial 1.0.0) e{' '}
-        <a class="entity-link" href={workHref('rc-setlist')}>RC Setlist</a>, ferramentas para Ableton Live
-        criadas para situações reais de palco.
-      </p>
-      <p>
-        O percurso foi tão geográfico quanto técnico. Passei seis anos na cena musical de Palmas como
-        compositor, guitarrista e produtor; depois, trabalhei entre o Brasil e Lisboa enquanto concluía
-        a licenciatura em Ciência e Tecnologias do Som na Universidade Lusófona. Voltei a Palmas em 2025 trazendo na bagagem as
-        ferramentas e os hábitos das duas cenas.
-      </p>
-      <p>
-        O trabalho conecta essas cenas por meio da Lusófona e do REANIMA, na prática audiovisual; da AMMP,
-        na televisão portuguesa; da Artpalco, nas séries mais recentes; do acervo do Madison Museum, com
-        Kakofoni Orquestra; e do edital Aldir Blanc / PAAR, que viabilizou o Rinoceronte. Nenhum deles é
-        morada definitiva: são passagens de uma mesma prática.
-      </p>
-    </div>
-    ) : (
-    <div class="portfolio-about__thread-copy">
-      <p>
-        I work at the intersection of film sound, music production, and creative tooling. My practice
-        moves through <em>cinema</em> — sound direction, design, and mixing for film and television;{' '}
-        <em>music</em> — production, mix, and master for independent Brazilian artists and bands; and{' '}
-        <em>code</em> — Max4Live devices, generative audiovisual systems, and live instruments.
-      </p>
-      <p>
-        Across all three, the thread is the same: I build instruments — acoustic, digital, conceptual —
-        to make work that is specific, situated, and accountable to a place. Recent work includes{' '}
-        <a class="entity-link" href="/work/o-compositor">O Compositor</a>, winner of Best Portuguese Horror Short
-        at MOTELX 2025; the <a class="entity-link" href="/work/ep-rinoceronte">EP Rinoceronte</a>
-        {' '}for Luzo Cairo;        <a class="entity-link" href="/work/rc-surface">RC Surface</a> (PolyForm Noncommercial 1.0.0) and{" "}
-        <a class="entity-link" href="/work/rc-setlist">RC Setlist</a>, Ableton Live tools
-        built for real performance contexts.
-      </p>
-      <p>
-        The path has been geographic as much as technical. I spent six years in the Palmas music scene
-        as a composer, guitarist, and producer, then worked between Brazil and Lisbon while completing
-        a BA in Sound Science and Technologies at Universidade Lusófona. I returned to Palmas in 2025 carrying the tools and habits
-        of both scenes.
-      </p>
-      <p>
-        The work connects those scenes through Lusófona and REANIMA for audiovisual practice, AMMP for
-        Portuguese television, Artpalco for recent series work, the Madison Museum collection for
-        Kakofoni Orquestra, and the Aldir Blanc / PAAR grant behind Rinoceronte. None is a permanent home;
-        they are passages through one practice.
-      </p>
-    </div>
-    )}
-
-    <div class="portfolio-about__areas">
-      {areas.map((area, index) => (
-        <article data-practice-area={area.id}>
-          <h3><span class="mono">{String(index + 1).padStart(2, '0')}</span> {area.title[locale]}</h3>
-          <p>{area.text[locale]}</p>
-        </article>
-      ))}
-    </div>
-  </section>)}
 </section>
 
 <style>
@@ -342,58 +218,14 @@ const areas = [
     }
   }
 
-  .portfolio-about__thread {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    grid-template-columns: minmax(260px, 0.72fr) minmax(0, 1.28fr);
-    gap: var(--s-8) var(--s-9);
-    padding: var(--s-8) 0 var(--s-7);
-    border-top: 0;
-  }
 
-  .portfolio-about__thread-heading h2 {
-    margin-top: var(--s-3);
-    max-width: 11ch;
-  }
 
-  .portfolio-about__thread-copy {
-    columns: 2;
-    column-gap: var(--s-7);
-  }
 
-  .portfolio-about__thread-copy p {
-    margin: 0 0 var(--s-5);
-    break-inside: avoid;
-    line-height: 1.58;
-  }
 
-  .portfolio-about__areas {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-top: var(--s-3);
-    border-top: 1px solid var(--muted-graphite);
-  }
 
-  .portfolio-about__areas article {
-    padding: var(--s-5) var(--s-6) var(--s-6) 0;
-    border-bottom: 1px solid var(--muted-graphite);
-  }
 
-  .portfolio-about__areas article:nth-child(even) {
-    padding-left: var(--s-6);
-    border-left: 1px solid var(--muted-graphite);
-  }
 
-  .portfolio-about__areas h3 {
-    display: flex;
-    gap: var(--s-3);
-    align-items: baseline;
-  }
 
-  .portfolio-about__areas h3 span { color: var(--accent-amber); }
-  .portfolio-about__areas p { max-width: 58ch; }
 
   @media (prefers-reduced-motion: reduce) {
     .portfolio-about__portraits figure {
@@ -414,17 +246,7 @@ const areas = [
     }
 
     .portfolio-about__hero,
-    .portfolio-about__thread {
-      grid-template-columns: 1fr;
-      gap: var(--s-7);
-    }
 
     .portfolio-about__hero { min-height: auto; }
-    .portfolio-about__thread-copy { columns: 1; }
-    .portfolio-about__areas { grid-template-columns: 1fr; }
-    .portfolio-about__areas article:nth-child(even) {
-      padding-left: 0;
-      border-left: 0;
-    }
   }
 </style>

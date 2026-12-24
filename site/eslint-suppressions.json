@@ -92,9 +92,6 @@
   "tests/continuous-document.test.mjs": {
     "complexity": {
       "count": 1
-    },
-    "max-lines": {
-      "count": 1
     }
   },
   "tests/gaussian-particle-effects.test.mjs": {

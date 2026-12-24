@@ -41,8 +41,8 @@ export const PRODUCTS = Object.freeze([
       en: 'Lines up the phase of clips recorded by more than one microphone, such as the boom and the lavalier on the same line. It measures each clip against a reference track, cuts where the delay changes and slides the audio into time. You hear the aligned version before anything is written.',
       pt: 'Alinha a fase de clips gravados por mais de um microfone, como o boom e a lapela na mesma fala. Mede cada clip contra uma faixa de referência, corta onde o atraso muda e desliza o áudio até alinhar. Dá para ouvir a versão alinhada antes de gravar qualquer mudança.',
     },
-    shot: '/work/phaseslip/3.png',
-    shotSize: [1600, 777],
+    shot: '/work/phaseslip/inline/card.png',
+    shotSize: [1160, 928],
     shotAlt: {
       en: 'The PhaseSlip panel: the boom as reference and four tracks with the shift measured on each clip',
       pt: 'O painel do PhaseSlip: o boom como referência e quatro faixas com o deslocamento medido em cada clip',

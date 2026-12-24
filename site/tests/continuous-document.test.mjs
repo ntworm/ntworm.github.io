@@ -92,12 +92,12 @@ function builtCaseDocuments() {
     });
 }
 
-test('homepage renders seven finite chapters once and in order', () => {
+test('homepage renders six finite chapters once and in order', () => {
   const html = readFileSync(join(distDir, 'index.html'), 'utf8');
-  const chapters = [...html.matchAll(/data-portfolio-chapter="(about|projects|code|work|archive|practice|contact)"/g)]
+  const chapters = [...html.matchAll(/data-portfolio-chapter="(about|projects|code|work|archive|contact)"/g)]
     .map((match) => match[1]);
 
-  assert.deepEqual(chapters, ['about', 'projects', 'work', 'code', 'archive', 'practice', 'contact']);
+  assert.deepEqual(chapters, ['about', 'projects', 'work', 'code', 'archive', 'contact']);
   for (const id of chapters) assert.match(html, new RegExp(`id="${id}"`));
 });
 
@@ -107,7 +107,6 @@ test('mixed project panel follows the opening and offers every case without wait
     const about = chapterSlice(html, 'about', 'projects');
     const panel = chapterSlice(html, 'projects', 'work');
     const work = chapterSlice(html, 'work', 'code');
-    const practice = chapterSlice(html, 'practice', 'contact');
     const path = prefix ? '/pt-br' : '';
     const links = [...panel.matchAll(/<a\b[^>]*data-overview-project="[^"]+"[^>]*>/g)].map(([tag]) => tag);
     assert.deepEqual(links.map((tag) => attr(tag, 'data-overview-project')), OVERVIEW_WORK_IDS);
@@ -129,8 +128,6 @@ test('mixed project panel follows the opening and offers every case without wait
     assert.equal(attr(slides[0], 'aria-hidden'), 'false');
     assert.ok(slides.slice(1).every((tag) => attr(tag, 'aria-hidden') === 'true' && /\binert\b/.test(tag)));
     assert.doesNotMatch(work, /data-spotlight|data-overview-project/);
-    assert.doesNotMatch(about, /class="portfolio-about__thread"/);
-    assert.match(practice, /class="portfolio-about__thread"/);
     assert.match(panel, prefix ? /Som, música, código e imagem\./ : /Sound, music, code, and moving image\./);
     assert.match(panel, new RegExp(`href="${path}/#products"`));
     assert.match(panel, new RegExp(`href="${path}/#generative"`));
@@ -153,10 +150,10 @@ test('continuous homepage reserves its single H1 for About and preserves chapter
 
 test('public homepage serves the continuous portfolio as the primary experience', () => {
   const html = readFileSync(join(distDir, 'index.html'), 'utf8');
-  const chapters = [...html.matchAll(/data-portfolio-chapter="(about|projects|code|work|archive|practice|contact)"/g)]
+  const chapters = [...html.matchAll(/data-portfolio-chapter="(about|projects|code|work|archive|contact)"/g)]
     .map((match) => match[1]);
 
-  assert.deepEqual(chapters, ['about', 'projects', 'work', 'code', 'archive', 'practice', 'contact']);
+  assert.deepEqual(chapters, ['about', 'projects', 'work', 'code', 'archive', 'contact']);
   assert.match(html, /<title>Sound, Music &amp; Creative Systems &mdash; Gabriel Worm/);
 });
 
@@ -217,21 +214,11 @@ test('About headline and portrait choreography are progressive and motion-safe',
   assert.doesNotMatch(source, /backdrop-filter|<canvas\b|<video\b/i);
 });
 
-test('About carries the existing manifesto and four practice areas into one editorial thread', () => {
-  const html = readFileSync(join(distDir, 'index.html'), 'utf8');
-  const about = chapterSlice(html, 'practice', 'contact');
-
-  assert.match(about, /Three movements\. Four areas\. One thread\./);
-  assert.match(about, /I work at the intersection of film sound, music production, and creative tooling\./);
-  assert.match(about, /data-practice-area="film-audio"/);
-  assert.match(about, /data-practice-area="music-production"/);
-  assert.match(about, /data-practice-area="creative-coding"/);
-  assert.match(about, /data-practice-area="live-experimental"/);
-  assert.match(about, /href="\/work\/o-compositor"/);
-  assert.match(about, /href="\/work\/ep-rinoceronte"/);
-  assert.match(about, /href="\/work\/rc-surface"/);
-  assert.match(about, /television;\s+<em[^>]*>music<\/em>/);
-  assert.match(about, /Recent work includes\s+<a[^>]*>O Compositor<\/a>/);
+test('the page goes from the archive to the contact with no manifesto between them', () => {
+  for (const prefix of ['', 'pt-br/']) {
+    const html = readFileSync(join(distDir, prefix, 'index.html'), 'utf8');
+    assert.doesNotMatch(html, /data-practice-area|Three movements|Três movimentos/);
+  }
 });
 
 test('one Lines and Cells surface spans the opening and project panel and dissolves before Work', () => {
@@ -286,7 +273,6 @@ test('one Lines and Cells surface spans the opening and project panel and dissol
   assert.match(sketch, /hydra\.tick\(dt\)/);
   assert.doesNotMatch(source, /frame\s*=\s*requestAnimationFrame\(\(\)\s*=>\s*\{\s*frame\s*=\s*requestAnimationFrame\(loadHydra\);\s*\}\)/s);
   assert.match(aboutSource, /\.portfolio-about__hero\s*\{[^}]*position:\s*relative;[^}]*z-index:\s*1;/s);
-  assert.match(aboutSource, /\.portfolio-about__thread\s*\{[^}]*position:\s*relative;[^}]*z-index:\s*1;/s);
 });
 
 test('general project panel pairs the editorial statement with a mixed spotlight and area links', () => {
@@ -321,7 +307,7 @@ test('general project panel pairs the editorial statement with a mixed spotlight
 test('featured entries alone render summaries and explicit orientation classes', () => {
   const html = readFileSync(join(distDir, 'index.html'), 'utf8');
   const work = chapterSlice(html, 'work', 'code');
-  const archiveChapter = chapterSlice(html, 'archive', 'practice');
+  const archiveChapter = chapterSlice(html, 'archive', 'contact');
   const featured = workEntries(work, 'featured');
   const more = workEntries(work, 'more');
   const archive = workEntries(archiveChapter, 'archive');
@@ -384,8 +370,6 @@ test('Chapter transitions preserve compact About and Work spacing', () => {
 
   assert.match(aboutSource, /\.portfolio-about\s*\{[^}]*padding-top:\s*var\(--s-7\);[^}]*padding-bottom:\s*0;/s);
   assert.match(aboutSource, /\.portfolio-about__hero\s*\{[^}]*min-height:\s*auto;[^}]*padding-bottom:\s*var\(--s-8\);[^}]*border-bottom:/s);
-  assert.match(aboutSource, /\.portfolio-about__thread\s*\{[^}]*padding:\s*var\(--s-8\) 0 var\(--s-7\);[^}]*border-top:\s*0;/s);
-  assert.match(aboutSource, /\.portfolio-about__areas\s*\{[^}]*margin-top:\s*var\(--s-3\);/s);
   assert.match(workSource, /\.portfolio-work\s*\{[^}]*padding-top:\s*var\(--s-7\);/s);
 });
 
