@@ -7,7 +7,6 @@ import { getProducts } from '../src/data/products.mjs';
 
 const siteRoot = path.resolve(import.meta.dirname, '..');
 const rcSurfaceSources = [
-  'src/components/portfolio/AboutChapter.astro',
   'src/content/projects/rc-surface.md',
 ];
 
