@@ -935,6 +935,26 @@ function galleryStyle(dim?: { w: number; h: number }) {
     object-fit: contain;
     display: block;
   }
+  /* Outside the film one-sheet the gallery is an even set of rows: every
+     frame has the same height and each row fills the width, so no image
+     stands larger than its neighbours and none is left alone in a corner. */
+  .case:not(.case--poster) .case__gallery::after { display: none; }
+  .case:not(.case--poster) .case__gallery-item {
+    flex: 1 1 calc(33.333% - var(--s-3));
+    height: clamp(200px, 22vw, 340px);
+    aspect-ratio: auto !important;
+  }
+  /* Four frames make two rows of two, not three and one. */
+  .case:not(.case--poster) .case__gallery:has(> :nth-child(4):last-child) .case__gallery-item { flex-basis: calc(50% - var(--s-3)); }
+  .case:not(.case--poster) .case__gallery-item:only-child {
+    flex: 0 1 56rem;
+    height: auto;
+    max-height: 80vh;
+    aspect-ratio: var(--r) !important;
+  }
+  @media (max-width: 900px) {
+    .case:not(.case--poster) .case__gallery-item { flex-basis: calc(50% - var(--s-3)); height: clamp(150px, 34vw, 300px); }
+  }
   .case__zoom {
     display: block;
     width: 100%;
