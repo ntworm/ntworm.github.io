@@ -1004,3 +1004,9 @@ test('youtubeShorts ids use the shared validator, which rejects anything but an 
     assert.equal(isYoutubeId(bad), false, String(bad));
   }
 });
+
+test('the About opening stacks into one column on a phone', () => {
+  const about = readFileSync(join(process.cwd(), 'src', 'components', 'portfolio', 'AboutChapter.astro'), 'utf8');
+  const phone = about.slice(about.indexOf('@media (max-width: 760px)'));
+  assert.match(phone, /\.portfolio-about__hero\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/s);
+});

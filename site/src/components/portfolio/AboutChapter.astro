@@ -245,8 +245,11 @@ const copy = {
       padding-top: var(--s-6);
     }
 
-    .portfolio-about__hero,
-
-    .portfolio-about__hero { min-height: auto; }
+    /* One column on a phone: the title and the text, then the portraits. */
+    .portfolio-about__hero {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s-7);
+      min-height: auto;
+    }
   }
 </style>
