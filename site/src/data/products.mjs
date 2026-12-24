@@ -28,7 +28,7 @@ export const PRODUCTS = Object.freeze([
     page: { en: 'https://ntworm.github.io/rc-setlist-desktop/', pt: 'https://ntworm.github.io/rc-setlist-desktop/pt-br/' },
     price: 19.9,
     editions: [
-      { name: both('Ableton Live'), system: both('Windows, macOS'), version: '1.0.2', available: true, trialDays: 10, buy: `${GUMROAD}rc-setlist`, trial: `${GUMROAD}rc-setlist-trial` },
+      { name: both('Ableton Live'), system: both('Windows, macOS'), version: '1.0.3', available: true, trialDays: 10, buy: `${GUMROAD}rc-setlist`, trial: `${GUMROAD}rc-setlist-trial` },
     ],
   },
   {
