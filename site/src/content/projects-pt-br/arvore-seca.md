@@ -6,7 +6,7 @@ type: "Período na produtora"
 
 ## Árvore Seca
 
-Dois anos e meio na Produtora Árvore Seca, de 2019 a 2021 — o período que definiu o meu jeito de trabalhar como técnico de som e produtor na cena de Palmas. Entrei como técnico de som de estúdio e de palco e acabei cofundando um festival, tocando editais e assinando o som de uma leva de discos e videoclipes de artistas locais.
+Dois anos e meio na Produtora Árvore Seca, de 2019 a 2021. Esse período definiu o meu jeito de trabalhar como técnico de som e produtor na cena de Palmas. Entrei como técnico de som de estúdio e de palco e acabei cofundando um festival, tocando editais e assinando o som de uma leva de discos e videoclipes de artistas locais.
 
 O trabalho se dividia em três frentes:
 
@@ -14,7 +14,7 @@ O trabalho se dividia em três frentes:
 - **Ao vivo**: PA e monitor no circuito de festivais e casas de show de Palmas. Dias longos no calor do Tocantins, muitas vezes em palcos montados à mão.
 - **Produção**: cocriação do Festival Som na Árvore 2019, produção da Seletiva Bem Ali, do Verão Brabo, do Wingfuzz Festival e do Som do Formigueiro, e captação de recursos em editais para bancar tudo isso.
 
-Foi também quando me tornei um dos técnicos por trás de boa parte da cena de Palmas que hoje circula pelo mundo — a maior parte do que fiz ali tem créditos locais, não nacionais, e é justamente por isso que importa: foi a cena que me formou como profissional, e ela segue perto de mim.
+Nesses anos também me tornei um dos técnicos por trás de boa parte da cena de Palmas que hoje circula pelo mundo. A maior parte do que fiz ali tem créditos locais.
 
 ## Créditos selecionados desta fase
 
@@ -27,7 +27,7 @@ Foi também quando me tornei um dos técnicos por trás de boa parte da cena de 
 - **Luzo Cairo canta Trabalhos Carnívoros (palmascurteemcasa 2021)**: técnico de som
 - **Vivos em Sucupira Ghotam City (Magoo, 2021)**: técnico de som do DVD
 
-O que fiz na cena de Palmas antes da Árvore Seca está documentado à parte — veja <a class="entity-link" href="/pt-br/work/em-agosto-chove">Em Agosto Chove</a> (2015–2021) para o que veio antes e correu em paralelo a esta fase.
+O que fiz na cena de Palmas antes da Árvore Seca tem página própria: veja <a class="entity-link" href="/pt-br/work/em-agosto-chove">Em Agosto Chove</a> (2015–2021) para o que veio antes e correu em paralelo a esta fase.
 
 ## Imprensa
 
@@ -41,5 +41,5 @@ O que fiz na cena de Palmas antes da Árvore Seca está documentado à parte —
 
 ## Institucional
 
-- [CNPJ 32.270.892/0001-37: Produtora Árvore Seca LTDA — ME (Palmas/TO)](https://empresas.serasaexperian.com.br/consulta-gratis/PRODUTORA-ARVORE-SECA-LTDA-ME-32270892000137)
+- [CNPJ 32.270.892/0001-37: Produtora Árvore Seca LTDA ME (Palmas/TO)](https://empresas.serasaexperian.com.br/consulta-gratis/PRODUTORA-ARVORE-SECA-LTDA-ME-32270892000137)
 - [Árvore Seca Produções: Facebook](https://www.facebook.com/arvoresecaproducoes/)

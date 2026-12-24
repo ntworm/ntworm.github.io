@@ -13,10 +13,10 @@ links:
 
 ## Bem Ali Sessions
 
-Um ciclo de cinco videoclipes com bandas locais de Palmas, gravados e mixados como parte do Festival Bem Ali 2021. Atuei como técnico de som e produtor em todo o ciclo — cuidando das sessões de gravação, do áudio de pós-produção e dos dias de festival ao vivo que emolduraram o projeto.
+Um ciclo de cinco videoclipes com bandas locais de Palmas, gravados e mixados como parte do Festival Bem Ali 2021. Atuei como técnico de som e produtor em todo o ciclo, nas sessões de gravação, no áudio de pós-produção e nos dias de festival ao vivo.
 
-O formato era compacto de propósito: cada banda tinha uma janela curta de estúdio, um único conjunto de stems e um vídeo finalizado que pudesse circular pela cena local logo depois do festival. A ideia era dar visibilidade ao trabalho das bandas na velocidade em que a cena realmente se move, e não no ritmo de um lançamento de gravadora.
+O formato era compacto: cada banda tinha uma janela curta de estúdio, um único conjunto de stems e um vídeo finalizado que pudesse circular pela cena local logo depois do festival.
 
-Para mim, isso faz parte da fase <a class="entity-link" href="/pt-br/work/arvore-seca">Árvore Seca</a> — o mesmo período de dois anos que gerou o Som na Árvore, a Seletiva Bem Ali e o circuito mais amplo de festivais em Palmas.
+O ciclo faz parte da minha fase na <a class="entity-link" href="/pt-br/work/arvore-seca">Árvore Seca</a>, o mesmo período de dois anos que gerou o Som na Árvore, a Seletiva Bem Ali e o circuito mais amplo de festivais em Palmas.
 
-Assista acima ao episódio de destaque — Wizened Tree (Worm Voodoo). As outras partes publicadas do ciclo são <a class="entity-link" href="https://www.youtube.com/watch?v=qOQEiL8Nsgs" target="_blank" rel="noopener noreferrer">Raia</a> e <a class="entity-link" href="https://www.youtube.com/watch?v=dw6gSbuDIL4" target="_blank" rel="noopener noreferrer">Em Agosto Chove</a>.
+O vídeo acima é o episódio da Wizened Tree (Worm Voodoo). As outras partes publicadas do ciclo são <a class="entity-link" href="https://www.youtube.com/watch?v=qOQEiL8Nsgs" target="_blank" rel="noopener noreferrer">Raia</a> e <a class="entity-link" href="https://www.youtube.com/watch?v=dw6gSbuDIL4" target="_blank" rel="noopener noreferrer">Em Agosto Chove</a>.

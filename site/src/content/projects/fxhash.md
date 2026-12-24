@@ -14,7 +14,7 @@ tags: ["hydra", "p5-js", "web-audio", "osc", "generative", "fxhash"]
 fxhashPieces:
   - slug: capsula
     title: "CÁPSULA"
-    desc: "Click & hold & wait & click again — livecoded at CAPSÚLA, Lisbon."
+    desc: "Click & hold & wait & click again. Livecoded at CAPSÚLA, Lisbon."
     url: "https://killedbyapixel.github.io/fxhashArchive/#/token/capsula"
     thumb: "/work/fxhash/thumbs/capsula.webp"
     thumbAr: "1/1"
@@ -56,10 +56,10 @@ fxhashPieces:
     thumbAr: "1/1"
 ---
 
-## fxhash — generative work as nt_worm
+## fxhash, generative work as nt_worm
 
-Around thirty pieces on [fxhash archive](https://killedbyapixel.github.io/fxhashArchive/#/artist/tz1du7JyqkpAWrQf7kspXS383wpMxkVWCoqQ), all using <a class="entity-link" href="https://hydra.ojack.xyz" target="_blank" rel="noopener noreferrer">Hydra.js</a> for visuals and Web Audio API + OSC for sound reactivity. The body of work sits between two poles: ambient loops driven by audio analysis, and glitch-driven compositions that fork from the same Hydra patches but treat the canvas as a per-frame decision space.
+Around thirty pieces on [fxhash archive](https://killedbyapixel.github.io/fxhashArchive/#/artist/tz1du7JyqkpAWrQf7kspXS383wpMxkVWCoqQ), all using <a class="entity-link" href="https://hydra.ojack.xyz" target="_blank" rel="noopener noreferrer">Hydra.js</a> for visuals and Web Audio API + OSC for sound reactivity. Some are ambient loops driven by audio analysis. Others are glitch compositions that start from the same Hydra patches and change the canvas frame by frame.
 
 KAKOFONI ORQUESTRA (edition #37 acquired by the Madison Museum) and the <a class="entity-link" href="/work/lucy">LUCY</a> tracks are the pieces with their own case pages on this site. The full archive lives at the profile link above.
 
-This is also the loose research lab for the larger pieces — most of what I learn about Hydra + Web Audio here ends up feeding back into <a class="entity-link" href="/work/lucy">LUCY</a> or into a live show.
+I also use these pieces to try things out for the larger ones. Most of what I learn here about Hydra and Web Audio goes back into <a class="entity-link" href="/work/lucy">LUCY</a> or into a live show.

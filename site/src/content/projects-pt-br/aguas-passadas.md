@@ -9,7 +9,7 @@ production: "H Oliveira de Brito Filmes · FSA/Ancine Novos Realizadores"
 
 Longa documental tocantinense dirigido e montado por <a class="entity-link" href="https://www.instagram.com/heliobritofilmes/" target="_blank" rel="noopener noreferrer">Hélio Brito</a>, cineasta de Palmas. O projeto, também chamado *Águas Passadas – O Rio Como Testemunha*, foi <a class="entity-link" href="https://conexaoto.com.br/2024/01/29/documentario-de-helio-brito-abordara-disputas-ocorridas-no-maranhao-e-extremo-norte-de-goias" target="_blank" rel="noopener noreferrer">selecionado no edital Novos Realizadores da Ancine</a> e toma o rio como testemunha da história de Boa Vista do Tocantins, hoje Tocantinópolis, e das disputas que marcaram a região no fim do século XIX.
 
-O filme entrelaça depoimentos de professores da região, narração e vistas da paisagem e do rio. A pesquisa de campo do projeto passou por Tocantinópolis, Porto Nacional, Goiânia e Goiás Velho; o som direto foi gravado por Yuri Vilar (Puro Osso).
+O filme junta depoimentos de professores da região, narração e vistas da paisagem e do rio. A pesquisa de campo do projeto passou por Tocantinópolis, Porto Nacional, Goiânia e Goiás Velho; o som direto foi gravado por Yuri Vilar (Puro Osso).
 
 ## Pós-produção de som
 

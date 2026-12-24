@@ -8,7 +8,7 @@ links:
   - url: "https://biaff.ge/films/98/"
     label: "BIAFF 2026"
 awards:
-  - "FilmEU Film Festival 2026 — Segundo Prêmio"
+  - "FilmEU Film Festival 2026: Segundo Prêmio"
 ---
 
 ## Prayer

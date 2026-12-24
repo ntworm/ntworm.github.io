@@ -13,7 +13,7 @@ Um conversor para sessões de pós-produção de som. Ele abre no <a class="enti
 
 Passei anos no som de cinema e de séries: editando as camadas de ambiente de uma série de TV em Lisboa, dirigindo o som de curtas, finalizando longas aqui no Tocantins. O Ableton Live é onde eu componho, desenho sons e penso uma cena. A imagem, porém, sempre chega como um AAF feito para o Pro Tools. Em todo trabalho eu tinha a mesma escolha: remontar a sessão do montador à mão no Live, clip por clip, ou deixar o Live fora do filme.
 
-Com o AAFton, a sessão do montador abre no Live do jeito que foi cortada, com os pares estéreo juntos, os fades no lugar, a mídia encontrada e o vídeo de referência alinhado ao timecode da sessão. Quando o trabalho termina, o set volta para a sala de mixagem como um AAF que ninguém precisa consertar. O som direto do gravador de campo também entra, organizado por diária.
+Com o AAFton, a sessão do montador abre no Live do jeito que foi cortada, com os pares estéreo juntos, os fades no lugar, a mídia encontrada e o vídeo de referência alinhado ao timecode da sessão. Quando o trabalho termina, o set volta para a sala de mixagem como um AAF. O som direto do gravador de campo também entra, organizado por diária.
 
 ## O que ele faz
 
@@ -24,9 +24,9 @@ Com o AAFton, a sessão do montador abre no Live do jeito que foi cortada, com o
 - **Reconform**: leva um set do Live para um novo corte da imagem
 - **Verify**: compara o início e o fim de cada clip de áudio na origem e no set do Live e escreve um relatório
 
-## Feito para dar confiança
+## Como ele confere
 
-Um conversor que desloca uma sessão em poucos samples é pior que nenhum: a fala escorrega da boca e ninguém percebe até a mixagem. Por isso o AAFton confere o próprio trabalho com o Verify, e quando algo da sessão não pode ser levado com exatidão, ele para e diz o quê, em vez de entregar um set que parece certo e não está.
+Se uma sessão sai do lugar em poucos samples na conversão, a fala perde o sincronismo, e às vezes isso só aparece na mixagem. O AAFton confere o próprio trabalho com o Verify, e quando algo da sessão não pode ser levado com exatidão, ele para e diz o quê.
 
 Quatro sessões reais do Pro Tools e uma do Premiere Pro foram ao Live e voltaram, conferidas arquivo por arquivo: cada clip comparado caiu com zero sample de desvio. O drop-frame de 29,97 é contado com exatidão, sem os 3,6 segundos por hora que um atalho comum desliza.
 

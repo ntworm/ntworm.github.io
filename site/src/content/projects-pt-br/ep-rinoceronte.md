@@ -1,12 +1,12 @@
 ---
 role: "Produção, coautoria, mixagem e masterização, direção do vídeo ao vivo"
 country: "Palmas, Tocantins, Brasil"
-type: "EP — 6 faixas"
+type: "EP, 6 faixas"
 links:
   - url: "https://luzocairo.bandcamp.com/album/rinoceronte"
-    label: "Bandcamp — Rinoceronte"
+    label: "Bandcamp: Rinoceronte"
   - url: "https://www.youtube.com/watch?v=_U5ojnvYNVk"
-    label: "YouTube — Rinoceronte (ao vivo)"
+    label: "YouTube: Rinoceronte (ao vivo)"
 ---
 
 ## EP Rinoceronte

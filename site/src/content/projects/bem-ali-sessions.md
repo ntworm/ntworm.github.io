@@ -18,10 +18,10 @@ tags: ["music", "palmas", "tocantins", "music-video", "festival"]
 
 ## Bem Ali Sessions
 
-A cycle of five music videos from local Palmas bands, recorded and mixed as part of the Festival Bem Ali 2021. I worked as sound engineer and producer across the cycle — handling recording sessions, the post-production audio, and the live festival days that framed the project.
+A cycle of five music videos from local Palmas bands, recorded and mixed as part of the Festival Bem Ali 2021. I worked as sound engineer and producer across the cycle, on the recording sessions, the post-production audio and the live festival days.
 
-The format was deliberately compact: each band got a tight run of studio time, a single set of stems, and a finished video that could circulate in the local scene immediately after the festival. The goal was to make the bands' work visible at the speed the scene actually moves, not at the speed a label release would.
+The format was compact: each band got a tight run of studio time, a single set of stems, and a finished video that could circulate in the local scene immediately after the festival.
 
-This is part of the <a class="entity-link" href="/work/arvore-seca">Árvore Seca</a> era for me — the same two-year stretch that produced Som na Árvore, Seletiva Bem Ali, and the wider festival circuit in Palmas.
+The cycle is part of my <a class="entity-link" href="/work/arvore-seca">Árvore Seca</a> era, the same two-year stretch that produced Som na Árvore, Seletiva Bem Ali, and the wider festival circuit in Palmas.
 
-Watch the showcase episode — Wizened Tree (Worm Voodoo) — above. The other published parts of the cycle are <a class="entity-link" href="https://www.youtube.com/watch?v=qOQEiL8Nsgs" target="_blank" rel="noopener noreferrer">Raia</a> and <a class="entity-link" href="https://www.youtube.com/watch?v=dw6gSbuDIL4" target="_blank" rel="noopener noreferrer">Em Agosto Chove</a>.
+The video above is the Wizened Tree episode (Worm Voodoo). The other published parts of the cycle are <a class="entity-link" href="https://www.youtube.com/watch?v=qOQEiL8Nsgs" target="_blank" rel="noopener noreferrer">Raia</a> and <a class="entity-link" href="https://www.youtube.com/watch?v=dw6gSbuDIL4" target="_blank" rel="noopener noreferrer">Em Agosto Chove</a>.

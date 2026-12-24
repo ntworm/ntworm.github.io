@@ -25,7 +25,7 @@ An audiovisual performance system that turns the electromagnetic fields of every
 - **Sound and MIDI:** the same patch synthesizes the sound and sends MIDI notes to the instruments loaded in <a class="entity-link" href="https://www.ableton.com" target="_blank" rel="noopener noreferrer">Ableton Live</a>.
 - **Image:** the descriptors' data leaves Max through a WebSocket server and reaches a browser running <a class="entity-link" href="https://hydra.ojack.xyz" target="_blank" rel="noopener noreferrer">Hydra.js</a>, where it modulates visual parameters across several canvases and processing stages.
 
-The music is composed in real time from that capture. The frequencies and oscillations arriving from each source decide which instrument plays, whether it stays in a low or high register, how dense the notes are and which rhythms come out of it. Moving the coil between the objects on the table is what changes the piece, and the complex patch I developed for the performance handles all of that mapping.
+The music is composed in real time from that capture. The frequencies and oscillations arriving from each source decide which instrument plays, whether it stays in a low or high register, how dense the notes are and which rhythms come out of it. The piece changes as the coil moves between the objects on the table, and the patch I developed for the performance does all of that mapping.
 
 ## Field research
 
@@ -33,4 +33,4 @@ Before building the installation, I walked the streets with the coil and the rec
 
 ## Installation
 
-I presented the installation for a single day at Universidade Lusófona, in the Sonic Arts room, during my undergraduate studies. The room was dark and the objects identified in the field research — batteries, chargers, phones, lamps, power supplies — were laid out on a table, with the coil left free for the university audience to handle. Bringing the coil close to an object changes the captured signal, and the system turns that change into sound and projected visuals in real time. The projection faces the person holding the coil, so the result of each movement is immediate. People from the university could also test the coil on their own phones and on the room's lights.
+I presented the installation for a single day at Universidade Lusófona, in the Sonic Arts room, during my undergraduate studies. The room was dark and the objects identified in the field research (batteries, chargers, phones, lamps, power supplies) were laid out on a table, with the coil left free for the university audience to handle. Bringing the coil close to an object changes the captured signal, and the system turns that change into sound and projected visuals in real time. The projection faces the person holding the coil, so the result of each movement is immediate. People from the university could also test the coil on their own phones and on the room's lights.

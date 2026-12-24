@@ -7,12 +7,12 @@ production: "Em Agosto Chove / independente"
 
 ## Invasão do Pequi
 
-Videoclipe e faixa de álbum gravados em Palmas, em 2024. Meu papel foi duplo:
+Videoclipe e faixa de álbum gravados em Palmas, em 2024. Tive duas funções:
 
-- **Artista**, por meio da minha banda <a class="entity-link" href="/pt-br/work/em-agosto-chove">Em Agosto Chove</a> — a banda participou da faixa como intérprete.
-- **Engenheiro de mixagem** das faixas do álbum — cuidei da mix da versão do videoclipe e da sessão do álbum.
+- **Artista**, por meio da minha banda <a class="entity-link" href="/pt-br/work/em-agosto-chove">Em Agosto Chove</a>, que tocou na faixa.
+- **Engenheiro de mixagem** das faixas do álbum: mixei a versão do videoclipe e a sessão do álbum.
 
-Isso faz parte da leva de videoclipes que fiz em Palmas ao longo dos anos 2020, ao lado do ciclo Bem Ali Sessions e de outras gravações na Árvore Seca e no seu entorno. O formato é o mesmo: produção curta, entrega apertada, e a mix precisa funcionar tanto no alto-falante do celular quanto no som do festival.
+É um dos videoclipes que fiz em Palmas ao longo dos anos 2020, ao lado do ciclo Bem Ali Sessions e de outras gravações na Árvore Seca e no seu entorno. Como nas outras, a produção foi curta, o prazo era apertado, e a mix tinha que funcionar no alto-falante do celular e no som do festival.
 
 ## Links
 

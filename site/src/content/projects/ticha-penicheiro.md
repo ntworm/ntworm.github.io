@@ -17,8 +17,8 @@ tags: ["documentary", "lisbon", "sound-editor"]
 
 ## Feel the Magic – Ticha Penicheiro: Against All Odds
 
-Feature documentary directed by André Braz and produced by Trix for <a class="entity-link" href="https://www.betclicstudios.com/productions-en/ticha-penicheiro" target="_blank" rel="noopener noreferrer">Betclic Studios</a>. It is an intimate portrait of Portuguese basketball legend Ticha Penicheiro, tracing her journey from a small town in Portugal to global WNBA stardom through testimonies from players, coaches, family, and peers.
+Feature documentary directed by André Braz and produced by Trix for <a class="entity-link" href="https://www.betclicstudios.com/productions-en/ticha-penicheiro" target="_blank" rel="noopener noreferrer">Betclic Studios</a>. It follows the Portuguese basketball player Ticha Penicheiro from a small town in Portugal to the WNBA, with testimonies from players, coaches, family, and peers.
 
-I worked as Sound Editor, building the soundtrack through Foley, ambiences, and sound-effects editing.
+I worked as Sound Editor, on Foley, ambiences, and sound-effects editing.
 
-The film <a class="entity-link" href="https://betclicgroup.com/pt/imprensa/betclic-presente-documentario-ticha-penicheiro" target="_blank" rel="noopener noreferrer">premiered at Tribeca Festival Lisboa 2025</a>, presenting Ticha’s career as a story of resilience, barrier-breaking, and lasting influence on women’s basketball.
+The film <a class="entity-link" href="https://betclicgroup.com/pt/imprensa/betclic-presente-documentario-ticha-penicheiro" target="_blank" rel="noopener noreferrer">premiered at Tribeca Festival Lisboa 2025</a>.

@@ -15,7 +15,7 @@ links:
 
 Uma extensão para o <a class="entity-link" href="https://www.ableton.com" target="_blank" rel="noopener noreferrer">Ableton Live</a>, com código-fonte disponível, que transforma os locators do Arrangement no setlist do show. Ela lê os marcadores nomeados do projeto, monta um setlist ordenado e o publica na rede local em duas telas web: <code>/setlist</code> para o operador (próxima música, letra atual, andamento, click, trava do transporte) e <code>/performance</code> para o palco (os próximos versos em fonte grande e um QR code para os celulares na mesma rede). As letras vêm de arquivos <code>.lrc</code> sincronizados.
 
-Sem nuvem, sem conta, sem telemetria: tudo fica na rede local, então um show pode rodar no roteador da casa de show ou no hotspot de um celular.
+Tudo fica na rede local, sem conta e sem telemetria, então um show pode rodar no roteador da casa de show ou no hotspot de um celular.
 
 ## Dois computadores
 
@@ -28,5 +28,5 @@ O [aplicativo RC Setlist](/pt-br/work/rc-setlist-app) roda o show fora do host d
 ## Situação
 
 - **Versão**: 1.4, para Live 12.4.5+ Suite com Extensions
-- **Plataformas**: Windows validado; macOS experimental
+- **Plataformas**: Windows e macOS
 - **Licença**: código-fonte disponível, PolyForm Noncommercial 1.0.0

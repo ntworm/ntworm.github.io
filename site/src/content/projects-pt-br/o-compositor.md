@@ -3,8 +3,8 @@ role: "Direção de som"
 country: "Lisboa, Portugal"
 type: "Curta de graduação"
 awards:
-  - "Vencedor do MOTELX 2025 — Melhor Curta de Terror Portuguesa"
-  - "Indicado ao Prémio Curtas 2026 — Melhor Banda Sonora"
+  - "Vencedor do MOTELX 2025: Melhor Curta de Terror Portuguesa"
+  - "Indicado ao Prémio Curtas 2026: Melhor Banda Sonora"
 links:
   - url: "https://youtu.be/GIV_J90VLTA"
     label: "Filme completo"

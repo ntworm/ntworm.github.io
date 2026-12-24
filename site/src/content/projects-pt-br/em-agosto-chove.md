@@ -5,13 +5,13 @@ type: "Banda"
 production: "Projeto pessoal"
 links:
   - url: "https://open.spotify.com/artist/4ieW4tHd7bOaP3jy06Widw"
-    label: "Spotify — perfil da banda"
+    label: "Spotify: perfil da banda"
   - url: "https://open.spotify.com/intl-de/album/3CSR6mNFlyTCbN3WFBG9Wt"
-    label: "Spotify — Ritus Movedissus (álbum, 2021)"
+    label: "Spotify: Ritus Movedissus (álbum, 2021)"
   - url: "https://emagostochove.bandcamp.com/"
-    label: "Bandcamp — Ritus Movedissus (álbum, 2021)"
+    label: "Bandcamp: Ritus Movedissus (álbum, 2021)"
   - url: "https://www.youtube.com/watch?v=vL5GPWQgPMo"
-    label: "YouTube — Ritus Movedissus (álbum completo)"
+    label: "YouTube: Ritus Movedissus (álbum completo)"
 ---
 
 ## Em Agosto Chove
@@ -22,11 +22,11 @@ O álbum *Ritus Movedissus* saiu em agosto de 2021. Os três singles avulsos sã
 
 ## Catálogo
 
-- **Ritus Movedissus** (álbum, 2021) — 7 faixas: Prelúdio, Maldição Sertaneja, Osíris, Soro, Australopteras, Eis a Sutura, ...
+- **Ritus Movedissus** (álbum, 2021), 7 faixas: Prelúdio, Maldição Sertaneja, Osíris, Soro, Australopteras, Eis a Sutura, ...
 - **Dimetil** (single, 2021)
 - **Canto de Bata** (single, 2021)
 - **Que Tudo Destrói** (single, 2021)
-- **Australopteras – Live** (registro ao vivo, 2021) — gravado para o ciclo <a class="entity-link" href="/pt-br/work/bem-ali-sessions">Bem Ali Sessions</a>
+- **Australopteras – Live** (registro ao vivo, 2021), gravado para o ciclo <a class="entity-link" href="/pt-br/work/bem-ali-sessions">Bem Ali Sessions</a>
 
 ## Imprensa
 

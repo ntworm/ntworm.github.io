@@ -10,7 +10,7 @@ tags: ["music", "palmas", "tocantins", "producer", "festival"]
 
 ## Árvore Seca
 
-Two and a half years at Produtora Árvore Seca, 2019–2021 — the period that defined how I work as a sound engineer and producer in the Palmas scene. I came in as studio + live sound engineer and ended up co-founding a festival, running editais, and engineering a stack of records and music videos for local artists.
+Two and a half years at Produtora Árvore Seca, 2019–2021. That period defined how I work as a sound engineer and producer in the Palmas scene. I came in as studio and live sound engineer and ended up co-founding a festival, running editais, and engineering a stack of records and music videos for local artists.
 
 The work split across three fronts:
 
@@ -18,7 +18,7 @@ The work split across three fronts:
 - **Live**: FOH and monitor engineering for the festival and venue circuit in Palmas. Long days in the Tocantins heat, often with hand-built stages.
 - **Production**: co-creating the Festival Som na Árvore 2019, producing Seletiva Bem Ali, Verão Brabo, Wingfuzz Festival, and Som do Formigueiro, and capturing editais to fund all of it.
 
-This is also when I became one of the engineers behind a lot of the Palmas scene that is now out in the world — most of the work I did there has local credits, not national ones, which is part of why it matters: it's the scene that raised me as a professional, and it stays close.
+In those years I also became one of the engineers behind a lot of the Palmas scene that is now out in the world. Most of the work I did there has local credits.
 
 ## Selected credits from this era
 
@@ -31,7 +31,7 @@ This is also when I became one of the engineers behind a lot of the Palmas scene
 - **Luzo Cairo canta Trabalhos Carnívoros (palmascurteemcasa 2021)**: sound engineer
 - **Vivos em Sucupira Ghotam City (Magoo, 2021)**: DVD sound engineer
 
-Pre-Árvore Seca work in the Palmas scene is documented separately — see <a class="entity-link" href="/work/em-agosto-chove">Em Agosto Chove</a> (2015–2021) for what came before and ran alongside this era.
+Pre-Árvore Seca work in the Palmas scene has its own page: see <a class="entity-link" href="/work/em-agosto-chove">Em Agosto Chove</a> (2015–2021) for what came before and ran alongside this era.
 
 ## Press
 
@@ -45,5 +45,5 @@ Pre-Árvore Seca work in the Palmas scene is documented separately — see <a cl
 
 ## Institutional
 
-- [CNPJ 32.270.892/0001-37: Produtora Árvore Seca LTDA — ME (Palmas/TO)](https://empresas.serasaexperian.com.br/consulta-gratis/PRODUTORA-ARVORE-SECA-LTDA-ME-32270892000137)
+- [CNPJ 32.270.892/0001-37: Produtora Árvore Seca LTDA ME (Palmas/TO)](https://empresas.serasaexperian.com.br/consulta-gratis/PRODUTORA-ARVORE-SECA-LTDA-ME-32270892000137)
 - [Árvore Seca Produções: Facebook](https://www.facebook.com/arvoresecaproducoes/)

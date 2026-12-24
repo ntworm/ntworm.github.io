@@ -26,4 +26,4 @@ Compus cinco das cenas da caminhada, creditadas no ECHOES como Gabriel Worm Masc
 - <a class="entity-link" href="https://explore.echoes.xyz/echoes/CVtPlvfjcAytZIFd" target="_blank" rel="noopener noreferrer"><em>Cena 4 – Saxofonista</em></a>
 - <a class="entity-link" href="https://explore.echoes.xyz/echoes/ndPyoPnmiL1G1Ydu" target="_blank" rel="noopener noreferrer"><em>Cena 5 – Centro Comercial</em></a>
 
-As cinco cenas partem de uma mesma premissa. A história da cidade mora na sua arquitetura, nos prédios e espaços públicos que abrigaram, ao longo de gerações, famílias vindas de todos os cantos do mundo. Um edifício hoje vazio já foi uma paisagem sonora cheia de vida, e cada cena deixa a escuta conduzir a imaginação de quem ouve até aquilo que um dia viveu ali.
+As cinco cenas partem da mesma ideia: a história da cidade está na arquitetura, nos prédios e espaços públicos onde viveram, por gerações, famílias do mundo todo. Cada cena usa o som para quem ouve imaginar a vida que havia num prédio hoje vazio.

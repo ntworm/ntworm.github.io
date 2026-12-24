@@ -13,9 +13,9 @@ Uma ferramenta que alinha a fase de clips gravados por mais de um microfone ao m
 
 ## Por que construí
 
-Em todo filme e série em que trabalhei, o diálogo chega em pelo menos dois microfones: o boom sobre o ator e a lapela no peito. Os dois nunca estão à mesma distância, e essa distância muda de um plano para o outro. Tocados juntos sem cuidado, eles se anulam em alguns pontos, e a voz fica fina e oca. A correção é deslizar cada clip alguns samples, no ouvido e no olho, um clip de cada vez. Isso come horas de uma edição, e o Live não tinha ferramenta para isso.
+Em todo filme e série em que trabalhei, o diálogo chega em pelo menos dois microfones: o boom sobre o ator e a lapela no peito. Os dois nunca estão à mesma distância, e essa distância muda de um plano para o outro. Tocados juntos sem cuidado, eles se anulam em alguns pontos, e a voz fica fina e oca. A correção é deslizar cada clip alguns samples, no ouvido e no olho, um clip de cada vez. Isso leva horas de uma edição, e o Live não tinha ferramenta para isso.
 
-A PhaseSlip faz a medição e deixa a decisão para o ouvido. Ela compara cada clip com uma referência, acha o deslocamento e desliza só aquele clip; quando a distância muda no meio da tomada, corta o clip onde muda. Os arquivos de áudio originais nunca são tocados, e tudo roda no computador, sem conta e sem nuvem.
+A PhaseSlip faz a medição, e você decide no ouvido. Ela compara cada clip com uma referência, acha o deslocamento e desliza só aquele clip; quando a distância muda no meio da tomada, corta o clip onde muda. Os arquivos de áudio originais nunca são tocados, e tudo roda no computador, sem conta e sem nuvem.
 
 ## Como funciona
 
@@ -29,4 +29,4 @@ O motor de medição também foi escrito em C++, para o plugin. Nos 1.200 pares 
 
 ## Licença
 
-Uma compra só vale para todas as versões: a extensão do Live, o Add On do LUNA e o aplicativo standalone. Cada uma tem o seu teste grátis, um por computador. O áudio nunca sai do computador, e a única conexão é a verificação da licença. As versões para Mac foram testadas no macOS, mas ainda não dentro do Live ou do LUNA num Mac.
+Uma compra só vale para todas as versões: a extensão do Live, o Add On do LUNA e o aplicativo standalone. Cada uma tem o seu teste grátis, um por computador. O áudio nunca sai do computador, e a única conexão é a verificação da licença.

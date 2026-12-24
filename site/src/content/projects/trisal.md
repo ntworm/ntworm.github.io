@@ -13,7 +13,7 @@ tags: ["tv", "sound-direction", "palmas", "tocantins", "local"]
 
 ## Trisal
 
-A Tocantins-made comedy series produced by Artpalco Produções with Grupo Tukan, through public cultural funding calls. The series uses light, humorous storytelling to address diversity, contemporary relationships, and different ways of loving, while strengthening the independent audiovisual sector in Araguaína. It is aimed at audiences from 16 up and carries descriptive subtitles for accessibility.
+A Tocantins-made comedy series produced by Artpalco Produções with Grupo Tukan, through public cultural funding calls. With light humour, it talks about diversity, contemporary relationships and different ways of loving. It is aimed at audiences from 16 up and carries descriptive subtitles for accessibility.
 
 Episode 2, **“Isso de novo não tem nada!”**, was written and directed by Piettro Lamonier and Fausto Lena. Rodrigo, Marta, and Fábio travel to Marta's grandmother's farm, and a family visit turns into a comedy of jealousy, insecurity, and unexpected revelations. It <a class="entity-link" href="https://conexaoto.com.br/2026/06/10/novo-episodio-da-serie-tocantinense-trisal-estreia-no-cinesesc-de-araguaina" target="_blank" rel="noopener noreferrer">premiered at CineSesc Araguaína on 10 June 2026</a>, had a second screening at CineTeatro Artpalco, and was then released on digital platforms.
 
@@ -21,9 +21,7 @@ Episode 2, **“Isso de novo não tem nada!”**, was written and directed by Pi
 
 I directed the sound of episode 2, with two assistants on the team, recorded it on set, and did the episode's post-production through to the final mix.
 
-In a comedy, the timing of a joke depends on a line arriving clean from the set and staying intact through the edit and the mix.
-
-This is a production made entirely in Tocantins with local artists and technicians. It matters to me that the work I do in Palmas stays here, in the same region that raised me and whose audiovisual scene I returned to help strengthen.
+The whole production was made in Tocantins, with local artists and technicians.
 
 ## Credits (selected)
 

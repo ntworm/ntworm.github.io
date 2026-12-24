@@ -16,7 +16,7 @@ A converter for post-production sound sessions. It opens AAF sessions from DaVin
 
 I have spent years in film and series sound: editing the ambience beds of a TV series in Lisbon, directing sound on short films, finishing features here in Tocantins. Ableton Live is where I compose, design sounds, and think about a scene. The picture, though, always arrives as an AAF made for Pro Tools. On every job I had the same choice: rebuild the editor's session by hand in Live, clip by clip, or leave Live out of the film altogether.
 
-With AAFton, the editor's session opens in Live the way it was cut, with stereo pairs joined, fades in place, the media found, and the reference video lined up with the session's timecode. When the work is done, the set goes back to the mix room as an AAF that nobody has to repair. Production sound from the field recorder comes in too, organised by shooting day.
+With AAFton, the editor's session opens in Live the way it was cut, with stereo pairs joined, fades in place, the media found, and the reference video lined up with the session's timecode. When the work is done, the set goes back to the mix room as an AAF. Production sound from the field recorder comes in too, organised by shooting day.
 
 ## What it does
 
@@ -27,9 +27,9 @@ With AAFton, the editor's session opens in Live the way it was cut, with stereo 
 - **Reconform**: carries a Live set over to a new cut of the picture
 - **Verify**: compares the start and end of every audio clip in the source and in the Live set, and writes a report
 
-## Made to be trusted
+## How it is checked
 
-A converter that moves a session by a few samples is worse than none: the dialogue slips off the lips and nobody notices until the mix. So AAFton checks its own work with Verify, and when something in the session cannot be carried over exactly, it stops and says what, instead of handing over a set that looks right and is not.
+If a session moves by a few samples in the conversion, the dialogue loses sync and that may only show up in the mix. AAFton checks its own work with Verify, and when something in the session cannot be carried over exactly, it stops and says what.
 
 Four real Pro Tools sessions and one Premiere Pro session went to Live and back, checked file by file: every compared clip landed at zero samples of deviation. 29.97 drop-frame is counted exactly, without the 3.6 seconds per hour that a common shortcut drifts.
 

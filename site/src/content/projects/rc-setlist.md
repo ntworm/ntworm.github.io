@@ -17,7 +17,7 @@ tags: ["code", "ableton", "tool", "setlist"]
 
 A source-available extension for <a class="entity-link" href="https://www.ableton.com" target="_blank" rel="noopener noreferrer">Ableton Live</a> that turns the Arrangement's locators into a live show setlist. It reads the project's named cue points, builds an ordered setlist, and serves it on the local network as two web views: <code>/setlist</code> for the operator (next song, current lyrics, tempo, click, transport lock) and <code>/performance</code> for the stage (the next lines in large type and a QR code for phones on the same network). Lyrics come from synchronized <code>.lrc</code> files.
 
-No cloud, no account, no telemetry: everything stays on the local network, so a show can run on a venue router or on a phone hotspot.
+Everything stays on the local network, with no account and no telemetry, so a show can run on a venue router or on a phone hotspot.
 
 ## Two computers
 
@@ -30,5 +30,5 @@ The [RC Setlist app](/work/rc-setlist-app) runs the show outside Live's extensio
 ## Status
 
 - **Version**: 1.4, for Live 12.4.5+ Suite with Extensions
-- **Platforms**: Windows validated; macOS experimental
+- **Platforms**: Windows and macOS
 - **Licence**: source-available, PolyForm Noncommercial 1.0.0

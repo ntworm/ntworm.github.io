@@ -12,7 +12,7 @@ tags: ["film", "sound-post-production", "dialogue-editing", "mixing", "post-prod
 
 A Tocantins feature documentary directed and edited by <a class="entity-link" href="https://www.instagram.com/heliobritofilmes/" target="_blank" rel="noopener noreferrer">Hélio Brito</a>, a filmmaker from Palmas. The project, also known as *Águas Passadas – O Rio Como Testemunha*, was <a class="entity-link" href="https://conexaoto.com.br/2024/01/29/documentario-de-helio-brito-abordara-disputas-ocorridas-no-maranhao-e-extremo-norte-de-goias" target="_blank" rel="noopener noreferrer">selected in Ancine's Novos Realizadores call</a> and takes the river as a witness to the history of Boa Vista do Tocantins, today Tocantinópolis, and of the disputes that marked the region at the end of the nineteenth century.
 
-The film weaves the testimonies of local teachers, narration, and views of the landscape and the river. Field research for the project covered Tocantinópolis, Porto Nacional, Goiânia, and Goiás Velho; production sound was recorded by Yuri Vilar (Puro Osso).
+The film brings together testimonies of local teachers, narration, and views of the landscape and the river. Field research for the project covered Tocantinópolis, Porto Nacional, Goiânia, and Goiás Velho; production sound was recorded by Yuri Vilar (Puro Osso).
 
 ## Sound post-production
 

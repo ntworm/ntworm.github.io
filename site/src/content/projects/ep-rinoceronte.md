@@ -3,16 +3,16 @@ title: "EP Rinoceronte"
 year: 2025
 role: "Producer, co-writer, mix & master, live video director"
 country: "Palmas, Tocantins, Brazil"
-type: "EP — 6 tracks"
+type: "EP, 6 tracks"
 artist: "Luzo Cairo"
 funding: "Política Nacional Aldir Blanc / PAAR 2024"
 production: "Política Nacional Aldir Blanc / PAAR 2024"
 youtubeId: "_U5ojnvYNVk"
 links:
   - url: "https://luzocairo.bandcamp.com/album/rinoceronte"
-    label: "Bandcamp — Rinoceronte"
+    label: "Bandcamp: Rinoceronte"
   - url: "https://www.youtube.com/watch?v=_U5ojnvYNVk"
-    label: "YouTube — Rinoceronte (live)"
+    label: "YouTube: Rinoceronte (live)"
 tags: ["music", "production", "mix-master", "palmas", "tocantins", "ep"]
 ---
 

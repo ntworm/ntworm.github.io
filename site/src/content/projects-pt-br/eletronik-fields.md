@@ -16,7 +16,7 @@ Sistema audiovisual de performance que transforma os campos eletromagnéticos de
 - **Som e MIDI:** o mesmo patch sintetiza o som e envia notas MIDI para os instrumentos carregados no <a class="entity-link" href="https://www.ableton.com" target="_blank" rel="noopener noreferrer">Ableton Live</a>.
 - **Imagem:** os dados dos descritores saem do Max por um servidor WebSocket e chegam a um navegador rodando <a class="entity-link" href="https://hydra.ojack.xyz" target="_blank" rel="noopener noreferrer">Hydra.js</a>, onde modulam parâmetros visuais em vários canvases e etapas de processamento.
 
-A música é composta em tempo real a partir dessa captação. As frequências e oscilações que chegam de cada fonte decidem qual instrumento toca, se ele fica num registro grave ou agudo, qual é a densidade das notas e quais ritmos resultam disso. É mover a bobina entre os objetos da mesa que faz a peça mudar, e o patch complexo que desenvolvi para a performance cuida de todo esse mapeamento.
+A música é composta em tempo real a partir dessa captação. As frequências e oscilações que chegam de cada fonte decidem qual instrumento toca, se ele fica num registro grave ou agudo, qual é a densidade das notas e quais ritmos resultam disso. A peça muda conforme a bobina passa pelos objetos da mesa, e o patch que desenvolvi para a performance faz todo esse mapeamento.
 
 ## Pesquisa de campo
 
@@ -24,4 +24,4 @@ Antes de montar a instalação, percorri as ruas com a bobina e o gravador, capt
 
 ## Instalação
 
-Apresentei a instalação durante um único dia na Universidade Lusófona, na sala de Artes Sónicas, durante a graduação. A sala ficou escura e os objetos identificados na pesquisa de campo — baterias, carregadores, celulares, lâmpadas, nobreaks — ficaram dispostos sobre uma mesa, com a bobina livre para a comunidade universitária usar. Ao aproximar a bobina de um objeto, o sinal captado muda, e o sistema converte essa variação em som e em visuais projetados em tempo real. A projeção fica de frente para quem está com a bobina, então o resultado de cada movimento é imediato. Quem estudava na universidade também podia testar a bobina nos próprios celulares e nas luzes da sala.
+Apresentei a instalação durante um único dia na Universidade Lusófona, na sala de Artes Sónicas, durante a graduação. A sala ficou escura e os objetos identificados na pesquisa de campo (baterias, carregadores, celulares, lâmpadas, nobreaks) ficaram dispostos sobre uma mesa, com a bobina livre para a comunidade universitária usar. Ao aproximar a bobina de um objeto, o sinal captado muda, e o sistema converte essa variação em som e em visuais projetados em tempo real. A projeção fica de frente para quem está com a bobina, então o resultado de cada movimento é imediato. Quem estudava na universidade também podia testar a bobina nos próprios celulares e nas luzes da sala.

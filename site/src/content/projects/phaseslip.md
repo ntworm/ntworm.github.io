@@ -13,13 +13,13 @@ tags: ["code", "ableton", "tool", "post-production", "phase"]
 
 ## PhaseSlip
 
-A tool that lines up the phase of clips recorded by more than one microphone at once, such as the boom and the lavalier on the same line of dialogue, so the voice stays full when both play together. It works on the clips themselves, inside the session. It comes as an extension for <a class="entity-link" href="https://www.ableton.com" target="_blank" rel="noopener noreferrer">Ableton Live</a> 12 as an Add On for LUNA and as a standalone app, which reads an AAF from any program. A plugin for hosts with ARA 2 is in development.
+A tool that lines up the phase of clips recorded by more than one microphone at once, such as the boom and the lavalier on the same line of dialogue, so the voice stays full when both play together. It works on the clips themselves, inside the session. It comes as an extension for <a class="entity-link" href="https://www.ableton.com" target="_blank" rel="noopener noreferrer">Ableton Live</a> 12, as an Add On for LUNA and as a standalone app, which reads an AAF from any program. A plugin for hosts with ARA 2 is in development.
 
 ## Why I built it
 
-On every film and series I have worked on, dialogue arrives on at least two microphones: the boom above the actor and the lav on their chest. The two are never at the same distance, and that distance changes from one shot to the next. Played together without care, they cancel each other in places, and the voice turns thin and hollow. The fix is to slide each clip by a handful of samples, by ear and by eye, one clip at a time. It eats hours of an edit, and Live had no tool for it.
+On every film and series I have worked on, dialogue arrives on at least two microphones: the boom above the actor and the lav on their chest. The two are never at the same distance, and that distance changes from one shot to the next. Played together without care, they cancel each other in places, and the voice turns thin and hollow. The fix is to slide each clip by a handful of samples, by ear and by eye, one clip at a time. It takes hours of an edit, and Live had no tool for it.
 
-PhaseSlip does the measuring and leaves the decision to the ear. It compares every clip against a reference, finds the offset, and slides that clip alone; when the distance changes in the middle of a take, it splits the clip where it changes. The original audio files are never touched, and everything runs on the computer, with no account and no cloud.
+PhaseSlip does the measuring, and you decide by ear. It compares every clip against a reference, finds the offset, and slides that clip alone; when the distance changes in the middle of a take, it splits the clip where it changes. The original audio files are never touched, and everything runs on the computer, with no account and no cloud.
 
 ## How it works
 
@@ -33,4 +33,4 @@ The measuring engine is also written in C++, for the plugin. On the 1,200 record
 
 ## Licence
 
-One purchase covers every version: the Live extension, the LUNA Add On and the standalone app. Each one has its own free trial, one per computer. The audio never leaves the computer, and the only connection is the licence check. The Mac builds are tested on macOS, but not yet inside Live or LUNA on a Mac.
+One purchase covers every version: the Live extension, the LUNA Add On and the standalone app. Each one has its own free trial, one per computer. The audio never leaves the computer, and the only connection is the licence check.

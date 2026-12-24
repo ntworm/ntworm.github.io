@@ -29,4 +29,4 @@ I composed five of the walk's scenes, credited on ECHOES as Gabriel Worm Mascare
 - <a class="entity-link" href="https://explore.echoes.xyz/echoes/CVtPlvfjcAytZIFd" target="_blank" rel="noopener noreferrer"><em>Cena 4 – Saxofonista</em></a> (saxophonist)
 - <a class="entity-link" href="https://explore.echoes.xyz/echoes/ndPyoPnmiL1G1Ydu" target="_blank" rel="noopener noreferrer"><em>Cena 5 – Centro Comercial</em></a> (shopping centre)
 
-The five scenes share one premise. The city's history sits in its architecture, in the buildings and public spaces that housed families from every corner of the world across generations. A building that stands empty today was once a soundscape full of life, and each scene lets the listener's hearing guide their imagination toward what once lived there.
+The five scenes start from the same idea: the history of the city is in its architecture, in the buildings and public spaces where families from all over the world lived for generations. Each scene uses sound to let the listener imagine the life in a building that is empty today.

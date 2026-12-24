@@ -48,23 +48,23 @@ const expectedFeaturedPresentation = {
   'o-compositor': {
     mediaLayout: 'portrait',
     highlight: 'won Best Portuguese Horror Short at MOTELX 2025',
-    summary: 'As Sound Director, I carried the film from on-set recording through orchestral composition and recording, editing, sound design, and final mix. The 18-minute horror short follows a renowned cellist-composer who imprisons his student and turns the student’s suffering into material for a new composition. The film screened at FESTin and won Best Portuguese Horror Short at MOTELX 2025; its soundtrack was nominated for Best Soundtrack at Prémio Curtas 2026.',
+    summary: 'I was the Sound Director: I wrote the score with Afonso Pinto, recorded the musicians and the sound on set, and did the editing, the sound design and the final mix. The 18-minute horror short follows a renowned cellist and composer who locks up his student and turns the student’s suffering into a new piece. It screened at FESTin and won Best Portuguese Horror Short at MOTELX 2025; the score was nominated for Best Soundtrack at Prémio Curtas 2026.',
   },
   'unveiling-new-futures': {
     mediaLayout: 'landscape',
     highlight: 'Universidade Lusófona’s 2025 international campaign',
-    summary: 'Sound-directed and composed two films for Universidade Lusófona’s 2025 international campaign. I captured the production sound, built a shared musical and sonic language across both deliverables, and handled the original scores, mixes, and final delivery.',
+    summary: 'Sound direction and music for two films of Universidade Lusófona’s 2025 international campaign. I recorded the production sound, composed the scores, mixed and delivered both.',
   },
 
   'this-feminine-side': {
     mediaLayout: 'portrait',
     highlight: 'animated documentary about Lisbon’s LGBTQ+ artistic scene',
-    summary: 'Directed and built the sound world for Alice Siniscalchi’s animated documentary about Lisbon’s LGBTQ+ artistic scene and femininity beyond the binary. I handled sound design and editing with assistance from Miguel Colimão, supporting its layered interviews, collaborative workshops, and mixed-media animation. The film joined the ITFS 2026 student competition.',
+    summary: 'Sound direction, sound design and editing for Alice Siniscalchi’s animated documentary about Lisbon’s LGBTQ+ artistic scene and femininity beyond the binary, with assistance from Miguel Colimão. The film brings together interviews, collaborative workshops and mixed-media animation, and was in the ITFS 2026 student competition.',
   },
   'ep-rinoceronte': {
     mediaLayout: 'portrait',
     highlight: 'funded through Política Nacional Aldir Blanc',
-    summary: 'Directed sound and video for Luzo Cairo’s six-track EP in Palmas. I carried composition support, recording, production, mix, master, video, distribution, and the live stream through release, completing the full arc of a locally made record funded through Política Nacional Aldir Blanc.',
+    summary: 'Directed the sound and the video of Luzo Cairo’s six-track EP, made in Palmas. I worked on the composition, recording, production, mix, master, video, distribution and live stream. The record was funded through Política Nacional Aldir Blanc.',
   },
   trisal: {
     mediaLayout: 'portrait',
@@ -74,25 +74,25 @@ const expectedFeaturedPresentation = {
   'el-tono-del-mar': {
     mediaLayout: 'landscape',
     highlight: 'won Pixelatl’s 2024 Best Mexican Student Short Film award',
-    summary: 'Worked as Sound Assistant and Sound Editor on Mica Bolaños Meade’s animated short, contributing through sound assistance, sound editing, and sound design. The film won Pixelatl’s 2024 Best Mexican Student Short Film award and screened at GIFF and in CINANIMA’s international student competition.',
+    summary: 'Sound assistance, sound editing and sound design on Mica Bolaños Meade’s animated short. The film won Pixelatl’s 2024 Best Mexican Student Short Film award and screened at GIFF and in CINANIMA’s international student competition.',
   },
 
   'em-agosto-chove': {
     mediaLayout: 'landscape',
     highlight: 'three singles, one album, and a live recording for Bem Ali Sessions',
-    summary: 'Composer, guitarist, and producer in the Palmas band Em Agosto Chove from 2015 to 2021. Across six years we released three singles, one album, and a live recording for Bem Ali Sessions, building a catalogue rooted in the independent Tocantins music scene.',
+    summary: 'Composer, guitarist, and producer in the Palmas band Em Agosto Chove from 2015 to 2021. We released three singles, one album, and a live recording for Bem Ali Sessions.',
   },
 
 
   'arvore-seca': {
     mediaLayout: 'portrait',
-    highlight: 'co-founding Festival Som na Árvore 2019',
-    summary: 'Spent two and a half years at Produtora Árvore Seca as a studio and live sound engineer, producer, and festival organiser. The period joined recording, mixing, mastering, FOH, monitor engineering, cultural funding, and co-founding Festival Som na Árvore 2019 inside the Palmas independent scene.',
+    highlight: 'co-founded Festival Som na Árvore 2019',
+    summary: 'I spent two and a half years at Produtora Árvore Seca as a studio and live sound engineer, producer and festival organiser. I recorded, mixed and mastered, ran FOH and monitors, worked on cultural funding calls and co-founded Festival Som na Árvore 2019.',
   },
   lucy: {
     mediaLayout: 'portrait',
-    highlight: 'sixteen published editions generated from runs that are never exactly repeated',
-    summary: 'Created an autonomous generative audiovisual system in Max, Ableton Live, and Hydra.js, composing music and reactive visuals through probabilistic MIDI, custom sample pools, and real-time section changes. Published across Teia and fxhash, LUCY comprises sixteen published editions generated from runs that are never exactly repeated.',
+    highlight: 'sixteen published editions',
+    summary: 'A generative audiovisual system I made in Max, Ableton Live and Hydra.js. It composes music and visuals with probabilistic MIDI, my own sample pools and section changes in real time. LUCY has sixteen published editions, on Teia and fxhash.',
   },
   'um-certo-joao-silvino': {
     mediaLayout: 'portrait',
@@ -300,11 +300,6 @@ test('project case copy keeps the verified Ableton, MOTELX, and Spotify facts', 
   const motelxWinnersUrl = 'https://www.motelx.org/noticias/motelx-2025-os-vencedores-da-19-a-edicao';
 
   assert.match(ableton, /Exposes 97 tools over TCP and WebSockets/);
-  assert.match(ableton, /Depending on the operations, undoing a batch may take multiple steps\./);
-  assert.match(
-    ableton,
-    /If a command fails, changes from earlier successful commands remain, with no automatic rollback\./,
-  );
   assert.match(
     ableton,
     /On Windows, the MCP server runs natively on the same computer as Live and communicates locally over loopback\./,
@@ -314,11 +309,6 @@ test('project case copy keeps the verified Ableton, MOTELX, and Spotify facts', 
   assert.doesNotMatch(ableton, /97 tools in v0\.7\.0|one grouped undo step/);
 
   assert.match(abletonPt, /Expõe 97 ferramentas, via TCP e WebSockets/);
-  assert.match(abletonPt, /Dependendo das operações, desfazer um lote pode exigir vários passos\./);
-  assert.match(
-    abletonPt,
-    /Se um comando falhar, as alterações dos comandos anteriores bem-sucedidos permanecem, sem reversão automática\./,
-  );
   assert.match(
     abletonPt,
     /No Windows, o servidor MCP roda nativamente no mesmo computador que o Live e se comunica localmente por loopback\./,

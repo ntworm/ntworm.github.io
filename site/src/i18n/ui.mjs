@@ -9,7 +9,7 @@ export const UI = Object.freeze({
     'layout.skip': 'Skip to content',
     'layout.description': 'Sound direction, music production, and creative tooling for cinema, performance, and live instruments.',
 
-    'nav.home': 'GW Gabriel Worm — Home',
+    'nav.home': 'GW Gabriel Worm, home',
     'nav.primary': 'Primary',
     'nav.about': 'About',
     'nav.projects': 'Projects',
@@ -62,7 +62,7 @@ export const UI = Object.freeze({
     'layout.skip': 'Pular para o conteúdo',
     'layout.description': 'Direção de som, produção musical e ferramentas criativas para cinema, performance e instrumentos ao vivo.',
 
-    'nav.home': 'GW Gabriel Worm — Início',
+    'nav.home': 'GW Gabriel Worm, início',
     'nav.primary': 'Principal',
     'nav.about': 'Sobre',
     'nav.projects': 'Projetos',

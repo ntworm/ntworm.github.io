@@ -12,7 +12,7 @@ tags: ["film", "horror", "lisbon", "composer", "mix"]
 
 A 2024 horror short. I wrote the original score and did the final mix, working to the edited picture.
 
-The music stays behind the picture for most of the film and comes forward in a few moments. The companion piece in the same period is <a class="entity-link" href="/work/unconscious-vision">Unconscious Vision</a> — same genre, same year, but the credit there was sound design and mix rather than original score.
+The music stays behind the picture for most of the film and comes forward in a few moments. I also worked on <a class="entity-link" href="/work/unconscious-vision">Unconscious Vision</a>, another horror short from the same year, as sound designer and mixer.
 
 ## Links
 
