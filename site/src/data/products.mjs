@@ -50,12 +50,11 @@ export const PRODUCTS = Object.freeze([
     note: { en: 'Tested on Windows. The Mac version has not been tested inside Live or LUNA yet.', pt: 'Testado no Windows. A versão para Mac ainda não foi testada dentro do Live ou do LUNA.' },
     page: { en: 'https://ntworm.github.io/phaseslip-desktop/', pt: 'https://ntworm.github.io/phaseslip-desktop/pt-BR/' },
     price: 19.9,
-    // One purchase, one key: it covers every platform listed below. The store
-    // link is the product page until the single listing is live.
-    onePurchase: { buy: { en: 'https://ntworm.github.io/phaseslip-desktop/', pt: 'https://ntworm.github.io/phaseslip-desktop/pt-BR/' } },
+    // One purchase, one key: it covers every platform listed below.
+    onePurchase: { buy: `${GUMROAD}phaseslip-live` },
     editions: [
-      { name: both('Ableton Live'), system: both('Live 12 Suite Beta'), version: '1.0.2', available: true, trialDays: 10, buy: `${GUMROAD}phaseslip-live`, trial: `${GUMROAD}phaseslip-live-trial` },
-      { name: both('LUNA'), system: { en: 'LUNA 3.1.1 or newer', pt: 'LUNA 3.1.1 ou mais novo' }, version: '1.0.2', available: true, trialDays: 20, buy: `${GUMROAD}phaseslip-luna`, trial: `${GUMROAD}phaseslip-luna-trial` },
+      { name: both('Ableton Live'), system: both('Live 12 Suite Beta'), version: '1.0.4', available: true, trialDays: 10, buy: `${GUMROAD}phaseslip-live`, trial: `${GUMROAD}phaseslip-live-trial` },
+      { name: both('LUNA'), system: { en: 'LUNA 3.1.1 or newer', pt: 'LUNA 3.1.1 ou mais novo' }, version: '1.0.4', available: true, trialDays: 20, buy: `${GUMROAD}phaseslip-luna`, trial: `${GUMROAD}phaseslip-luna-trial` },
       { name: both('Standalone'), system: { en: 'AAF from any program', pt: 'AAF de qualquer programa' }, version: '1.0.4', available: true, trialDays: 10, buy: `${GUMROAD}phaseslip-standalone`, trial: `${GUMROAD}phaseslip-standalone-trial` },
     ],
   },
