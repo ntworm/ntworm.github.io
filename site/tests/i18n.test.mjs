@@ -203,7 +203,7 @@ test('the Portuguese homepage mirrors the English chapters, tiers and headings',
   assert.match(html, /<title>Som, Música e Sistemas Criativos &mdash; Gabriel Worm/);
   assert.deepEqual(chapters, ['about', 'projects', 'work', 'code', 'archive', 'contact']);
   assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
-  assert.match(html, /class="reveal-seg reveal-amber"[^>]*>escuta,<\/span>/);
+  assert.match(html, /class="reveal-seg reveal-amber"[^>]*>de som,<\/span>/);
   assert.match(html, /<h2 id="selected-work-title"[^>]*>Som para cinema, música e palco\.<\/h2>/);
   for (const tier of ['featured', 'more']) {
     assert.deepEqual(tierIds(html, tier), tierIds(english, tier), `${tier} tier matches English`);

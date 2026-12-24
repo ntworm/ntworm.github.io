@@ -850,9 +850,8 @@ test('each homepage chapter keeps its own hero copy and reveal language', () => 
   assert.match(work, /and moving image\./);
 
   assert.match(about, /<h1[^>]*data-reveal="focus"/);
-  assert.match(about, /A practice shaped by/);
-  assert.match(about, /listening/);
-  assert.match(about, /systems, and collaboration\./);
+  assert.match(about, /Sound direction, music production, and software/);
+  assert.match(about, /and software\./);
 
   assert.match(code, /<h2[^>]*data-reveal="typewriter"/);
   assert.match(code, /Tools/);

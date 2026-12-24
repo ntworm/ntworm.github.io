@@ -202,7 +202,7 @@ test('About headline and portrait choreography are progressive and motion-safe',
   const source = readFileSync(aboutChapterPath, 'utf8');
 
   assert.match(source, /<h1[^>]*[\s\S]*?data-reveal="focus"/);
-  assert.match(source, /class="reveal-seg reveal-amber">listening,<\/span>/);
+  assert.match(source, /class="reveal-seg reveal-amber">Sound direction,<\/span>/);
   assert.match(source, /filter:\s*blur\(16px\)/);
   assert.match(source, /animation:\s*about-focus-in\s+780ms/);
   assert.match(source, /@media \(hover: hover\) and \(pointer: fine\)/);

@@ -29,14 +29,14 @@ const locale = localeFromPath(Astro.url);
 const copy = {
   en: {
     eyebrow: 'About',
-    lead: 'Sound direction, music production and creative systems for cinema, live performance and generative art. Based in Palmas, Tocantins, Brazil.',
+    lead: 'I work on films, live shows, generative art and tools for Ableton Live. Based in Palmas, Tocantins, Brazil.',
     projectsCta: 'Explore selected projects',
     portraits: 'Portraits',
     portraitAlt: (index: number, total: number) => `Portrait ${index} of ${total}`,
   },
   pt: {
     eyebrow: 'Sobre',
-    lead: 'Direção de som, produção musical e sistemas criativos para cinema, performance ao vivo e arte generativa. A partir de Palmas, no Tocantins.',
+    lead: 'Trabalho com cinema, shows, arte generativa e ferramentas para o Ableton Live. Em Palmas, no Tocantins.',
     projectsCta: 'Explorar projetos selecionados',
     portraits: 'Retratos',
     portraitAlt: (index: number, total: number) => `Retrato ${index} de ${total}`,
@@ -52,25 +52,22 @@ const copy = {
         <h1
           class="about-title"
           data-reveal="focus"
-          aria-label="Uma prática moldada pela escuta, pelos sistemas e pela colaboração."
+          aria-label="Direção de som, produção musical e software."
         >
-          <span class="reveal-seg">Uma prática</span>
-          <span class="reveal-seg">moldada pela</span>
-          <span class="reveal-seg reveal-amber">escuta,</span>
-          <span class="reveal-seg">pelos sistemas</span>
-          <span class="reveal-seg">e pela colaboração.</span>
+          <span class="reveal-seg">Direção</span>
+          <span class="reveal-seg reveal-amber">de som,</span>
+          <span class="reveal-seg">produção musical</span>
+          <span class="reveal-seg">e software.</span>
         </h1>
       ) : (
         <h1
           class="about-title"
           data-reveal="focus"
-          aria-label="A practice shaped by listening, systems, and collaboration."
+          aria-label="Sound direction, music production, and software."
         >
-          <span class="reveal-seg">A practice</span>
-          <span class="reveal-seg">shaped by</span>
-          <span class="reveal-seg reveal-amber">listening,</span>
-          <span class="reveal-seg">systems,</span>
-          <span class="reveal-seg">and collaboration.</span>
+          <span class="reveal-seg reveal-amber">Sound direction,</span>
+          <span class="reveal-seg">music production,</span>
+          <span class="reveal-seg">and software.</span>
         </h1>
       )}
       <p class="portfolio-about__lead">{copy.lead}</p>
