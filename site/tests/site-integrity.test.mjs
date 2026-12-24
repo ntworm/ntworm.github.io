@@ -1010,3 +1010,14 @@ test('the About opening stacks into one column on a phone', () => {
   const phone = about.slice(about.indexOf('@media (max-width: 760px)'));
   assert.match(phone, /\.portfolio-about__hero\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/s);
 });
+
+test('every area button under Selected projects points at its own place on the home page', () => {
+  for (const file of ['index.html', join('pt-br', 'index.html')]) {
+    const html = readFileSync(join(process.cwd(), 'dist', file), 'utf8');
+    const list = html.match(/<ul class="portfolio-work__practice"[^>]*data-area-links[^>]*>[\s\S]*?<\/ul>/)?.[0] ?? '';
+    const targets = [...list.matchAll(/href="[^"#]*#([^"]+)"/g)].map((match) => match[1]);
+    assert.equal(targets.length, 4, `${file}: four buttons`);
+    assert.equal(new Set(targets).size, 4, `${file}: four different places`);
+    for (const id of targets) assert.ok(html.includes(`id="${id}"`), `${file}: #${id} exists`);
+  }
+});

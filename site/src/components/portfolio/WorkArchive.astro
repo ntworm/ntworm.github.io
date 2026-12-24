@@ -23,7 +23,7 @@ const copy = {
   <span class="eyebrow">{copy.eyebrow}</span>
   <h2 id="archive-title">{copy.title}</h2>
   {groups.map((group) => (
-    <div class="portfolio-archive__group" data-archive-group={group.id}>
+    <div class="portfolio-archive__group" id={`archive-${group.id}`} data-archive-group={group.id}>
       <h3>{group.title}</h3>
       <div class="portfolio-archive__grid">
         {group.projects.map((project, index) => (

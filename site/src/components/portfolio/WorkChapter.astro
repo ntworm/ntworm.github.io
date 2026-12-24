@@ -29,7 +29,7 @@ const copy = {
     practiceLabel: 'Practice areas',
     practice: [
       { label: 'Film & television', href: '/#work' },
-      { label: 'Music & live sound', href: '/#work' },
+      { label: 'Music & live sound', href: '/#archive-music' },
       { label: 'Generative art', href: '/#generative' },
       { label: 'Software', href: '/#products' },
     ],
@@ -49,7 +49,7 @@ const copy = {
     practiceLabel: 'Áreas de atuação',
     practice: [
       { label: 'Cinema e televisão', href: '/#work' },
-      { label: 'Música e som ao vivo', href: '/#work' },
+      { label: 'Música e som ao vivo', href: '/#archive-music' },
       { label: 'Arte generativa', href: '/#generative' },
       { label: 'Programas', href: '/#products' },
     ],
@@ -88,7 +88,7 @@ function coverDimensions(project: (typeof spotlightProjects)[number]) {
           ))}
         </h2>
         <p>{copy.intro}</p>
-        <ul class="portfolio-work__practice" aria-label={copy.practiceLabel}>
+        <ul class="portfolio-work__practice" aria-label={copy.practiceLabel} data-area-links>
           {copy.practice.map((area) => <li><a href={localizePath(area.href, locale)}>{area.label}</a></li>)}
         </ul>
       </div>
@@ -184,6 +184,11 @@ function coverDimensions(project: (typeof spotlightProjects)[number]) {
 
 <script>
   import { createSpotlightController } from '../../scripts/spotlight-controller.mjs';
+  import { installAreaLinks } from '../../scripts/area-links.mjs';
+
+  // One listener on the document serves every visit, whatever Astro swaps in.
+  const areaLinksHost = window as Window & { __areaLinks?: () => void };
+  areaLinksHost.__areaLinks ??= installAreaLinks(document);
 
   const spotlightCleanups = new Set<() => void>();
 

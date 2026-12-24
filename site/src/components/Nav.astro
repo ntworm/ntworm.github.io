@@ -204,6 +204,8 @@ function isActive(href: string): boolean {
     }
     .nav__lang li + li::before { font-size: 10px; margin: 0 0.4em; }
     :global([data-portfolio-chapter]), :global(#generative) { scroll-margin-top: 112px; }
+    /* Targets with no chapter padding of their own stop just under the two-row bar. */
+    :global(#products), :global([data-archive-group]) { scroll-margin-top: 40px; }
   }
 
   @media (max-width: 359px) {
