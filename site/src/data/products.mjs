@@ -87,7 +87,7 @@ export const PRODUCTS = Object.freeze([
       shotAlt: { en: 'RC Surface for LUNA on the phone: eight knobs and eight faders', pt: 'RC Surface para LUNA no celular: oito knobs e oito faders' },
     },
     editions: [
-      { name: both('LUNA'), system: { en: 'LUNA 3.1.3 or newer', pt: 'LUNA 3.1.3 ou mais novo' }, version: '1.0.1', available: true, price: 19.9, trialDays: 30, buy: `${GUMROAD}rc-surface-luna`, trial: `${GUMROAD}rc-surface-luna-trial` },
+      { name: both('LUNA'), system: { en: 'LUNA 3.1.3 or newer', pt: 'LUNA 3.1.3 ou mais novo' }, version: '1.0.2', available: true, price: 19.9, trialDays: 30, buy: `${GUMROAD}rc-surface-luna`, trial: `${GUMROAD}rc-surface-luna-trial` },
     ],
   },
   {
