@@ -13,7 +13,7 @@ Um conversor para sessões de pós-produção de som. Ele abre no <a class="enti
 
 Passei anos no som de cinema e de séries: editando as camadas de ambiente de uma série de TV em Lisboa, dirigindo o som de curtas, finalizando longas aqui no Tocantins. O Ableton Live é onde eu componho, desenho sons e penso uma cena. A imagem, porém, sempre chega como um AAF feito para o Pro Tools. Em todo trabalho eu tinha a mesma escolha: remontar a sessão do montador à mão no Live, clip por clip, ou deixar o Live fora do filme.
 
-O AAFton é a ponte que me faltava. A sessão do montador abre no Live do jeito que foi cortada, com os pares estéreo juntos, os fades no lugar, a mídia encontrada e o vídeo de referência alinhado ao timecode da sessão. Quando o trabalho termina, o set volta para a sala de mixagem como um AAF que ninguém precisa consertar. O som direto do gravador de campo também entra, organizado por diária.
+Com o AAFton, a sessão do montador abre no Live do jeito que foi cortada, com os pares estéreo juntos, os fades no lugar, a mídia encontrada e o vídeo de referência alinhado ao timecode da sessão. Quando o trabalho termina, o set volta para a sala de mixagem como um AAF que ninguém precisa consertar. O som direto do gravador de campo também entra, organizado por diária.
 
 ## O que ele faz
 

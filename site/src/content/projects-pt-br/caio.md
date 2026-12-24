@@ -6,9 +6,9 @@ type: "Curta de graduação"
 
 ## Caio
 
-Curta de graduação de 2024 da Universidade Lusófona. Fui o engenheiro de remixagem — peguei a trilha sonora existente e dei forma à remixagem final para a entrega.
+Curta de graduação de 2024 da Universidade Lusófona. Fui o engenheiro de remixagem: peguei a trilha sonora existente e fiz a remixagem final para a entrega.
 
-O crédito aqui foi de remixagem na pós-produção, não de composição original. O trabalho é garantir que cada camada da mixagem original se leia com clareza sob a imagem e chegue ao nível certo em cada cena — algo mais próximo da edição de som do que do desenho de som original ou da composição.
+O crédito é de remixagem na pós-produção. Ajustei o nível de cada camada da mixagem original cena a cena, para que o diálogo, a música e os efeitos fiquem claros sob a imagem.
 
 ## Links
 

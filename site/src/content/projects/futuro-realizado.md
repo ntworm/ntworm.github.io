@@ -10,7 +10,7 @@ tags: ["advertising", "lisbon", "lusofona", "sound-design"]
 
 ## Futuro Realizado
 
-A 2024 advertisement for Universidade Lusófona's "Futuro Realizado" campaign. Sound Designer on the spot — full sound design from brief to delivery.
+A 2024 advertisement for Universidade Lusófona's "Futuro Realizado" campaign. I did all the sound design of the spot, from the brief to the delivery.
 
 ## Links
 

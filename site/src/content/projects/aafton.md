@@ -16,7 +16,7 @@ A converter for post-production sound sessions. It opens AAF sessions from DaVin
 
 I have spent years in film and series sound: editing the ambience beds of a TV series in Lisbon, directing sound on short films, finishing features here in Tocantins. Ableton Live is where I compose, design sounds, and think about a scene. The picture, though, always arrives as an AAF made for Pro Tools. On every job I had the same choice: rebuild the editor's session by hand in Live, clip by clip, or leave Live out of the film altogether.
 
-AAFton is the bridge I needed. The editor's session opens in Live the way it was cut, with stereo pairs joined, fades in place, the media found, and the reference video lined up with the session's timecode. When the work is done, the set goes back to the mix room as an AAF that nobody has to repair. Production sound from the field recorder comes in too, organised by shooting day.
+With AAFton, the editor's session opens in Live the way it was cut, with stereo pairs joined, fades in place, the media found, and the reference video lined up with the session's timecode. When the work is done, the set goes back to the mix room as an AAF that nobody has to repair. Production sound from the field recorder comes in too, organised by shooting day.
 
 ## What it does
 

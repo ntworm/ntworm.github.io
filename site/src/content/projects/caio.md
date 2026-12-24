@@ -10,9 +10,9 @@ tags: ["film", "lisbon", "lusofona", "remix"]
 
 ## Caio
 
-A 2024 BA short film from Universidade Lusófona. Remix Engineer on the piece — took the existing soundtrack and shaped the final re-mix for delivery.
+A 2024 BA short film from Universidade Lusófona. I was the remix engineer: I took the existing soundtrack and made the final re-mix for delivery.
 
-The credit here was post-production re-mixing rather than original composition. The work is making sure every layer of the original mix reads cleanly under the picture and lands at the right level for each scene — closer to editorial sound work than to original sound design or composition.
+The credit is for re-mixing in post-production. I set the level of each layer of the original mix scene by scene, so the dialogue, the music and the effects stay clear under the picture.
 
 ## Links
 

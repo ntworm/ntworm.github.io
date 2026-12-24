@@ -6,7 +6,7 @@ type: "Filme publicitário"
 
 ## Futuro Realizado
 
-Filme publicitário de 2024 para a campanha “Futuro Realizado”, da Universidade Lusófona. Fui o sound designer da peça — todo o desenho de som, do briefing à entrega.
+Filme publicitário de 2024 para a campanha “Futuro Realizado”, da Universidade Lusófona. Fiz todo o desenho de som da peça, do briefing à entrega.
 
 ## Links
 

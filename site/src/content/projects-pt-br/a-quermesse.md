@@ -8,9 +8,9 @@ type: "Longa-metragem"
 
 Longa-metragem tocantinense escrito e dirigido por <a class="entity-link" href="https://www.instagram.com/jubalinaa/" target="_blank" rel="noopener noreferrer">Juliane Almeida</a>, produzido pela <a class="entity-link" href="https://www.instagram.com/mznfilmes/" target="_blank" rel="noopener noreferrer">MZN Filmes</a> em coprodução com a Borboletas Filmes e a Jubalina Produções, com a Sucupira Filmes como produtora associada. As filmagens foram concluídas em 8 de maio de 2026, e o filme está agora em pós-produção.
 
-A história acompanha Miguel — vivido por Christian Malheiros —, um jovem coroinha de uma pequena igreja no interior do Tocantins. Quando as imagens sacras da paróquia são roubadas, ele decide organizar uma quermesse fora de época para arrecadar o dinheiro da restauração da igreja e, com isso, precisa deixar o espaço protegido da paróquia e entrar num mundo muito maior. A narrativa usa a festa popular como metáfora de pertencimento e coletividade.
+A história acompanha Miguel, vivido por Christian Malheiros, um jovem coroinha de uma pequena igreja no interior do Tocantins. Quando as imagens sacras da paróquia são roubadas, ele decide organizar uma quermesse fora de época para arrecadar o dinheiro da restauração da igreja e, com isso, precisa deixar o espaço protegido da paróquia e entrar num mundo muito maior. A narrativa usa a festa popular como metáfora de pertencimento e coletividade.
 
-As filmagens aconteceram entre abril e maio de 2026, em Palmas e no interior do Tocantins — incluindo Natividade e Livramento —, com uma equipe majoritariamente local (114 profissionais contratados, 95% do Tocantins, e 85% do elenco formado por artistas da região).
+As filmagens aconteceram entre abril e maio de 2026, em Palmas e no interior do Tocantins, incluindo Natividade e Livramento, com uma equipe majoritariamente local (114 profissionais contratados, 95% do Tocantins, e 85% do elenco formado por artistas da região).
 
 ## No set como técnico de som
 
@@ -18,7 +18,7 @@ Fui técnico de som na equipe de som direto comandada por Diogo Goltara, como op
 
 A maior parte das diárias foi ao ar livre ou em espaços comunitários em plena atividade (igrejas, povoados, ruas). O vento e o burburinho do entorno foram as limitações constantes; nos interiores, a troca entre setups precisava ser rápida, porque o cronograma era apertado e as locações tinham de ser devolvidas no mesmo dia.
 
-Foi uma equipe local do começo ao fim, e isso fez diferença. Trabalhar numa produção tocantinense, no Tocantins, com elenco e equipe do Tocantins — é esse o tipo de trabalho que eu quero fazer cada vez mais.
+A produção, o elenco e a equipe eram do Tocantins, e o filme foi rodado no Tocantins.
 
 ## Créditos (seleção)
 

@@ -38,8 +38,8 @@ export const PRODUCTS = Object.freeze([
     name: 'PhaseSlip',
     kind: { en: 'Phase alignment for multi-mic recordings', pt: 'Alinhamento de fase para gravações com vários microfones' },
     desc: {
-      en: 'Lines up the phase of clips recorded by more than one microphone, such as the boom and the lavalier on the same line. It measures each clip against a reference track, cuts where the delay changes and slides the audio into time. You hear the aligned version before anything is written.',
-      pt: 'Alinha a fase de clips gravados por mais de um microfone, como o boom e a lapela na mesma fala. Mede cada clip contra uma faixa de referência, corta onde o atraso muda e desliza o áudio até alinhar. Dá para ouvir a versão alinhada antes de gravar qualquer mudança.',
+      en: 'Lines up the phase of clips recorded by more than one microphone, such as the boom and the lavalier on the same line. It measures each clip against a reference track, cuts where the delay changes, slides the audio into time and plays the aligned version before it writes any change.',
+      pt: 'Alinha a fase de clips gravados por mais de um microfone, como o boom e a lapela na mesma fala. Mede cada clip contra uma faixa de referência, corta onde o atraso muda, desliza o áudio até alinhar e toca a versão alinhada antes de gravar qualquer mudança.',
     },
     shot: '/work/phaseslip/inline/card.png',
     shotSize: [1160, 928],

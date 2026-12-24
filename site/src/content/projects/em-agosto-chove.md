@@ -37,4 +37,4 @@ The album *Ritus Movedissus* was released in August 2021. The three standalone s
 
 ## Press
 
-- [No Corre Assessoria — cobertura do lançamento de Marioska (com Em Agosto Chove + Wizened Tree)](https://www.instagram.com/nocorre.press/)
+- [No Corre Assessoria: cobertura do lançamento de Marioska (com Em Agosto Chove + Wizened Tree)](https://www.instagram.com/nocorre.press/)
