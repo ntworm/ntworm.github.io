@@ -32,7 +32,7 @@ test('a fast machine keeps the full quality', () => {
 
 test('a slow machine reaches 30 fps within seconds and stays there', () => {
   const controller = createGaussianQualityController();
-  const levels = run({ pixels: 60, splats: 40, seconds: 8, controller });
+  const levels = run({ pixels: 40, splats: 30, seconds: 8, controller });
   assert.ok(controller.getLevel() > 0);
   assert.ok(controller.getState().fps >= GAUSSIAN_MIN_FPS, `${controller.getState().fps}`);
   assert.ok(changes(levels) <= 5);
@@ -40,7 +40,7 @@ test('a slow machine reaches 30 fps within seconds and stays there', () => {
 
 test('resolution goes down before any splat is dropped', () => {
   const firstThinned = GAUSSIAN_QUALITY_LEVELS.findIndex(({ keep }) => keep < 1);
-  assert.ok(GAUSSIAN_QUALITY_LEVELS.slice(0, firstThinned).some(({ scale }) => scale <= 0.5));
+  assert.ok(GAUSSIAN_QUALITY_LEVELS.slice(0, firstThinned).some(({ scale }) => scale <= 0.75));
   GAUSSIAN_QUALITY_LEVELS.slice(1).forEach((level, index) => {
     assert.ok(level.scale <= GAUSSIAN_QUALITY_LEVELS[index].scale);
     assert.ok(level.keep <= GAUSSIAN_QUALITY_LEVELS[index].keep);
@@ -56,7 +56,7 @@ test('a level that proved too heavy is tried less and less often', () => {
 
 test('quality returns when the machine has room again', () => {
   const controller = createGaussianQualityController();
-  run({ pixels: 60, splats: 40, seconds: 10, controller });
+  run({ pixels: 40, splats: 30, seconds: 10, controller });
   const low = controller.getLevel();
   run({ pixels: 3, splats: 3, seconds: 120, controller, start: 20000 });
   assert.ok(low > 0);

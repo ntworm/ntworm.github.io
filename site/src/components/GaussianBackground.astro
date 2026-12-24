@@ -65,6 +65,7 @@ if (!splats || splats.length === 0) {
 
 <script>
 import { createGaussianAutopilot, damp, gaussianFocusPoint, gaussianFocusProximity, gaussianPointerLook, gaussianToggleHotspot, sampleGaussianCamera } from '../scripts/gaussian-camera-motion.mjs';
+import { GAUSSIAN_SUBJECTS, gaussianFrame, gaussianLensShift, gaussianVisibleArea } from '../scripts/gaussian-framing.mjs';
 import { createPausableFrameLoop } from '../scripts/gaussian-frame-loop.mjs';
 import { createGaussianQualityController, rankSplats, thinDepthIndex } from '../scripts/gaussian-quality-controller.mjs';
 import { createGaussianLodController } from '../scripts/gaussian-lod-controller.mjs';
@@ -119,6 +120,12 @@ declare global {
       subscribe: (listener: () => void) => () => void;
       rankSplats: typeof rankSplats;
       thinDepthIndex: typeof thinDepthIndex;
+    };
+    __gsBgFraming?: {
+      GAUSSIAN_SUBJECTS: typeof GAUSSIAN_SUBJECTS;
+      gaussianFrame: typeof gaussianFrame;
+      gaussianLensShift: typeof gaussianLensShift;
+      gaussianVisibleArea: typeof gaussianVisibleArea;
     };
     __gsBgMotion?: {
       createGaussianAutopilot: typeof createGaussianAutopilot;
@@ -186,6 +193,7 @@ window.__gsBgQuality = {
   rankSplats,
   thinDepthIndex,
 };
+window.__gsBgFraming = { GAUSSIAN_SUBJECTS, gaussianFrame, gaussianLensShift, gaussianVisibleArea };
 window.__gsBgMotion = { createGaussianAutopilot, damp, gaussianFocusPoint, gaussianFocusProximity, gaussianPointerLook, gaussianToggleHotspot, sampleGaussianCamera };
 window.__gsBgParticles = { calculateParticleBounds, createGaussianLightAutopilot, createGaussianParticleAutopilot, createGaussianParticleUniformController, createGaussianWorldTransition, calculateShowFocus, createGaussianShowAutopilot, createGaussianShowUniformController, createShowSmokeData, gaussianParticleProfile, installGaussianParticleShaderPatch };
 
@@ -258,7 +266,7 @@ async function loadSplatEngine(): Promise<void> {
     "  stage.appendChild(renderer.canvas);",
     "  const motion = window.__gsBgMotion;",
     "  const hasCameraMotion = stage.dataset.cameraMotion === '1' && motion;",
-    "  const zoomScale = stage.dataset.placement === 'section-left' ? 2.5 : 1.5;",
+    "  const zoomScale = stage.dataset.placement === 'section-left' ? 2.5 : 1.75;",
     "  const autopilotSeed = ((stage.dataset.placement === 'section-left' ? 8117 : 1469) ^ Math.floor(Math.random() * 0xffffffff)) >>> 0;",
     "  const autopilot = hasCameraMotion ? motion.createGaussianAutopilot(autopilotSeed) : null;",
     "  // Force renderer to use the actual size. Contained mode fills the parent",
@@ -340,12 +348,41 @@ async function loadSplatEngine(): Promise<void> {
     "    window.addEventListener('pointermove', onPointerMove, { passive: true });",
     "    window.addEventListener('mouseout', onPointerOut, { passive: true });",
     "  }",
+    "  // The camera orbits the subject, and frameSubject puts it in the free area.",
+    "  const framing = window.__gsBgFraming;",
+    "  const pivot = framing.GAUSSIAN_SUBJECTS[stage.dataset.placement] || [0, 0, 0];",
+    "  const copyElement = (stage.parentElement || stage).querySelector('.code__hero-copy, .code__lower-copy');",
+    "  let frameTarget = null;",
+    "  let frameY = null;",
+    "  const readFrame = (hostTop) => {",
+    "    if (!copyElement) return;",
+    "    frameTarget = framing.gaussianFrame({",
+    "      placement: stage.dataset.placement, copy: copyElement.getBoundingClientRect(),",
+    "      viewportWidth: window.innerWidth, viewportHeight: window.innerHeight",
+    "    });",
+    "    frameTarget.hostY = frameTarget.y - hostTop;",
+    "  };",
+    "  const frameSubject = (hostTop, settle) => {",
+    "    const canvas = renderer.canvas;",
+    "    const rect = canvas.getBoundingClientRect();",
+    "    if (frameTarget) {",
+    "      frameY = frameY === null ? frameTarget.hostY : settle(frameY, frameTarget.hostY, 5);",
+    "      const shift = framing.gaussianLensShift({ x: frameTarget.x, y: frameY + hostTop, canvas: rect });",
+    "      camera.data.projectionMatrix.buffer[8] = shift.x;",
+    "      camera.data.projectionMatrix.buffer[9] = shift.y;",
+    "    }",
+    "    renderer.gl.enable(renderer.gl.SCISSOR_TEST);",
+    "    renderer.gl.scissor(...framing.gaussianVisibleArea({",
+    "      canvas: rect, viewportWidth: window.innerWidth, viewportHeight: window.innerHeight,",
+    "      pixelWidth: canvas.width, pixelHeight: canvas.height",
+    "    }));",
+    "  };",
     "  // Set initial camera position",
     "  function setCameraOnOrbit(a, cameraRoll = 0, cameraLookYaw = 0, cameraLookPitch = 0, cameraAimX = 0, cameraAimY = 0) {",
     "    const cx = radius * Math.cos(pitch) * Math.sin(a);",
     "    const cy = radius * Math.sin(pitch);",
     "    const cz = radius * Math.cos(pitch) * Math.cos(a);",
-    "    camera.position = new SPLAT.Vector3(cx, cy, cz);",
+    "    camera.position = new SPLAT.Vector3(cx + pivot[0], cy + pivot[1], cz + pivot[2]);",
     "    // Shift the point of interest in the camera's own view plane. This lets",
     "    // the pointer look toward the corners without taking over the orbit.",
     "    const targetDistanceX = cameraAimX * radius;",
@@ -360,9 +397,9 @@ async function loadSplatEngine(): Promise<void> {
     "    const fx = targetX - cx, fy = targetY - cy, fz = targetZ - cz;",
     "    const flen = Math.sqrt(fx*fx + fy*fy + fz*fz) || 1;",
     "    const ux = fx/flen, uy = fy/flen, uz = fz/flen;",
-    "    // Convert forward vector to euler (yaw + pitch), then to quaternion.",
+    "    // Convert forward vector to euler, then to quaternion. World y points down, so pitch changes sign.",
     "    const yaw = Math.atan2(ux, uz) + cameraLookYaw;",
-    "    const pch = Math.asin(Math.max(-0.99, Math.min(0.99, uy))) + cameraLookPitch;",
+    "    const pch = -Math.asin(Math.max(-0.99, Math.min(0.99, uy))) + cameraLookPitch;",
     "    // gsplat Quaternion has FromEuler(eulerVector3)",
     "    camera.rotation = SPLAT.Quaternion.FromEuler(new SPLAT.Vector3(pch, yaw, cameraRoll));",
     "  }",
@@ -427,7 +464,7 @@ async function loadSplatEngine(): Promise<void> {
     "    const insideFocus = motion.gaussianToggleHotspot({",
     "      clientX: event.clientX, clientY: event.clientY,",
     "      viewportWidth: window.innerWidth, viewportHeight: window.innerHeight,",
-    "      focusX: focusPoint.focusX, focusY: focusPoint.focusY",
+    "      focusX: frameTarget ? frameTarget.x / window.innerWidth : focusPoint.focusX, focusY: frameTarget ? frameTarget.y / window.innerHeight : focusPoint.focusY",
     "    });",
     "    if (!insideFocus) return;",
     "    worldRevealTarget = worldRevealTarget > 0.5 ? 0 : 1;",
@@ -444,9 +481,11 @@ async function loadSplatEngine(): Promise<void> {
     "      return;",
     "    }",
     "    const settle = (current, target, response) => (motion && cameraSettled ? motion.damp(current, target, response, deltaSeconds) : target);",
+    "    const host = stage.parentElement || stage;",
+    "    const rect = host.getBoundingClientRect();",
+    "    readFrame(rect.top);",
+    "    const subjectZoom = zoomScale * (frameTarget ? frameTarget.zoom : 1);",
     "    if (hasCameraMotion && !reducedMotion) {",
-    "      const host = stage.parentElement || stage;",
-    "      const rect = host.getBoundingClientRect();",
     "      const scrollProgress = Math.max(0, Math.min(1, -rect.top / Math.max(1, rect.height)));",
     "      const focusX = stage.dataset.placement === 'section-left' ? 0.28 : 0.72;",
     "      if (pointerClientX !== null && pointerClientY !== null) {",
@@ -456,7 +495,7 @@ async function loadSplatEngine(): Promise<void> {
     "        focusTarget = motion.gaussianFocusProximity({",
     "          clientX: pointerClientX, clientY: pointerClientY,",
     "          viewportWidth: window.innerWidth, viewportHeight: window.innerHeight,",
-    "          focusX: focusPoint.focusX, focusY: focusPoint.focusY",
+    "          focusX: frameTarget ? frameTarget.x / window.innerWidth : focusPoint.focusX, focusY: frameTarget ? frameTarget.y / window.innerHeight : focusPoint.focusY",
     "        });",
     "      } else {",
     "        focusTarget = 0;",
@@ -468,13 +507,13 @@ async function loadSplatEngine(): Promise<void> {
     "      });",
     "      focusProximity = settle(focusProximity, focusTarget, 5.5);",
     "      const sampled = motion.sampleGaussianCamera({",
-    "        scrollProgress, focusProximity, zoomScale, timeSeconds: activeSeconds",
+    "        scrollProgress, focusProximity, zoomScale: subjectZoom, timeSeconds: activeSeconds",
     "      });",
     "      const autonomous = autopilot.sample(deltaSeconds);",
-    "      aimOffsetX = settle(aimOffsetX, pointerLookTarget.targetX, 1.15);",
-    "      aimOffsetY = settle(aimOffsetY, pointerLookTarget.targetY, 1.15);",
-    "      lookYaw = settle(lookYaw, autonomous.lookYaw, 1.35);",
-    "      lookPitch = settle(lookPitch, autonomous.lookPitch, 1.35);",
+    "      aimOffsetX = settle(aimOffsetX, pointerLookTarget.targetX * 0.4, 1.15);",
+    "      aimOffsetY = settle(aimOffsetY, pointerLookTarget.targetY * 0.4, 1.15);",
+    "      lookYaw = settle(lookYaw, autonomous.lookYaw * 0.35, 1.35);",
+    "      lookPitch = settle(lookPitch, autonomous.lookPitch * 0.35, 1.35);",
     "      const radiusResponse = sampled.radius < radius ? 2.4 : 1.25;",
     "      radius = settle(radius, sampled.radius, radiusResponse);",
     "      pitch = settle(pitch, sampled.pitch, 2.2);",
@@ -483,7 +522,7 @@ async function loadSplatEngine(): Promise<void> {
     "      roll = settle(roll, autonomous.roll, 1.9);",
     "      verticalOffset = settle(verticalOffset, sampled.verticalOffset, 1.8);",
     "    } else {",
-    "      radius = settle(radius, 6 / zoomScale, 2.6);",
+    "      radius = settle(radius, 6 / subjectZoom, 2.6);",
     "      pitch = settle(pitch, -0.15, 2.4);",
     "      phaseOffset = settle(phaseOffset, 0, 1.8);",
     "      angularSpeed = settle(angularSpeed, 0.108, 1.6);",
@@ -584,6 +623,7 @@ async function loadSplatEngine(): Promise<void> {
     "        };",
     "      }",
     "    }",
+    "    frameSubject(rect.top, settle);",
     "    renderer.render(scene, camera);",
     "  };",
     "  const frameLoop = lifecycle.createPausableFrameLoop({",

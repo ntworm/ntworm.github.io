@@ -8,14 +8,15 @@
  * instead of going up and down.
  */
 export const GAUSSIAN_QUALITY_LEVELS = Object.freeze([
+  Object.freeze({ scale: 1.25, keep: 1 }),
   Object.freeze({ scale: 1, keep: 1 }),
-  Object.freeze({ scale: 0.8, keep: 1 }),
-  Object.freeze({ scale: 0.65, keep: 1 }),
-  Object.freeze({ scale: 0.5, keep: 1 }),
-  Object.freeze({ scale: 0.5, keep: 0.7 }),
-  Object.freeze({ scale: 0.5, keep: 0.45 }),
-  Object.freeze({ scale: 0.42, keep: 0.28 }),
-  Object.freeze({ scale: 0.35, keep: 0.15 }),
+  Object.freeze({ scale: 0.85, keep: 1 }),
+  // The page shows the canvas enlarged, so below this the faces turn to a blur.
+  Object.freeze({ scale: 0.75, keep: 1 }),
+  Object.freeze({ scale: 0.75, keep: 0.75 }),
+  Object.freeze({ scale: 0.75, keep: 0.55 }),
+  Object.freeze({ scale: 0.75, keep: 0.4 }),
+  Object.freeze({ scale: 0.7, keep: 0.28 }),
 ]);
 
 export const GAUSSIAN_MIN_FPS = 29;
@@ -79,8 +80,8 @@ function createRaiseGate() {
 }
 
 function dropSteps(fps) {
-  if (fps < 10) return 3;
-  return fps < 20 ? 2 : 1;
+  if (fps < 12) return 3;
+  return fps < 23 ? 2 : 1;
 }
 
 function clampLevel(value) {

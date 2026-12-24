@@ -641,9 +641,9 @@ test('both Gaussians opt into smoothed camera motion around the fixed origin', (
   assert.match(gaussianSource, /let pointerClientY = null;/);
   assert.match(gaussianSource, /const focusX = stage\.dataset\.placement === 'section-left' \? 0\.28 : 0\.72;/);
   assert.match(gaussianSource, /focusProximity = settle\(focusProximity, focusTarget, 5\.5\);/);
-  assert.match(gaussianSource, /const zoomScale = stage\.dataset\.placement === 'section-left' \? 2\.5 : 1\.5;/);
+  assert.match(gaussianSource, /const zoomScale = stage\.dataset\.placement === 'section-left' \? 2\.5 : 1\.75;/);
   assert.match(gaussianSource, /let radius = 6 \/ zoomScale;/);
-  assert.match(gaussianSource, /scrollProgress, focusProximity, zoomScale, timeSeconds:/);
+  assert.match(gaussianSource, /scrollProgress, focusProximity, zoomScale: subjectZoom, timeSeconds:/);
   assert.match(gaussianSource, /hostTop: rect\.top/);
   assert.match(gaussianSource, /sampled\.verticalOffset/);
   assert.match(gaussianSource, /--gs-scroll-y/);
@@ -707,8 +707,8 @@ test('pointer gently biases camera aim without owning the autonomous orbit', () 
   const source = readFileSync(join(process.cwd(), 'src', 'components', 'GaussianBackground.astro'), 'utf8');
 
   assert.match(source, /const pointerLookTarget = motion\.gaussianPointerLook/);
-  assert.match(source, /aimOffsetX = settle\(aimOffsetX, pointerLookTarget\.targetX, 1\.15\);/);
-  assert.match(source, /aimOffsetY = settle\(aimOffsetY, pointerLookTarget\.targetY, 1\.15\);/);
+  assert.match(source, /aimOffsetX = settle\(aimOffsetX, pointerLookTarget\.targetX \* 0\.4, 1\.15\);/);
+  assert.match(source, /aimOffsetY = settle\(aimOffsetY, pointerLookTarget\.targetY \* 0\.4, 1\.15\);/);
   assert.match(source, /const targetDistanceX = cameraAimX \* radius;/);
   assert.match(source, /const targetDistanceY = cameraAimY \* radius;/);
   assert.match(source, /setCameraOnOrbit\(angle \+ phaseOffset, roll, lookYaw, lookPitch, aimOffsetX, aimOffsetY\)/);
