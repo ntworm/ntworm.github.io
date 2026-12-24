@@ -23,7 +23,7 @@ The performance pages cover the usual ground of a controller. **PERF** has 12 ve
 
 ## Camera (VID)
 
-<figure><img src="/work/rc-surface/inline/vid.jpg" alt="The VID page: camera preview on the left, learned-pose cards and the live signal readouts on the right" width="1600" height="739" loading="lazy" /></figure>
+<figure><img src="/work/rc-surface/inline/vid.jpg" alt="The VID page: camera preview on the left, learned-pose cards and the live signal readouts on the right" width="1600" height="740" loading="lazy" /></figure>
 
 The VID page turns one hand in front of the phone's camera into control signals. It runs Google's MediaPipe Hands in the browser, with the model bundled in the extension, so it works on a local network with no internet connection and no image ever leaves the phone. On phones the tracking runs in a background worker, so the rest of the surface keeps responding while the camera is on.
 
@@ -31,7 +31,7 @@ The page gives continuous signals: the palm's X and Y position, a depth value th
 
 ## Microphone (AUD)
 
-<figure><img src="/work/rc-surface/inline/aud.jpg" alt="The AUD page: the live timeline of the analysis on the left and the twelve detector cards on the right" width="1600" height="739" loading="lazy" /></figure>
+<figure><img src="/work/rc-surface/inline/aud.jpg" alt="The AUD page: the live timeline of the analysis on the left and the twelve detector cards on the right" width="1600" height="740" loading="lazy" /></figure>
 
 The AUD page listens to the phone's microphone, or on a computer to any input the browser can see, such as an audio interface or a loopback, and analyses it in real time in the browser. The capture asks the browser to switch off echo cancellation, noise suppression and automatic gain, so the voice processing of the phone does not reshape the signal.
 
@@ -41,7 +41,7 @@ The extension itself cannot hear a Live track, because the Extensions SDK gives 
 
 ## Recording (REC)
 
-<figure><img src="/work/rc-surface/inline/rec.jpg" alt="The REC page in Record view: REC and STOP, pre-roll, passes, start and end, the marker ruler and one row per Live track with ARM, SOLO, MUTE and volume" width="1280" height="592" loading="lazy" /></figure>
+<figure><img src="/work/rc-surface/inline/rec.jpg" alt="The REC page in Record view: REC and STOP, pre-roll, passes, start and end, the marker ruler and one row per Live track with ARM, SOLO, MUTE and volume" width="1600" height="740" loading="lazy" /></figure>
 
 The REC page is a recording station for the musician who is recording themselves, away from the computer. It lists the Live tracks in the order of the Set, each with its own **ARM**, **SOLO**, **MUTE** and volume fader; groups open on the phone without changing anything in Live. **ARM ALL** arms every track at once, and **ARM MULTI** or **ARM EXCLUSIVE** decide whether arming one track disarms the others.
 

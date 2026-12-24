@@ -18,7 +18,7 @@ As páginas de performance cobrem o que se espera de um controlador. A **PERF** 
 
 ## Câmera (VID)
 
-<figure><img src="/work/rc-surface/inline/vid.jpg" alt="A página VID: a imagem da câmera à esquerda, os cartões de poses aprendidas e as leituras do sinal à direita" width="1600" height="739" loading="lazy" /></figure>
+<figure><img src="/work/rc-surface/inline/vid.jpg" alt="A página VID: a imagem da câmera à esquerda, os cartões de poses aprendidas e as leituras do sinal à direita" width="1600" height="740" loading="lazy" /></figure>
 
 A página VID transforma uma mão diante da câmera do celular em sinais de controle. Ela roda o MediaPipe Hands, do Google, no navegador, com o modelo embutido na extensão, então funciona numa rede local sem internet, e nenhuma imagem sai do celular. No celular, o rastreamento roda num worker em segundo plano, e o resto da superfície continua respondendo com a câmera ligada.
 
@@ -26,7 +26,7 @@ A página entrega sinais contínuos: a posição X e Y da palma, uma profundidad
 
 ## Microfone (AUD)
 
-<figure><img src="/work/rc-surface/inline/aud.jpg" alt="A página AUD: a linha do tempo da análise à esquerda e os doze cartões de detectores à direita" width="1600" height="739" loading="lazy" /></figure>
+<figure><img src="/work/rc-surface/inline/aud.jpg" alt="A página AUD: a linha do tempo da análise à esquerda e os doze cartões de detectores à direita" width="1600" height="740" loading="lazy" /></figure>
 
 A página AUD escuta o microfone do celular, ou, no computador, qualquer entrada que o navegador enxergue, como uma interface de áudio ou um loopback, e analisa o sinal em tempo real no navegador. A captura pede ao navegador para desligar o cancelamento de eco, a supressão de ruído e o ganho automático, para que o processamento de voz do celular não mude o sinal.
 
@@ -36,7 +36,7 @@ A extensão em si não consegue ouvir uma faixa do Live, porque o SDK de Extensi
 
 ## Gravação (REC)
 
-<figure><img src="/work/rc-surface/inline/rec.jpg" alt="A página REC na vista Record: REC e STOP, pre-roll, passadas, início e fim, a régua de marcadores e uma linha por faixa do Live com ARM, SOLO, MUTE e volume" width="1280" height="592" loading="lazy" /></figure>
+<figure><img src="/work/rc-surface/inline/rec.jpg" alt="A página REC na vista Record: REC e STOP, pre-roll, passadas, início e fim, a régua de marcadores e uma linha por faixa do Live com ARM, SOLO, MUTE e volume" width="1600" height="740" loading="lazy" /></figure>
 
 A página REC é uma estação de gravação para o músico que grava a si mesmo, longe do computador. Ela lista as faixas do Live na ordem do Set, cada uma com **ARM**, **SOLO**, **MUTE** e fader de volume próprios; os grupos abrem no celular sem mudar nada no Live. O **ARM ALL** arma todas as faixas de uma vez, e **ARM MULTI** ou **ARM EXCLUSIVE** decidem se armar uma faixa desarma as outras.
 
