@@ -61,6 +61,15 @@
       "ar": "1600/1000"
     }
   ],
+  "about-the-echoes-we-carry": [
+    {
+      "file": "1.jpg",
+      "w": 1280,
+      "h": 1600,
+      "type": "image",
+      "ar": "1280/1600"
+    }
+  ],
   "aguas-passadas": [
     {
       "file": "1.jpg",
@@ -276,6 +285,15 @@
       "ar": "1380/560"
     }
   ],
+  "fragmentadas": [
+    {
+      "file": "1.jpg",
+      "w": 1080,
+      "h": 1596,
+      "type": "image",
+      "ar": "1080/1596"
+    }
+  ],
   "futuro-realizado": [
     {
       "file": "1.jpg",
@@ -416,6 +434,15 @@
       "ar": "848/480"
     }
   ],
+  "luzo-cairo-trabalhos-carnivoros": [
+    {
+      "file": "1.jpg",
+      "w": 1280,
+      "h": 720,
+      "type": "image",
+      "ar": "1280/720"
+    }
+  ],
   "noise-machine": [
     {
       "file": "1.jpg",
@@ -437,6 +464,15 @@
       "h": 576,
       "type": "image",
       "ar": "1278/576"
+    }
+  ],
+  "o-ciclo": [
+    {
+      "file": "1.jpg",
+      "w": 1600,
+      "h": 900,
+      "type": "image",
+      "ar": "1600/900"
     }
   ],
   "o-clube": [
@@ -623,6 +659,15 @@
       "ar": "1600/900"
     }
   ],
+  "the-invitation": [
+    {
+      "file": "1.jpg",
+      "w": 1067,
+      "h": 1600,
+      "type": "image",
+      "ar": "1067/1600"
+    }
+  ],
   "this-feminine-side": [
     {
       "file": "1.jpg",
@@ -669,6 +714,15 @@
     }
   ],
   "unveiling-new-futures": [
+    {
+      "file": "1.jpg",
+      "w": 1280,
+      "h": 720,
+      "type": "image",
+      "ar": "1280/720"
+    }
+  ],
+  "vivos-em-sucupira-gotham-city": [
     {
       "file": "1.jpg",
       "w": 1280,

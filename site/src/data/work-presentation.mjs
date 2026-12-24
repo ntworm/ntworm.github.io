@@ -29,6 +29,13 @@ export const FEATURED_WORK_IDS = Object.freeze([
 ]);
 
 export const MORE_WORK_IDS = Object.freeze([
+  'her-hands',
+  'about-the-echoes-we-carry',
+  'prayer',
+  'the-invitation',
+  'nightmare',
+  'o-ciclo',
+  'fragmentadas',
   'a-quermesse',
   'ticha-penicheiro',
   'eletronik-fields',
@@ -163,6 +170,15 @@ export const DISCIPLINE_LABELS_PT = Object.freeze({
 });
 
 export const DISCIPLINE_BY_ID = Object.freeze({
+  'her-hands': 'cinema',
+  'about-the-echoes-we-carry': 'cinema',
+  'prayer': 'cinema',
+  'the-invitation': 'cinema',
+  'nightmare': 'cinema',
+  'o-ciclo': 'cinema',
+  'fragmentadas': 'cinema',
+  'vivos-em-sucupira-gotham-city': 'music',
+  'luzo-cairo-trabalhos-carnivoros': 'music',
   'a-quermesse': 'cinema',
   'aguas-passadas': 'cinema',
   'ai-am': 'cinema',

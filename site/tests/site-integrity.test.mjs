@@ -69,8 +69,8 @@ test('built homepage and case studies expose parseable canonical discovery metad
   });
   const cases = casesIn('');
   const ptCases = casesIn('pt-br/');
-  assert.equal(cases.length, 37);
-  assert.equal(ptCases.length, 37);
+  assert.equal(cases.length, 46);
+  assert.equal(ptCases.length, 46);
   const caseCanonicals = new Set();
   const projectsSourceDir = join(process.cwd(), 'src', 'content', 'projects');
   const frontmatterOf = (file) => readFileSync(join(projectsSourceDir, file), 'utf8')
@@ -78,7 +78,7 @@ test('built homepage and case studies expose parseable canonical discovery metad
   const undatedCaseIds = new Set(readdirSync(projectsSourceDir)
     .filter((file) => file.endsWith('.md') && !/^year:/m.test(frontmatterOf(file)))
     .map((file) => file.slice(0, -3)));
-  assert.deepEqual([...undatedCaseIds], ['errant-space-podcast-117']);
+  assert.deepEqual([...undatedCaseIds], ['errant-space-podcast-117', 'her-hands', 'prayer']);
   for (const document of [...cases, ...ptCases]) {
     const work = structuredData(document.html).find((data) => data['@type'] === 'CreativeWork');
     assert.ok(work, document.label + ': CreativeWork metadata missing');

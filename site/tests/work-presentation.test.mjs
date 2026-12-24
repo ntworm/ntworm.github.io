@@ -30,6 +30,13 @@ const expectedFeaturedIds = [
 ];
 
 const expectedMoreIds = [
+  'her-hands',
+  'about-the-echoes-we-carry',
+  'prayer',
+  'the-invitation',
+  'nightmare',
+  'o-ciclo',
+  'fragmentadas',
   'a-quermesse',
   'ticha-penicheiro',
   'eletronik-fields',
@@ -105,10 +112,10 @@ const expectedFeaturedPresentation = {
 };
 
 // Work whose date is not confirmed by its source stays undated on purpose.
-const UNDATED_WORK_IDS = new Set(['errant-space-podcast-117']);
+const UNDATED_WORK_IDS = new Set(['her-hands', 'prayer', 'errant-space-podcast-117']);
 
 const disciplineGroups = {
-  cinema: [
+  cinema: ['her-hands', 'about-the-echoes-we-carry', 'prayer', 'the-invitation', 'nightmare', 'o-ciclo', 'fragmentadas', 
     'a-quermesse',
     'aguas-passadas',
     'ai-am',
@@ -125,7 +132,7 @@ const disciplineGroups = {
     'unconscious-vision',
     'unveiling-new-futures',
   ],
-  music: [
+  music: ['vivos-em-sucupira-gotham-city', 'luzo-cairo-trabalhos-carnivoros', 
     'bem-ali-sessions',
     'em-agosto-chove',
     'ep-rinoceronte',
@@ -192,22 +199,22 @@ test('exports the exact frozen tiers and discipline map', () => {
   assert.deepEqual(DISCIPLINE_BY_ID, expectedDisciplineById);
 
   const tierIds = [...FEATURED_WORK_IDS, ...MORE_WORK_IDS];
-  assert.equal(tierIds.length, 17);
-  assert.equal(new Set(tierIds).size, 17);
-  assert.equal(Object.keys(DISCIPLINE_BY_ID).length, 37);
+  assert.equal(tierIds.length, 24);
+  assert.equal(new Set(tierIds).size, 24);
+  assert.equal(Object.keys(DISCIPLINE_BY_ID).length, 46);
   assert.ok(Object.isFrozen(FEATURED_WORK_IDS));
   assert.ok(Object.isFrozen(MORE_WORK_IDS));
   assert.ok(Object.isFrozen(DISCIPLINE_BY_ID));
 });
 
-test('builds a frozen presentation of all 37 real projects', () => {
+test('builds a frozen presentation of all 46 real projects', () => {
   const projects = readProjects();
   const presentation = buildWorkPresentation(projects);
 
-  assert.equal(projects.length, 37);
+  assert.equal(projects.length, 46);
   assert.deepEqual(presentation.featured.map(({ id }) => id), expectedFeaturedIds);
   assert.deepEqual(presentation.more.map(({ id }) => id), expectedMoreIds);
-  assert.equal(presentation.archive.length, 37);
+  assert.equal(presentation.archive.length, 46);
   assert.deepEqual(
     Object.fromEntries(presentation.archive.map(({ id, presentation: metadata }) => [id, metadata.discipline])),
     expectedDisciplineById,
@@ -242,8 +249,11 @@ test('every project card has the complete editorial metadata pattern', () => {
     } else {
       assert.ok(project.data.year, `${project.id} is missing a year`);
     }
-    assert.ok(project.data.type, `${project.id} is missing a type`);
-    assert.ok(project.data.production, `${project.id} is missing a production/context`);
+    // Gabriel confirmed the credit but not these facts: left blank, never guessed.
+    if (project.id !== 'o-ciclo') assert.ok(project.data.type, `${project.id} is missing a type`);
+    if (!['nightmare', 'o-ciclo'].includes(project.id)) {
+      assert.ok(project.data.production, `${project.id} is missing a production/context`);
+    }
   }
 });
 
@@ -259,7 +269,7 @@ test('opening panel mixes music, cinema and tools in both languages', () => {
     assert.deepEqual(presentation.overview.map(({ id }) => id), expectedIds);
     assert.equal(new Set(presentation.overview.map(({ id }) => DISCIPLINE_BY_ID[id])).size, 3);
     assert.ok(Object.isFrozen(presentation.overview));
-    assert.equal(presentation.archive.length, 37);
+    assert.equal(presentation.archive.length, 46);
   }
 });
 
@@ -272,7 +282,7 @@ test('audiovisual chapter keeps sound and music work while tools and generative 
   for (const locale of ['en', 'pt']) {
     const presentation = buildWorkPresentation(readProjects(), { locale });
     assert.deepEqual(presentation.audiovisual.featured.map(({ id }) => id), expectedFeatured);
-    assert.deepEqual(presentation.audiovisual.more.map(({ id }) => id), ['a-quermesse', 'ticha-penicheiro']);
+    assert.deepEqual(presentation.audiovisual.more.map(({ id }) => id), ['her-hands', 'about-the-echoes-we-carry', 'prayer', 'the-invitation', 'nightmare', 'o-ciclo', 'fragmentadas', 'a-quermesse', 'ticha-penicheiro']);
     assert.ok(Object.isFrozen(presentation.audiovisual));
     assert.ok(Object.isFrozen(presentation.audiovisual.featured));
     assert.ok(Object.isFrozen(presentation.audiovisual.more));
@@ -371,24 +381,33 @@ test('sorts the archive by latest year descending and title ascending, undated w
     'this-feminine-side',
     'unveiling-new-futures',
     'ai-am',
+    'about-the-echoes-we-carry',
     'bed-time',
     'caio',
     'conservatorio-orchestra-binaural',
     'futuro-realizado',
     'invasao-do-pequi',
+    'nightmare',
     'o-compositor',
+    'the-invitation',
     'unconscious-vision',
     'lusofona-av-performance',
     'el-tono-del-mar',
     'eletronik-fields',
+    'fragmentadas',
     'noise-machine',
+    'o-ciclo',
     'kakofoni-orquestra',
     'soundwalking-lisboa',
     'arvore-seca',
     'bem-ali-sessions',
     'em-agosto-chove',
     'lucy',
+    'luzo-cairo-trabalhos-carnivoros',
+    'vivos-em-sucupira-gotham-city',
     'errant-space-podcast-117',
+    'her-hands',
+    'prayer',
   ]);
 });
 

@@ -47,7 +47,3 @@ Pre-Árvore Seca work in the Palmas scene is documented separately — see <a cl
 
 - [CNPJ 32.270.892/0001-37 — Produtora Árvore Seca LTDA — ME (Palmas/TO)](https://empresas.serasaexperian.com.br/consulta-gratis/PRODUTORA-ARVORE-SECA-LTDA-ME-32270892000137)
 - [Árvore Seca Produções — Facebook](https://www.facebook.com/arvoresecaproducoes/)
-
-## Music released from this era
-
-The experimental project **D4MN FR33 D00M** (Árvore Seca, 2020) released the album *DEMO* on Spotify with 2 bonus tracks — the project's anchor record.

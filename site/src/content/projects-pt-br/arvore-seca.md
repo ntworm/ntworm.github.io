@@ -43,7 +43,3 @@ O que fiz na cena de Palmas antes da Árvore Seca está documentado à parte —
 
 - [CNPJ 32.270.892/0001-37 — Produtora Árvore Seca LTDA — ME (Palmas/TO)](https://empresas.serasaexperian.com.br/consulta-gratis/PRODUTORA-ARVORE-SECA-LTDA-ME-32270892000137)
 - [Árvore Seca Produções — Facebook](https://www.facebook.com/arvoresecaproducoes/)
-
-## Música lançada nesta fase
-
-O projeto experimental **D4MN FR33 D00M** (Árvore Seca, 2020) lançou o álbum *DEMO* no Spotify, com 2 faixas bônus — o disco central do projeto.

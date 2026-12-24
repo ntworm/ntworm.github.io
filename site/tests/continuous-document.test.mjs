@@ -173,8 +173,8 @@ test('homepage Work contains one link per tier entry and no empty href', () => {
   const html = readFileSync(join(distDir, 'index.html'), 'utf8');
 
   assert.equal(workTags(html, 'featured').length, 11);
-  assert.equal(workTags(html, 'more').length, 2);
-  assert.equal(workTags(html, 'archive').length, 37);
+  assert.equal(workTags(html, 'more').length, 9);
+  assert.equal(workTags(html, 'archive').length, 46);
   assert.ok(
     [...workTags(html, 'featured'), ...workTags(html, 'more'), ...workTags(html, 'archive')]
       .every((tag) => /^\/work\/[a-z0-9-]+$/.test(attr(tag, 'href') ?? '')),
@@ -474,7 +474,7 @@ test('built case studies preserve accessible media fallbacks across optional cas
   const galleries = cases.filter(({ html }) => /class="case__gallery[" ]/.test(html));
   const interactive = cases.filter(({ html }) => /<figure\b[^>]*\bdata-interactive-host\b/.test(html));
 
-  assert.equal(cases.length, 37);
+  assert.equal(cases.length, 46);
   assert.ok(trailers.length > 0, 'expected at least one case with a trailer');
   assert.ok(trailers.length < cases.length, 'expected cases without trailers');
   assert.ok(galleries.length > 0, 'expected at least one case with a gallery');
