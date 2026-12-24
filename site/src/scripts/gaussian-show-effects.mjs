@@ -1,4 +1,4 @@
-// Effects of the INTER:AKT panel (fixed light, directional lights, ring, fog,
+// Effects of the SplatDeck panel (fixed light, directional lights, ring, fog,
 // lines, expansion, dissolving zones, the void) ported to the
 // portfolio's gsplat renderer, on top of the existing camera and particle
 // autopilots. Two tracks run at the same time, each with its own loop: the

@@ -3,13 +3,13 @@ role: "Autor"
 country: "Palmas, Tocantins, Brasil"
 type: "App de navegador para Gaussian splats"
 links:
-  - url: "https://github.com/ntworm/inter-akt"
+  - url: "https://github.com/ntworm/splatdeck"
     label: "GitHub"
 ---
 
-## INTER:AKT
+## SplatDeck
 
-O INTER:AKT abre capturas em Gaussian splatting no navegador, move uma câmera por dentro delas e põe luz, névoa, linhas, expansão e glitch nos pontos delas. Dá para tocar pelo painel, por um toque na imagem ou por MIDI, e a imagem sai como foto PNG ou vídeo WebM. Não precisa instalar nada nem criar conta: o <a class="entity-link" href="https://ntworm.github.io/inter-akt/app/?lang=pt" target="_blank" rel="noopener noreferrer">app</a> vem com três capturas e abre outras em `.ply`, `.spz`, `.splat`, `.ksplat` e `.sog`. O arquivo fica no computador, porque o app não tem servidor.
+O SplatDeck abre capturas em Gaussian splatting no navegador, move uma câmera por dentro delas e põe luz, névoa, linhas, expansão e glitch nos pontos delas. Dá para tocar pelo painel, por um toque na imagem ou por MIDI, e a imagem sai como foto PNG ou vídeo WebM. Não precisa instalar nada nem criar conta: o <a class="entity-link" href="https://ntworm.github.io/splatdeck/app/?lang=pt" target="_blank" rel="noopener noreferrer">app</a> vem com três capturas e abre outras em `.ply`, `.spz`, `.splat`, `.ksplat` e `.sog`. O arquivo fica no computador, porque o app não tem servidor.
 
 O desenho é feito com o <a class="entity-link" href="https://sparkjs.dev" target="_blank" rel="noopener noreferrer">Spark</a> sobre o three.js, e os efeitos mudam os próprios pontos da captura: a cor, o brilho e a posição. As imagens desta página são o app rodando em *Carro*, uma captura que fiz de um carro abandonado.
 
@@ -17,7 +17,7 @@ O desenho é feito com o <a class="entity-link" href="https://sparkjs.dev" targe
 
 Uma captura é uma nuvem de milhões de pontos sem objeto nenhum dentro. O app divide essa nuvem em três zonas em volta de um ponto: centro, entorno e fundo. Um toque na imagem muda o ponto e dois faders dão o tamanho das zonas, então os mesmos efeitos servem para qualquer captura. Cada efeito diz em quais zonas age, e um tempo define quanto ele leva para aparecer ou sumir.
 
-<figure><img src="/work/interakt/inline/zones-pt.jpg" alt="A aba Efeitos do INTER:AKT com as guias das zonas em volta de um carro abandonado e os faders que dão o tamanho delas" width="1600" height="900" loading="lazy" /></figure>
+<figure><img src="/work/interakt/inline/zones-pt.jpg" alt="A aba Efeitos do SplatDeck com as guias das zonas em volta de um carro abandonado e os faders que dão o tamanho delas" width="1600" height="900" loading="lazy" /></figure>
 
 ## Luz
 
@@ -49,4 +49,4 @@ A câmera segue movimentos montados por quem usa, uma órbita, uma linha ou um p
 
 O <a class="entity-link" href="https://www.ableton.com" target="_blank" rel="noopener noreferrer">Ableton Live</a> toca o app por uma porta MIDI virtual, sem plugin, e com o MIDI clock ligado a câmera e os focos seguem os compassos e as batidas da música. Controladores físicos também funcionam: aperte `M`, clique num controle e mexa num botão.
 
-Roda no Edge ou no Chrome, num computador com placa de vídeo, e a tela se ajusta ao celular. É grátis para uso não comercial, na licença PolyForm Noncommercial 1.0.0. O <a class="entity-link" href="https://github.com/ntworm/inter-akt" target="_blank" rel="noopener noreferrer">repositório público</a> tem a página e o app compilado; o código-fonte é fechado.
+Roda no Edge ou no Chrome, num computador com placa de vídeo, e a tela se ajusta ao celular. É grátis para uso não comercial, na licença PolyForm Noncommercial 1.0.0. O <a class="entity-link" href="https://github.com/ntworm/splatdeck" target="_blank" rel="noopener noreferrer">repositório público</a> tem a página e o app compilado; o código-fonte é fechado.

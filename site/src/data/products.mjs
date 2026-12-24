@@ -123,7 +123,7 @@ export const PRODUCTS = Object.freeze([
     // Shown beside the Gaussian Splatting captures, not in the software list.
     id: 'interakt',
     group: 'splats',
-    name: 'INTER:AKT',
+    name: 'SplatDeck',
     kind: { en: 'Browser app for Gaussian splats', pt: 'App de navegador para Gaussian splats' },
     desc: {
       en: 'Opens Gaussian splatting captures in the browser, moves a camera through them and puts light, fog, lines, expansion and glitch on their points. You play it from the panel, from a tap on the image or from MIDI, and save a PNG photo or a WebM video. It comes with three captures and opens yours.',
@@ -132,15 +132,15 @@ export const PRODUCTS = Object.freeze([
     shot: { en: '/work/interakt/inline/card-en.jpg', pt: '/work/interakt/inline/card-pt.jpg' },
     shotSize: [1560, 1128],
     shotAlt: {
-      en: 'INTER:AKT: an abandoned car captured in 3D, lit by an orange beam, with the light controls on the right',
-      pt: 'INTER:AKT: um carro abandonado capturado em 3D, iluminado por um feixe laranja, com os controles de luz à direita',
+      en: 'SplatDeck: an abandoned car captured in 3D, lit by an orange beam, with the light controls on the right',
+      pt: 'SplatDeck: um carro abandonado capturado em 3D, iluminado por um feixe laranja, com os controles de luz à direita',
     },
     system: { en: 'Edge or Chrome, with a graphics card', pt: 'Edge ou Chrome, com placa de vídeo' },
     status: { en: 'Free for noncommercial use', pt: 'Grátis para uso não comercial' },
     license: { en: 'PolyForm Noncommercial 1.0.0, closed source', pt: 'PolyForm Noncommercial 1.0.0, código-fonte fechado' },
-    app: { en: 'https://ntworm.github.io/inter-akt/app/?lang=en', pt: 'https://ntworm.github.io/inter-akt/app/?lang=pt' },
-    page: { en: 'https://ntworm.github.io/inter-akt/?lang=en', pt: 'https://ntworm.github.io/inter-akt/?lang=pt' },
-    repo: 'https://github.com/ntworm/inter-akt',
+    app: { en: 'https://ntworm.github.io/splatdeck/app/?lang=en', pt: 'https://ntworm.github.io/splatdeck/app/?lang=pt' },
+    page: { en: 'https://ntworm.github.io/splatdeck/?lang=en', pt: 'https://ntworm.github.io/splatdeck/?lang=pt' },
+    repo: 'https://github.com/ntworm/splatdeck',
   },
 ]);
 

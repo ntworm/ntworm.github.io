@@ -46,7 +46,7 @@ test('each product shows its own versions, prices and links, on the home page an
   }
 });
 
-test('INTER:AKT sits beside the Gaussian captures, with the app, its page and its repository', () => {
+test('SplatDeck sits beside the Gaussian captures, with the app, its page and its repository', () => {
   for (const [locale, prefix] of [['en', ''], ['pt', 'pt-br/']]) {
     const [app] = getProducts(locale, 'splats');
     const html = page(prefix);

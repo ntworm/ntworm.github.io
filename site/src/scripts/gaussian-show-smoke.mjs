@@ -1,6 +1,6 @@
 // Smoke of the show: a volume of points of its own next to each capture, so a
 // beam of light has something to light in the air, as on a stage with haze.
-// Port of the FUMACA of INTER:AKT (interakt docs/fumaca-tecnica.md,
+// Port of the FUMACA of SplatDeck (interakt docs/fumaca-tecnica.md,
 // HazeVolume.ts) to the gsplat renderer of the portfolio.
 //
 // The points are added to the scene as a second splat object. The shader

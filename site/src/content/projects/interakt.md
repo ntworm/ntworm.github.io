@@ -1,19 +1,19 @@
 ---
-title: "INTER:AKT"
+title: "SplatDeck"
 year: 2026
 role: "Author"
 country: "Palmas, Tocantins, Brazil"
 type: "Browser app for Gaussian splats"
 # The app, its page, licence and status come from src/data/products.mjs.
 links:
-  - url: "https://github.com/ntworm/inter-akt"
+  - url: "https://github.com/ntworm/splatdeck"
     label: "GitHub"
 tags: ["code", "gaussian-splatting", "real-time", "ableton", "live-visuals", "webgl"]
 ---
 
-## INTER:AKT
+## SplatDeck
 
-INTER:AKT opens Gaussian splatting captures in the browser, moves a camera through them and puts light, fog, lines, expansion and glitch on their points. It can be played from the panel, from a tap on the image or from MIDI, and it saves the image as a PNG photo or a WebM video. There is nothing to install and no account: the <a class="entity-link" href="https://ntworm.github.io/inter-akt/app/?lang=en" target="_blank" rel="noopener noreferrer">app</a> comes with three captures and opens others in `.ply`, `.spz`, `.splat`, `.ksplat` and `.sog`. The file stays on the computer, because the app has no server.
+SplatDeck opens Gaussian splatting captures in the browser, moves a camera through them and puts light, fog, lines, expansion and glitch on their points. It can be played from the panel, from a tap on the image or from MIDI, and it saves the image as a PNG photo or a WebM video. There is nothing to install and no account: the <a class="entity-link" href="https://ntworm.github.io/splatdeck/app/?lang=en" target="_blank" rel="noopener noreferrer">app</a> comes with three captures and opens others in `.ply`, `.spz`, `.splat`, `.ksplat` and `.sog`. The file stays on the computer, because the app has no server.
 
 It is drawn with <a class="entity-link" href="https://sparkjs.dev" target="_blank" rel="noopener noreferrer">Spark</a> on top of three.js, and the effects change the points of the capture themselves: their colour, brightness and position. The images on this page are the app running on *Carro*, a capture I made of an abandoned car.
 
@@ -21,7 +21,7 @@ It is drawn with <a class="entity-link" href="https://sparkjs.dev" target="_blan
 
 A capture is a cloud of millions of points with no objects in it. The app divides it into three zones around one point: centre, around and back. A touch on the image moves that point and two faders size the zones, so the same effects fit any capture. Each effect says in which zones it acts, and a time sets how long it takes to dissolve in or out.
 
-<figure><img src="/work/interakt/inline/zones-en.jpg" alt="The Effects tab of INTER:AKT with the zone guides drawn around an abandoned car and the faders that size the zones" width="1600" height="900" loading="lazy" /></figure>
+<figure><img src="/work/interakt/inline/zones-en.jpg" alt="The Effects tab of SplatDeck with the zone guides drawn around an abandoned car and the faders that size the zones" width="1600" height="900" loading="lazy" /></figure>
 
 ## Light
 
@@ -53,4 +53,4 @@ The camera follows movements set by the user, an orbit, a line or a path through
 
 <a class="entity-link" href="https://www.ableton.com" target="_blank" rel="noopener noreferrer">Ableton Live</a> plays the app through a virtual MIDI port, with no plugin, and with the MIDI clock on, camera and spotlights follow the bars and beats of the song. Physical controllers work too: press `M`, click a control and move a knob.
 
-It runs in Edge or Chrome on a computer with a graphics card, and the screen adapts to the phone. It is free for noncommercial use under the PolyForm Noncommercial 1.0.0 license. The <a class="entity-link" href="https://github.com/ntworm/inter-akt" target="_blank" rel="noopener noreferrer">public repository</a> holds the page and the compiled app; the source code is closed.
+It runs in Edge or Chrome on a computer with a graphics card, and the screen adapts to the phone. It is free for noncommercial use under the PolyForm Noncommercial 1.0.0 license. The <a class="entity-link" href="https://github.com/ntworm/splatdeck" target="_blank" rel="noopener noreferrer">public repository</a> holds the page and the compiled app; the source code is closed.

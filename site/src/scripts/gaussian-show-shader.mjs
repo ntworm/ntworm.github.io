@@ -84,7 +84,7 @@ vec3 showSpot(vec3 point, vec3 origin, vec3 direction, vec3 color, vec3 iso) {
 // the fall of the distance and the Henyey-Greenstein phase (g = 0.35), so a
 // beam that comes toward the camera glows more, as at a show. A small halo
 // shows the lamp itself in the haze.
-// Drops of light (ANEL of INTER:AKT): a pulse starts at one point of the
+// Drops of light (ANEL of SplatDeck): a pulse starts at one point of the
 // capture and a round wave spreads from it, with a tail behind the front that
 // lights what it has crossed. It fades fast with the distance, so it stays
 // around its own point and never washes the whole scene.
@@ -162,7 +162,7 @@ export const SHOW_GLSL_POSITION = `
     showGlitchEnv = mix(showGlitchEnv, showRowOn * showRowGlide, showSlideKind) * showGuard;
     showGlitchOffset *= showGuard;
   }
-  // VAZIO (INTER:AKT): a hole outside the subject pulls the near points in with
+  // VAZIO (SplatDeck): a hole outside the subject pulls the near points in with
   // a slow turn and lets them go again. It works in the local space of the
   // capture, so the haze (the second splat object) never feels it.
   float showVoidPull = 0.0;
