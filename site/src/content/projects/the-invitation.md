@@ -10,7 +10,6 @@ links:
     label: "Kino Eyes film page"
   - url: "https://vimeo.com/1153999283"
     label: "Trailer"
-youtubeId: "wxZdPeawYZA"
 tags: ["audiovisual"]
 ---
 
