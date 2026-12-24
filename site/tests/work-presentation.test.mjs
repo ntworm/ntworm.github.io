@@ -112,7 +112,7 @@ const expectedFeaturedPresentation = {
 };
 
 // Work whose date is not confirmed by its source stays undated on purpose.
-const UNDATED_WORK_IDS = new Set(['her-hands', 'prayer', 'errant-space-podcast-117']);
+const UNDATED_WORK_IDS = new Set(['errant-space-podcast-117']);
 
 const disciplineGroups = {
   cinema: ['her-hands', 'about-the-echoes-we-carry', 'prayer', 'the-invitation', 'nightmare', 'o-ciclo', 'fragmentadas', 
@@ -378,6 +378,7 @@ test('sorts the archive by latest year descending and title ascending, undated w
     'ep-rinoceronte',
     'ticha-penicheiro',
     'o-clube',
+    'prayer',
     'this-feminine-side',
     'unveiling-new-futures',
     'ai-am',
@@ -386,6 +387,7 @@ test('sorts the archive by latest year descending and title ascending, undated w
     'caio',
     'conservatorio-orchestra-binaural',
     'futuro-realizado',
+    'her-hands',
     'invasao-do-pequi',
     'nightmare',
     'o-compositor',
@@ -406,8 +408,6 @@ test('sorts the archive by latest year descending and title ascending, undated w
     'luzo-cairo-trabalhos-carnivoros',
     'vivos-em-sucupira-gotham-city',
     'errant-space-podcast-117',
-    'her-hands',
-    'prayer',
   ]);
 });
 

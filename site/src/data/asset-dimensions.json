@@ -333,6 +333,15 @@
       "ar": "1054/928"
     }
   ],
+  "her-hands": [
+    {
+      "file": "1.jpg",
+      "w": 1089,
+      "h": 1600,
+      "type": "image",
+      "ar": "1089/1600"
+    }
+  ],
   "interakt": [
     {
       "file": "1.jpg",
@@ -572,6 +581,15 @@
       "ar": "1600/777"
     }
   ],
+  "prayer": [
+    {
+      "file": "1.jpg",
+      "w": 1600,
+      "h": 1035,
+      "type": "image",
+      "ar": "1600/1035"
+    }
+  ],
   "rc-setlist": [
     {
       "file": "1.jpg",
@@ -662,10 +680,10 @@
   "the-invitation": [
     {
       "file": "1.jpg",
-      "w": 1067,
-      "h": 1600,
+      "w": 1600,
+      "h": 1200,
       "type": "image",
-      "ar": "1067/1600"
+      "ar": "1600/1200"
     }
   ],
   "this-feminine-side": [

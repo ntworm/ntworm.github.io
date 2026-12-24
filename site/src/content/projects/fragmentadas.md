@@ -13,4 +13,13 @@ tags: ["audiovisual"]
 
 ## Fragmentadas
 
-A 12-minute fiction short directed by Adriano Viçoso, about two half-sisters brought back together by their father’s death. I recorded production sound.
+Isabel and Carolina, half-sisters who have not seen each other for years, are forced to talk again by their father’s death. The argument opens old wounds as they work out what broke them apart.
+
+I recorded production sound. The 12-minute short was selected at the Panorama International Indie Film Festival, Woodburn Falls Film Festival and Inland Independent Film Festival in 2024.
+
+## Credits
+
+- **Director and screenplay**: Adriano Viçoso
+- **Producer**: Pedro Leitão
+- **Editing**: Adriano Viçoso, Catarina Calvinho Gil
+- **Cast**: Bárbara Leite, Mariana do Ó

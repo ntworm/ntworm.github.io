@@ -78,7 +78,7 @@ test('built homepage and case studies expose parseable canonical discovery metad
   const undatedCaseIds = new Set(readdirSync(projectsSourceDir)
     .filter((file) => file.endsWith('.md') && !/^year:/m.test(frontmatterOf(file)))
     .map((file) => file.slice(0, -3)));
-  assert.deepEqual([...undatedCaseIds], ['errant-space-podcast-117', 'her-hands', 'prayer']);
+  assert.deepEqual([...undatedCaseIds], ['errant-space-podcast-117']);
   for (const document of [...cases, ...ptCases]) {
     const work = structuredData(document.html).find((data) => data['@type'] === 'CreativeWork');
     assert.ok(work, document.label + ': CreativeWork metadata missing');

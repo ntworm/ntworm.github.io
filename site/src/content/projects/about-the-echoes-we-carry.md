@@ -5,14 +5,28 @@ role: "Sound Assistant"
 country: "Lisbon, Portugal"
 type: "Short film"
 production: "Kino Eyes"
+tags: ["audiovisual"]
 links:
   - url: "https://www.kinoeyes.eu/films-and-collaborations/940-echoes-we-carry"
     label: "Kino Eyes film page"
+  - url: "https://areebanaveed.com/about-the-echoes-we-carry/"
+    label: "Director’s page"
   - url: "https://www.imdb.com/title/tt33124402/"
     label: "IMDB"
-tags: ["audiovisual"]
 ---
 
 ## About the Echoes We Carry
 
-A Kino Eyes short film directed by Areeba Naveed, about a woman who loses her dog on the eve of her 60th birthday. I worked as sound assistant.
+Eugenia loses her dog on the eve of her 60th birthday, and as her children arrive to celebrate, silent grief and joy get mixed.
+
+I worked as sound assistant. The film is 14 minutes long and was an official selection at FEST and at Leiria Film Festival, both in 2025.
+
+## Credits
+
+- **Director**: Areeba Naveed
+- **Screenplay**: David Selva Aguilar
+- **Producer**: Olga Beznosko
+- **Cinematography**: Yifan Wen
+- **Editing**: Daniel S. Ferreira
+- **Sound design**: Victor Carvalho de Oliveira
+- **Cast**: Sofia Nicholson, Catarina Nifo, Hugo Nicholson Teixeira
