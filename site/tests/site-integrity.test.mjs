@@ -388,7 +388,7 @@ test('public identity, chapter links, and media documentation match verified sit
 
   assert.match(
     code,
-    /Sound director working between cinema, music, and code\. Building creative tools for performance and Ableton Live\./,
+    /Sound director working between cinema, music, and code\. Building creative tools for live performance\./,
   );
   assert.doesNotMatch(
     code,
