@@ -6,7 +6,7 @@ import dimensionsData from '../../data/asset-dimensions.json';
 import { buildCanonical, excerptMarkdown } from '../../utils/seo.mjs';
 import { LOCALE_META, localeFromPath, localizePath } from '../../i18n/locales.mjs';
 import ProductEditions from '../../components/portfolio/ProductEditions.astro';
-import { getProducts, withProductFacts } from '../../data/products.mjs';
+import { caseView, getProducts, withProductFacts } from '../../data/products.mjs';
 import { useTranslations } from '../../i18n/ui.mjs';
 import ToolCase from '../../components/portfolio/ToolCase.astro';
 
@@ -41,7 +41,8 @@ const t = useTranslations(locale);
 const { Content } = await render(entry);
 const data = withProductFacts(entry.id, entry.data, locale);
 const product = getProducts(locale).find(({ id }: { id: string }) => id === entry.id);
-const editions = product?.group === 'sale' ? product.editions : (product?.editions ?? []).filter((edition: { available: boolean }) => edition.available);
+const view = product ? caseView(product, locale) : null;
+const editions = view ? view.editions : product?.group === 'sale' ? product.editions : (product?.editions ?? []).filter((edition: { available: boolean }) => edition.available);
 const year = data.year ?? '';
 const role = data.role ?? '';
 // An undated case (no confirmed year) shows only its role.
@@ -117,7 +118,7 @@ const structuredData = {
 // Tools get their own page: the way out to the product page or the app under
 // the title, one picture at the top, and every screenshot at one size.
 const isTool = Boolean(product);
-const toolActions = [
+const toolActions = view?.actions ?? [
   ...(product?.app ? [{ url: product.app, label: product.appLabel }] : []),
   ...(product?.page ? [{ url: product.page, label: product.pageLabel }] : []),
   ...(product?.source ?? product?.repo ? [{ url: product.source ?? product.repo, label: 'GitHub' }] : []),

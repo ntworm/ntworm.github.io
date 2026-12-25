@@ -71,7 +71,8 @@ export const PRODUCTS = Object.freeze([
     system: both('Live 12.4.5+ Suite'),
     license: both('PolyForm Noncommercial 1.0.0'),
     source: 'https://github.com/ntworm/rc-surface',
-    page: both('https://ntworm.github.io/rc-surface/'),
+    page: { en: 'https://ntworm.github.io/rc-surface/', pt: 'https://ntworm.github.io/rc-surface/pt-br.html' },
+    download: 'https://github.com/ntworm/rc-surface/releases/latest',
     // The paid version gets its own card under "For sale".
     paid: {
       name: { en: 'RC Surface for LUNA', pt: 'RC Surface para LUNA' },
@@ -80,6 +81,7 @@ export const PRODUCTS = Object.freeze([
         en: 'Turns the phone into a wireless controller for LUNA: transport and markers, mixer, plug-in parameters on knobs, faders and XY pads, MIDI pads and a recording page. The phone talks to LUNA over the local network.',
         pt: 'Transforma o celular em controlador sem fio do LUNA: transporte e marcadores, mixer, parâmetros de plug-in em knobs, faders e pads XY, pads MIDI e uma página de gravação. O celular fala com o LUNA pela rede local.',
       },
+      page: { en: 'https://ntworm.github.io/rc-surface/luna/', pt: 'https://ntworm.github.io/rc-surface/luna/pt-br.html' },
       shot: '/work/rc-surface/inline/luna.jpg',
       shotSize: [1600, 738],
       shotAlt: { en: 'RC Surface for LUNA on the phone: eight knobs and eight faders', pt: 'RC Surface para LUNA no celular: oito knobs e oito faders' },
@@ -158,8 +160,8 @@ export const PRODUCTS = Object.freeze([
 ]);
 
 const COPY = {
-  en: { and: ' and ', trial: (d) => `Free ${d}-day trial`, buy: (p) => `Buy, ${p}`, app: 'Open the app', page: 'Product page', back: (v) => `Back with version ${v}`, soon: 'Not released yet', free: 'Free for noncommercial use', open: 'Free and open source', each: 'each', trials: 'Free trials', once: 'one purchase', covers: (list) => `One purchase covers ${list}.`, buyOnce: (p) => `Buy once, ${p}`, trialOf: (n, d) => `${n}, ${d} days`, trialsHead: 'Free trial:' },
-  pt: { and: ' e ', trial: (d) => `Teste grátis de ${d} dias`, buy: (p) => `Comprar, ${p}`, app: 'Abrir o app', page: 'Página do produto', back: (v) => `Volta na versão ${v}`, soon: 'Ainda não lançado', free: 'Grátis para uso não comercial', open: 'Grátis e de código aberto', each: 'cada', trials: 'Testes grátis', once: 'uma compra só', covers: (list) => `Uma compra só vale para ${list}.`, buyOnce: (p) => `Comprar uma vez, ${p}`, trialOf: (n, d) => `${n}, ${d} dias`, trialsHead: 'Teste grátis:' },
+  en: { and: ' and ', trial: (d) => `Free ${d}-day trial`, buy: (p) => `Buy, ${p}`, app: 'Open the app', page: 'Product page', back: (v) => `Back with version ${v}`, soon: 'Not released yet', free: 'Free for noncommercial use', open: 'Free and open source', gratis: 'Free', download: (name) => `Download for ${name}`, pageOf: (name) => `${name} page`, each: 'each', trials: 'Free trials', once: 'one purchase', covers: (list) => `One purchase covers ${list}.`, buyOnce: (p) => `Buy once, ${p}`, trialOf: (n, d) => `${n}, ${d} days`, trialsHead: 'Free trial:' },
+  pt: { and: ' e ', trial: (d) => `Teste grátis de ${d} dias`, buy: (p) => `Comprar, ${p}`, app: 'Abrir o app', page: 'Página do produto', back: (v) => `Volta na versão ${v}`, soon: 'Ainda não lançado', free: 'Grátis para uso não comercial', open: 'Grátis e de código aberto', gratis: 'Grátis', download: (name) => `Baixar para o ${name}`, pageOf: (name) => `Página do ${name}`, each: 'cada', trials: 'Testes grátis', once: 'uma compra só', covers: (list) => `Uma compra só vale para ${list}.`, buyOnce: (p) => `Comprar uma vez, ${p}`, trialOf: (n, d) => `${n}, ${d} dias`, trialsHead: 'Teste grátis:' },
 };
 
 export function formatPrice(value, locale) {
@@ -242,6 +244,27 @@ export function getProducts(locale = 'en', group) {
   return PRODUCTS.filter((product) => !group || product.group === group).map((product) => localizeProduct(product, locale));
 }
 
+/**
+ * The case page of a tool with a free edition and a paid one (RC Surface) lists
+ * both, each with its own version, price, download and product page.
+ */
+export function caseView(product, locale = 'en') {
+  if (!product.paid) return null;
+  const c = COPY[locale];
+  const live = 'Ableton Live';
+  return {
+    editions: [
+      { name: live, system: product.system, version: product.version, available: true, price: c.gratis, download: { url: product.download, label: c.download(live) } },
+      ...product.editions.filter((edition) => edition.available),
+    ],
+    actions: [
+      { url: product.page, label: c.pageOf(live) },
+      { url: product.paid.page, label: c.pageOf('LUNA') },
+      { url: product.source, label: 'GitHub' },
+    ],
+  };
+}
+
 /** The one-line facts of a tool, for the archive card and the case page. */
 export function productFacts(id, locale = 'en') {
   const source = PRODUCTS.find((product) => product.id === id);
@@ -250,6 +273,10 @@ export function productFacts(id, locale = 'en') {
   const c = COPY[locale];
   if (source.group === 'unreleased') return { production: product.status };
   if (source.group === 'splats') return { production: [product.status, product.license].join(' · ') };
+  if (source.paid) {
+    const [luna] = product.editions.filter((edition) => edition.available);
+    return { production: `Ableton Live ${product.version}, ${c.gratis.toLowerCase()} · LUNA ${luna.version}, ${luna.price}` };
+  }
   if (source.group === 'free') return { production: [product.version, product.license].join(' · ') };
   if (product.purchase) return { production: [listNames(product.editions.map((edition) => edition.name), c), `${product.purchase.price}, ${c.once}`].join(' · ') };
   return { production: saleLine(source, product, c) };

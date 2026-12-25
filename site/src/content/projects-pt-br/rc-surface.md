@@ -1,18 +1,18 @@
 ---
 role: "Autor"
 country: "Palmas, Tocantins, Brasil"
-type: "Extensão para Ableton Live"
+type: "Extensão para o Ableton Live e Add On para o LUNA"
 production: "PolyForm Noncommercial 1.0.0"
 links:
-  - url: "https://ntworm.github.io/rc-surface/"
-    label: "Página do projeto"
-  - url: "https://github.com/ntworm/rc-surface/releases/latest"
-    label: "Versão mais recente"
   - url: "https://github.com/ntworm/rc-surface-for-luna"
     label: "GitHub (Add On do LUNA)"
 ---
 
 ## RC Surface
+
+O RC Surface transforma o navegador de um celular ou tablet em uma superfície de controle sem fio. São duas edições: uma extensão gratuita para o Ableton Live e um Add On pago para o LUNA, da Universal Audio, vendido a US$ 19,90, com teste de 30 dias. A edição para o LUNA está descrita no fim da página.
+
+## RC Surface para o Ableton Live
 
 Uma extensão para o <a class="entity-link" href="https://www.ableton.com" target="_blank" rel="noopener noreferrer">Ableton Live</a> 12, com código-fonte disponível sob a licença PolyForm Noncommercial 1.0.0. Ela roda dentro do Live, no SDK oficial de Extensions, e serve uma superfície de controle para o navegador de um celular ou tablet na rede local. O celular lê um QR code e abre a superfície; não há aplicativo para instalar. Cada controle pode mover um parâmetro do Live (**Bind**), tocar notas MIDI quantizadas (**Trigger Note**), disparar clips da Session (**Launch Clip**) ou levar o cursor a um locator (**Jump to Cue**), e todo o mapeamento é feito pelo celular, com o Live no palco.
 
@@ -48,4 +48,4 @@ A aba Network escolhe o endereço que o celular alcança, reconhece o hotspot de
 
 ## RC Surface para LUNA
 
-O RC Surface para LUNA é a versão para a DAW da Universal Audio, vendida à parte. Ele roda dentro do LUNA como Add On e controla a sessão pelo celular, sem aplicativo à parte, e o celular se conecta por WebRTC na mesma rede. Precisa do LUNA 3.1.3 ou mais novo e tem teste grátis de 30 dias.
+O RC Surface para LUNA é a edição paga, para a DAW da Universal Audio: US$ 19,90. Ele roda dentro do LUNA como Add On e controla a sessão pelo celular, sem aplicativo à parte, e o celular se conecta por WebRTC na mesma rede. Precisa do LUNA 3.1.3 ou mais novo e tem teste grátis de 30 dias. <a href="https://ntworm.github.io/rc-surface/luna/pt-br.html" target="_blank" rel="noopener noreferrer">Página do RC Surface para LUNA</a>.

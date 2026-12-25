@@ -3,21 +3,19 @@ title: "RC Surface"
 year: 2026
 role: "Author"
 country: "Palmas, Tocantins, Brazil"
-type: "Ableton Live Extension"
+type: "Extension for Ableton Live and Add On for LUNA"
 production: "PolyForm Noncommercial 1.0.0"
 links:
-  - url: "https://github.com/ntworm/rc-surface"
-    label: "GitHub"
-  - url: "https://ntworm.github.io/rc-surface/"
-    label: "Landing"
-  - url: "https://github.com/ntworm/rc-surface/releases/latest"
-    label: "Latest release"
   - url: "https://github.com/ntworm/rc-surface-for-luna"
     label: "GitHub (LUNA Add On)"
 tags: ["code", "ableton", "tool"]
 ---
 
 ## RC Surface
+
+RC Surface turns the browser of a phone or tablet into a wireless control surface. It comes in two editions: a free extension for Ableton Live, and a paid Add On for Universal Audio's LUNA, sold for US$19.90 with a 30-day trial. The LUNA edition is described at the end of the page.
+
+## RC Surface for Ableton Live
 
 A source-available extension for <a class="entity-link" href="https://www.ableton.com" target="_blank" rel="noopener noreferrer">Ableton Live</a> 12, under the PolyForm Noncommercial 1.0.0 license. It runs inside Live on the official Extensions SDK and serves a control surface to the browser of a phone or tablet on the local network. The phone scans a QR code and opens the surface; there is no app to install. Every control on it can move a Live parameter (**Bind**), play quantized MIDI notes (**Trigger Note**), fire Session clips (**Launch Clip**) or jump the playhead to a locator (**Jump to Cue**), and all the mapping is done from the phone, with Live on stage.
 
@@ -53,4 +51,4 @@ The Network tab picks the address the phone can reach, recognises a phone hotspo
 
 ## RC Surface for LUNA
 
-RC Surface for LUNA is the version for Universal Audio's DAW, sold separately. It runs inside LUNA as an Add On and controls the session from the phone with no separate app, and the phone connects over WebRTC on the same network. It needs LUNA 3.1.3 or newer and has a free 30-day trial.
+RC Surface for LUNA is the paid edition, for Universal Audio's DAW: US$19.90. It runs inside LUNA as an Add On and controls the session from the phone with no separate app, and the phone connects over WebRTC on the same network. It needs LUNA 3.1.3 or newer and has a free 30-day trial. <a href="https://ntworm.github.io/rc-surface/luna/" target="_blank" rel="noopener noreferrer">RC Surface for LUNA page</a>.
