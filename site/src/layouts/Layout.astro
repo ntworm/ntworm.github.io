@@ -57,6 +57,7 @@ const alternates = alternatePaths(new URL(cleanCanonicalUrl).pathname);
     ))}
     <link rel="alternate" hreflang="x-default" href={buildCanonical(siteOrigin, alternates.en)}>
     <meta name="theme-color" content="#0B0B0C">
+    <meta name='impact-site-verification' value='917cff73-bc64-4617-a25c-7358a1f9eb4c'>
     <link rel="manifest" href="/site.webmanifest">
     {jsonLd && <script type="application/ld+json" set:html={jsonLd}></script>}
 
