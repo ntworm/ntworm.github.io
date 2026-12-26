@@ -1,0 +1,111 @@
+---
+import { localeFromPath } from '../../i18n/locales.mjs';
+import Layout from '../../layouts/Layout.astro';
+
+const groups = [
+  ['Film and television', [
+    ['2026', 'Um Certo João Silvino (feature docudrama)', 'post-production of the festival version: dialogue editing, sound editing and mix.'],
+    ['2026', 'Águas Passadas (feature documentary)', 'dialogue editing, sound editing and mix.'],
+    ['2026', 'Trisal, episode 2 (TV series)', 'sound direction: location sound, editing and mix.'],
+    ['2026', 'A Quermesse (feature)', 'sound assistant: boom, lavaliers and recorder.'],
+    ['2025', 'Ticha Penicheiro: Against All Odds (feature documentary)', 'sound editor. Premiered at Tribeca Festival Lisboa.'],
+    ['2025', 'This Feminine Side (animated documentary)', 'sound director, sound design and editing. ITFS 2026 Student Competition.'],
+    ['2024–25', 'O Clube, seasons 6 and 7 (TV series, AMMP Lisbon)', 'sound editing and 7.1 ambience recording.'],
+    ['2024', 'O Compositor (horror short)', 'sound director and co-composer: location sound, editing, sound design, mix. Best Portuguese Horror Short, MOTELX 2025; soundtrack nominee, Prémio Curtas 2026.'],
+  ]],
+  ['Music', [
+    ['2025', 'Rinoceronte, Luzo Cairo EP, six tracks', 'producer, recording, mix and master (with Iury Grooveman), live video direction.'],
+    ['2024', 'Conservatório Nacional orchestra', 'recording, Dolby Atmos and binaural post-production, video (with Abel Paiva).'],
+    ['2019–21', 'Produtora Árvore Seca, Palmas', 'sound engineer and producer: recording, mixing, mastering and live sound.'],
+  ]],
+];
+const groupsPt = [
+  ['Cinema e televisão', [
+    ['2026', 'Um Certo João Silvino (longa, docudrama)', 'pós-produção da versão do festival: edição de diálogo, edição de som e mixagem.'],
+    ['2026', 'Águas Passadas (longa documentário)', 'edição de diálogo, edição de som e mixagem.'],
+    ['2026', 'Trisal, episódio 2 (série de TV)', 'direção de som: som direto, edição e mixagem.'],
+    ['2026', 'A Quermesse (longa)', 'assistente de som: boom, lapelas e gravador.'],
+    ['2025', 'Ticha Penicheiro: Against All Odds (longa documentário)', 'editor de som. Estreia no Tribeca Festival Lisboa.'],
+    ['2025', 'This Feminine Side (documentário animado)', 'direção de som, desenho de som e edição. Competição estudantil do ITFS 2026.'],
+    ['2024–25', 'O Clube, temporadas 6 e 7 (série de TV, AMMP Lisboa)', 'edição de som e gravação de ambiências em 7.1.'],
+    ['2024', 'O Compositor (curta de terror)', 'direção de som e co-composição: som direto, edição, desenho de som, mixagem. Melhor curta de terror português, MOTELX 2025; indicado a trilha sonora, Prémio Curtas 2026.'],
+  ]],
+  ['Música', [
+    ['2025', 'Rinoceronte, EP de Luzo Cairo, seis faixas', 'produção, gravação, mixagem e master (com Iury Grooveman), direção de vídeo ao vivo.'],
+    ['2024', 'Orquestra do Conservatório Nacional', 'gravação, pós-produção em Dolby Atmos e binaural, vídeo (com Abel Paiva).'],
+    ['2019–21', 'Produtora Árvore Seca, Palmas', 'engenheiro de som e produtor: gravação, mixagem, masterização e som ao vivo.'],
+  ]],
+];
+const pt = localeFromPath(Astro.url) === 'pt';
+const text = pt ? {
+  description: 'Editor de som, sound designer e mixador para cinema, TV e música.',
+  intro: 'Editor de som, sound designer e mixador para cinema, TV e música. Palmas, Brasil, remoto',
+  skills: 'Competências', software: 'Software de áudio', education: 'Formação',
+  skillsText: 'Pós: edição de diálogo, edição de efeitos, desenho de som, Foley, som direto. Mixagem: estéreo, binaural, 5.1, 7.1, Dolby Atmos. Ferramentas: Pro Tools, Reaper, Ableton Live, LUNA, DaVinci Resolve (básico), Max/MSP. Biblioteca: bibliotecas de efeitos sonoros licenciadas.',
+  softwareText: 'Desenvolvedor do PhaseSlip (alinhamento de fase entre boom e lapela), RC Setlist (setlists de show ao vivo) e Afton Converter (AAF no Ableton Live, em teste). Desenvolvedor no primeiro grupo do piloto do LUNA SDK da Universal Audio, 2026.',
+  educationText: '2024–25 Mestrado em Produção e Tecnologias do Som, dois semestres concluídos, Universidade Lusófona, Lisboa. 2019–24 Licenciatura em Ciência e Tecnologia do Som, Universidade Lusófona. 2022–23 Erasmus (blended), LUCA School of Arts, Bélgica.',
+  languages: 'Idiomas: português (nativo), inglês (C1, Duolingo 130, 2025).',
+} : {
+  description: 'Sound editor, sound designer and mixer for film, TV and music.',
+  intro: 'Sound editor, sound designer and mixer for film, TV and music. Palmas, Brazil, remote',
+  skills: 'Skills', software: 'Audio software', education: 'Education',
+  skillsText: 'Post: dialogue editing, sound effects editing, sound design, Foley, location sound. Mix: stereo, binaural, 5.1, 7.1, Dolby Atmos. Tools: Pro Tools, Reaper, Ableton Live, LUNA, DaVinci Resolve (basic), Max/MSP. Library: licensed sound effects libraries.',
+  softwareText: "Developer of PhaseSlip (boom and lavalier phase alignment), RC Setlist (live show setlists) and Afton Converter (AAF in Ableton Live, in testing). Developer in the first group of Universal Audio's LUNA SDK pilot, 2026.",
+  educationText: '2024–25 Master in Sound Production and Technologies, two semesters completed, Universidade Lusófona, Lisbon. 2019–24 Bachelor in Sound Science and Technology, Universidade Lusófona. 2022–23 Erasmus (blended), LUCA School of Arts, Belgium.',
+  languages: 'Languages: Portuguese (native), English (C1, Duolingo 130, 2025).',
+};
+---
+<Layout title="CV — Gabriel Worm" description={text.description}>
+  <article class="wrap cv">
+    <h1>Gabriel Worm</h1>
+    <p>{text.intro}</p>
+    <p class="cv__links mono">
+      <a href="mailto:gabrielwormm@gmail.com">gabrielwormm@gmail.com</a>
+      <a href="https://ntworm.github.io/">ntworm.github.io</a>
+      <a href="https://www.imdb.com/name/nm16356368/" rel="noopener">IMDb</a>
+      <a class="cv__pdf" href="/cv/gabriel-worm-cv.pdf">PDF</a>
+    </p>
+    {(pt ? groupsPt : groups).map(([title, rows]) => (
+      <section>
+        <h2>{title}</h2>
+        <ul>{rows.map(([year, work, role]) => <li><span class="mono">{year}</span><p><strong>{work}</strong>: {role}</p></li>)}</ul>
+      </section>
+    ))}
+    <section>
+      <h2>{text.skills}</h2>
+      <p>{text.skillsText}</p>
+    </section>
+    <section>
+      <h2>{text.software}</h2>
+      <p>{text.softwareText}</p>
+    </section>
+    <section>
+      <h2>{text.education}</h2>
+      <p>{text.educationText}</p>
+      <p>{text.languages}</p>
+    </section>
+  </article>
+</Layout>
+
+<style>
+  .cv { max-width: 820px; padding-top: var(--s-10); }
+  .cv h1 { margin-bottom: var(--s-3); }
+  .cv section { margin-top: var(--s-7); }
+  .cv h2 { margin-bottom: var(--s-4); }
+  .cv ul { list-style: none; display: grid; gap: var(--s-4); }
+  .cv li { display: grid; grid-template-columns: 5.5rem 1fr; gap: var(--s-4); }
+  .cv__links { display: flex; flex-wrap: wrap; gap: var(--s-5); }
+  @media (max-width: 640px) { .cv li { grid-template-columns: 1fr; gap: 0; } }
+  @media print {
+    :global(body) { background: #fff !important; color: #111 !important; font-size: 10pt; }
+    :global(.foot), :global(header), :global(nav), :global(canvas), .cv__pdf { display: none !important; }
+    .cv, .cv :global(*) { color: #111 !important; }
+    .cv { padding: 0 !important; margin: 0 !important; max-width: none; }
+    :global(main) { padding: 0 !important; margin: 0 !important; }
+    .cv section { margin-top: 14px; }
+    .cv h1 { font-size: 24pt; margin: 0; }
+    .cv h2 { font-size: 13pt; margin-bottom: 6px; }
+    .cv ul { gap: 4px; }
+    .cv li { break-inside: avoid; }
+  }
+</style>
