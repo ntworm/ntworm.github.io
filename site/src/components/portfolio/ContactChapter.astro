@@ -18,7 +18,7 @@ const copy = {
 }[locale];
 const links = [
   { label: copy.email, value: 'gabrielwormm@gmail.com', href: 'mailto:gabrielwormm@gmail.com' },
-  { label: 'CV', value: 'Curriculum', href: localizePath('/cv/', locale) },
+  { label: 'CV', value: locale === 'pt' ? 'Currículo' : 'Résumé', href: localizePath('/cv/', locale) },
   { label: 'LinkedIn', value: 'gabrielworm', href: 'https://www.linkedin.com/in/gabrielworm' },
   { label: 'IMDB', value: 'nm16356368', href: 'https://www.imdb.com/name/nm16356368/' },
   { label: 'GitHub', value: '@ntworm', href: 'https://github.com/ntworm' },
