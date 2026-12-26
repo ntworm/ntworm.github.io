@@ -1,5 +1,6 @@
 ---
 import WorkEntry from './WorkEntry.astro';
+import ReelChapter from './ReelChapter.astro';
 import dimensionsData from '../../data/asset-dimensions.json';
 import { localeFromPath, localizePath } from '../../i18n/locales.mjs';
 
@@ -74,6 +75,7 @@ function coverDimensions(project: (typeof spotlightProjects)[number]) {
 ---
 
 <section id={isOverview ? 'projects' : 'work'} class="portfolio-work wrap" data-portfolio-chapter={isOverview ? 'projects' : 'work'}>
+  {!isOverview && <ReelChapter />}
   {isOverview && (<header class="portfolio-work__header">
     <div class="portfolio-work__hero">
       <div class="portfolio-work__hero-copy">

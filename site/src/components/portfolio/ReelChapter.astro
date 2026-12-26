@@ -1,0 +1,16 @@
+---
+import { localeFromPath } from '../../i18n/locales.mjs';
+
+const title = { en: 'Composition reel', pt: 'Reel de composição' }[localeFromPath(Astro.url)];
+---
+
+<div id="reel" class="portfolio-reel">
+  <h2>{title}</h2>
+  <video src="/reel/composition-reel.mp4" poster="/reel/composition-reel.jpg" controls playsinline preload="metadata" aria-label={title} width="1280" height="720"></video>
+</div>
+
+<style>
+  .portfolio-reel { padding-block: clamp(2.5rem, 7vw, 5rem); }
+  .portfolio-reel h2 { margin: 0 0 1.25rem; }
+  .portfolio-reel video { display: block; width: 100%; max-width: 60rem; height: auto; background: #0b0b0c; }
+</style>
