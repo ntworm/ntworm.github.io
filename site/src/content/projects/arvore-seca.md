@@ -29,7 +29,7 @@ In those years I also became one of the engineers behind a lot of the Palmas sce
 - **Som do Formigueiro 2019**: sound engineer
 - **Festival Bem Ali 2021**: sound engineer + producer of the <a class="entity-link" href="/work/bem-ali-sessions">Bem Ali Sessions</a> cycle (5 music videos from local bands)
 - **Luzo Cairo canta Trabalhos Carnívoros (palmascurteemcasa 2021)**: sound engineer
-- **Vivos em Sucupira Ghotam City (Magoo, 2021)**: DVD sound engineer
+- **Vivos em Sucupira Gotham City (Magoo, 2021)**: DVD sound engineer
 
 Pre-Árvore Seca work in the Palmas scene has its own page: see <a class="entity-link" href="/work/em-agosto-chove">Em Agosto Chove</a> (2015–2021) for what came before and ran alongside this era.
 

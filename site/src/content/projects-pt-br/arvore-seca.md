@@ -25,7 +25,7 @@ Nesses anos também me tornei um dos técnicos por trás de boa parte da cena de
 - **Som do Formigueiro 2019**: técnico de som
 - **Festival Bem Ali 2021**: técnico de som + produtor do ciclo <a class="entity-link" href="/pt-br/work/bem-ali-sessions">Bem Ali Sessions</a> (5 videoclipes de bandas locais)
 - **Luzo Cairo canta Trabalhos Carnívoros (palmascurteemcasa 2021)**: técnico de som
-- **Vivos em Sucupira Ghotam City (Magoo, 2021)**: técnico de som do DVD
+- **Vivos em Sucupira Gotham City (Magoo, 2021)**: técnico de som do DVD
 
 O que fiz na cena de Palmas antes da Árvore Seca tem página própria: veja <a class="entity-link" href="/pt-br/work/em-agosto-chove">Em Agosto Chove</a> (2015–2021) para o que veio antes e correu em paralelo a esta fase.
 

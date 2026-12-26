@@ -1,7 +1,7 @@
 ---
 title: "A Quermesse"
 year: 2026
-role: "Sound Technician"
+role: "Sound Assistant"
 country: "Palmas, Tocantins, Brazil"
 type: "Feature film"
 production: "MZN Filmes + Borboletas Filmes"
@@ -18,9 +18,9 @@ The story follows Miguel, played by Christian Malheiros, a young altar boy in a 
 
 Shooting took place between April and May 2026 across Palmas and the Tocantins interior, including Natividade and Livramento, with a largely local crew (114 contracted professionals, 95% from Tocantins, 85% of the cast drawn from regional artists).
 
-## On set as Sound Technician
+## On set as Sound Assistant
 
-I was a sound technician on the production sound team led by Diogo Goltara, working as boom operator and sound assistant. On set I operated the recorder, fitted and adjusted the lavaliers on the cast, rigged the booms, and kept the sound setup ready between setups, alongside Yuri Vilar, also on boom, and Diogo, through long location days in the Tocantins heat. The production sound rig centered on a Sound Devices MixPre-6 recorder, Schoeps microphones in Mid-Side (MS) stereo configuration for locational ambiances, shotgun on boom, and wireless lavaliers.
+I was a sound assistant on the production sound team led by Diogo Goltara, also working as boom operator. On set I operated the recorder, fitted and adjusted the lavaliers on the cast, rigged the booms, and kept the sound setup ready between setups, alongside Yuri Vilar, also on boom, and Diogo, through long location days in the Tocantins heat. The production sound rig centered on a Sound Devices MixPre-6 recorder, Schoeps microphones in Mid-Side (MS) stereo configuration for locational ambiances, shotgun on boom, and wireless lavaliers.
 
 Most days were outdoors or in active community spaces (churches, povoados, streets). Wind and ambient crowd were the persistent constraints; the interiors needed fast turnaround between setups because the production schedule was tight and locations had to be returned the same day.
 
@@ -32,8 +32,8 @@ The production, the cast and the crew were from Tocantins, and the film was shot
 - **Production**: MZN Filmes (Marcio Mazaron) · Borboletas Filmes · Jubalina Produções · Sucupira Filmes
 - **Sound department**:
   - **Production Sound Mixer / Técnico de som direto**: Diogo Goltara
-  - **Boom Operator / Operador de boom**: Yuri Vilar (Yuri Grooveman)
-  - **Sound Technician / Técnico de som** (boom operator and sound assistant): Gabriel Worm
+  - **Boom Operator / Operador de boom**: Yuri Vilar (Iury Grooveman)
+  - **Sound Assistant / Assistente de som** (also boom operator): Gabriel Worm
   - **Production sound package**: Sound Devices MixPre-6 recorder, Schoeps MS stereo setup, boom shotgun, and talent wireless lavaliers
 - **Lead**: Christian Malheiros
 - **Special appearance**: Augusto Madeira
