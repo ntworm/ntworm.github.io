@@ -3,8 +3,6 @@ role: "Assistente de som + editor de som"
 country: "México / Portugal"
 type: "Curta de animação"
 links:
-  - url: "https://youtu.be/bnQwnzXOQUs"
-    label: "Assistir"
   - url: "https://elfestival.mx/en/2024/bitacora/48206fd6-a7d1-4e90-a924-a160dc77c00a/All_the_Winners_2024"
     label: "Prêmio no Pixelatl 2024"
 ---

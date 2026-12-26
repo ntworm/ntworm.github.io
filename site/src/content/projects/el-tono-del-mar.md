@@ -8,8 +8,6 @@ production: "RE:Anima / Lusófona Films"
 links:
   - url: "https://www.imdb.com/title/tt36543453/"
     label: "IMDB"
-  - url: "https://youtu.be/bnQwnzXOQUs"
-    label: "Watch"
   - url: "https://lsf.ulusofona.pt/filmes/409-el-tono-del-mar"
     label: "Lusófona Films"
   - url: "https://elfestival.mx/en/2024/bitacora/48206fd6-a7d1-4e90-a924-a160dc77c00a/All_the_Winners_2024"
