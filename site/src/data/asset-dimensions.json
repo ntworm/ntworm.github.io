@@ -349,6 +349,20 @@
       "h": 1600,
       "type": "image",
       "ar": "1200/1600"
+    },
+    {
+      "file": "splatdeck.jpg",
+      "w": 1920,
+      "h": 1080,
+      "type": "image",
+      "ar": "1920/1080"
+    },
+    {
+      "file": "splatdeck.mp4",
+      "w": 1920,
+      "h": 1080,
+      "type": "video",
+      "ar": "1920/1080"
     }
   ],
   "invasao-do-pequi": [

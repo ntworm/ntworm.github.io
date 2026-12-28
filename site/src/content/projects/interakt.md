@@ -17,6 +17,8 @@ SplatDeck opens Gaussian splatting captures in the browser, moves a camera throu
 
 It is drawn with <a class="entity-link" href="https://sparkjs.dev" target="_blank" rel="noopener noreferrer">Spark</a> on top of three.js, and the effects change the points of the capture themselves: their colour, brightness and position. The images on this page are the app running on *Carro*, a capture I made of an abandoned car.
 
+<figure><video src="/work/interakt/splatdeck.mp4" poster="/work/interakt/splatdeck.jpg" controls playsinline preload="none" width="1920" height="1080" aria-label="SplatDeck showreel: a car and two people captured in 3D, with light, fog and glitch" style="display:block;width:100%;height:auto"></video></figure>
+
 ## Zones
 
 A capture is a cloud of millions of points with no objects in it. The app divides it into three zones around one point: centre, around and back. A touch on the image moves that point and two faders size the zones, so the same effects fit any capture. Each effect says in which zones it acts, and a time sets how long it takes to dissolve in or out.
