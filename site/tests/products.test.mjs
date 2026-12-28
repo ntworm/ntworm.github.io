@@ -64,12 +64,12 @@ test('SplatDeck sits beside the Gaussian captures, with the app, its page and it
   for (const [locale, prefix] of [['en', ''], ['pt', 'pt-br/']]) {
     const [app] = getProducts(locale, 'splats');
     const html = page(prefix);
-    const start = html.indexOf('data-product="interakt"');
+    const start = html.indexOf('data-product="splatdeck"');
     assert.ok(start > html.indexOf('class="splats-card"') && start < html.indexOf('class="gh-card"'), `${locale}: place`);
     const card = html.slice(start, html.indexOf('</article>', start));
     for (const url of [app.app, app.page, app.repo]) {
       assert.ok(card.includes(`href="${url}"`), `${locale}: ${url}`);
-      assert.ok(page(`${prefix}work/interakt`).includes(`href="${url}"`), `${locale} case: ${url}`);
+      assert.ok(page(`${prefix}work/splatdeck`).includes(`href="${url}"`), `${locale} case: ${url}`);
     }
     for (const text of [app.desc, app.status, app.license]) assert.ok(card.includes(text), `${locale}: ${text}`);
   }

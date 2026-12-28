@@ -89,7 +89,9 @@ function builtCaseDocuments() {
     .map((entry) => {
       const label = `work/${entry.name}/index.html`;
       return { label, html: readFileSync(join(distDir, label), 'utf8') };
-    });
+    })
+    // not the redirect stub of an old address
+    .filter(({ html }) => !html.startsWith('<!doctype html><title>Redirecting'));
 }
 
 test('homepage renders six finite chapters once and in order', () => {
@@ -447,7 +449,7 @@ test('opening leads to the general panel and musical tools keep project-to-sourc
     assert.equal(attr(entry[0][0], 'href'), `${routePrefix}/#projects`);
 
     const ids = [...code.matchAll(/data-product="([^"]+)"/g)].map((match) => match[1]);
-    assert.deepEqual(ids, ['rc-setlist-app', 'phaseslip', 'rc-surface-paid', 'rc-surface', 'rc-setlist', 'ableton-mcp-server', 'aafton', 'interakt']);
+    assert.deepEqual(ids, ['rc-setlist-app', 'phaseslip', 'rc-surface-paid', 'rc-surface', 'rc-setlist', 'ableton-mcp-server', 'aafton', 'splatdeck']);
     for (const id of ids) assert.match(code, new RegExp(`href="${routePrefix}/work/${id.replace("-paid", "")}"`), id);
     assert.ok(code.indexOf('id="generative"') < code.indexOf('id="products"'));
     assert.ok(code.indexOf('id="products"') < code.indexOf('class="gh-card"'));

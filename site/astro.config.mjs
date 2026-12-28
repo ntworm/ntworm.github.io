@@ -9,4 +9,9 @@ import { defineConfig } from 'astro/config';
 // Update to `https://gabrielworm.com` when the custom domain is wired up.
 export default defineConfig({
   site: 'https://ntworm.github.io',
+  // The page had another slug until 28/12/2026; links already shared keep working.
+  redirects: {
+    '/work/interakt': '/work/splatdeck',
+    '/pt-br/work/interakt': '/pt-br/work/splatdeck',
+  },
 });

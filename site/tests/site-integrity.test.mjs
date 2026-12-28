@@ -22,7 +22,8 @@ function walk(dir, extension) {
 }
 
 function htmlFiles() {
-  return walk(distDir, '.html').map((path) => ({
+  // The redirect stubs of old addresses are not pages of the site.
+  return walk(distDir, '.html').filter((path) => !readFileSync(path, 'utf8').startsWith('<!doctype html><title>Redirecting')).map((path) => ({
     path,
     label: relative(distDir, path).replaceAll('\\', '/'),
     html: readFileSync(path, 'utf8'),

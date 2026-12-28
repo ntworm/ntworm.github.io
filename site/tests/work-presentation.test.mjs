@@ -146,7 +146,7 @@ const disciplineGroups = {
     'kakofoni-orquestra',
     'lucy',
   ],
-  tools: ['rc-surface', 'rc-setlist', 'rc-setlist-app', 'ableton-mcp-server', 'phaseslip', 'aafton', 'interakt'],
+  tools: ['rc-surface', 'rc-setlist', 'rc-setlist-app', 'ableton-mcp-server', 'phaseslip', 'aafton', 'splatdeck'],
   'sound art': ['soundwalking-lisboa', 'noise-machine', 'lusofona-av-performance'],
   performance: ['sopru'],
 };
@@ -260,7 +260,7 @@ test('every project card has the complete editorial metadata pattern', () => {
 test('opening panel mixes music, cinema and tools in both languages', () => {
   const expectedIds = [
     'ep-rinoceronte', 'o-compositor', 'rc-setlist-app', 'um-certo-joao-silvino',
-    'interakt', 'em-agosto-chove', 'the-invitation', 'rc-surface',
+    'splatdeck', 'em-agosto-chove', 'the-invitation', 'rc-surface',
   ];
   assert.deepEqual(OVERVIEW_WORK_IDS, expectedIds);
   assert.ok(Object.isFrozen(OVERVIEW_WORK_IDS));
@@ -362,7 +362,7 @@ test('sorts the archive by latest year descending and title ascending, undated w
     'rc-setlist',
     'rc-surface',
     'sopru',
-    'interakt',
+    'splatdeck',
     'trisal',
     'um-certo-joao-silvino',
     'ep-rinoceronte',

@@ -13,37 +13,37 @@ O SplatDeck abre capturas em Gaussian splatting no navegador, move uma câmera p
 
 O desenho é feito com o <a class="entity-link" href="https://sparkjs.dev" target="_blank" rel="noopener noreferrer">Spark</a> sobre o three.js, e os efeitos mudam os próprios pontos da captura: a cor, o brilho e a posição. As imagens desta página são o app rodando em *Carro*, uma captura que fiz de um carro abandonado.
 
-<figure><video poster="/work/interakt/splatdeck.jpg" controls playsinline preload="none" width="1920" height="1080" aria-label="Showreel do SplatDeck: um carro e duas pessoas capturados em 3D, com luz, névoa e glitch" style="display:block;width:100%;height:auto"><source src="https://ntworm.github.io/splatdeck/assets/showreel-4k.mp4" type='video/mp4; codecs="av01.0.13M.10"' media="(min-width: 900px)"><source src="/work/interakt/splatdeck.mp4" type="video/mp4"></video></figure>
+<figure><video poster="/work/splatdeck/splatdeck.jpg" controls playsinline preload="none" width="1920" height="1080" aria-label="Showreel do SplatDeck: um carro e duas pessoas capturados em 3D, com luz, névoa e glitch" style="display:block;width:100%;height:auto"><source src="https://ntworm.github.io/splatdeck/assets/showreel-4k.mp4" type='video/mp4; codecs="av01.0.13M.10"' media="(min-width: 900px)"><source src="/work/splatdeck/splatdeck.mp4" type="video/mp4"></video></figure>
 
 ## Zonas
 
 Uma captura é uma nuvem de milhões de pontos sem objeto nenhum dentro. O app divide essa nuvem em três zonas em volta de um ponto: centro, entorno e fundo. Um toque na imagem muda o ponto e dois faders dão o tamanho das zonas, então os mesmos efeitos servem para qualquer captura. Cada efeito diz em quais zonas age, e um tempo define quanto ele leva para aparecer ou sumir.
 
-<figure><img src="/work/interakt/inline/zones-pt.jpg" alt="A aba Efeitos do SplatDeck com as guias das zonas em volta de um carro abandonado e os faders que dão o tamanho delas" width="1600" height="900" loading="lazy" /></figure>
+<figure><img src="/work/splatdeck/inline/zones-pt.jpg" alt="A aba Efeitos do SplatDeck com as guias das zonas em volta de um carro abandonado e os faders que dão o tamanho delas" width="1600" height="900" loading="lazy" /></figure>
 
 ## Luz
 
 A luz tem três formas, ponto, feixe e anel, e fica numa das zonas. Dá para somar quatro focos, cada um posto na imagem e se movendo na batida da música. A luz da própria captura tem um fader, então o lugar pode escurecer antes de as lâmpadas entrarem.
 
-<figure><img src="/work/interakt/inline/light-pt.jpg" alt="A aba Luz: um feixe laranja ilumina o carro e as folhas em volta, com o resto da mata no escuro" width="1600" height="900" loading="lazy" /></figure>
+<figure><img src="/work/splatdeck/inline/light-pt.jpg" alt="A aba Luz: um feixe laranja ilumina o carro e as folhas em volta, com o resto da mata no escuro" width="1600" height="900" loading="lazy" /></figure>
 
 ## Névoa
 
 A névoa é uma nuvem de pontos dentro da captura, então passa por trás e pela frente do que está lá. Ela fica num ponto fixo, cobre uma zona inteira ou anda dentro dela.
 
-<figure><img src="/work/interakt/inline/fog-pt.jpg" alt="Uma nuvem de névoa azul atrás do carro, na mata escura da captura" width="1600" height="900" loading="lazy" /></figure>
+<figure><img src="/work/splatdeck/inline/fog-pt.jpg" alt="Uma nuvem de névoa azul atrás do carro, na mata escura da captura" width="1600" height="900" loading="lazy" /></figure>
 
 ## Linhas e expansão
 
 As linhas de transformação cruzam a captura e a desfazem em poeira por onde passam, com direção, velocidade, ondulação, grão e caos em faders. A expansão do mundo se espalha do centro pela captura.
 
-<figure><img src="/work/interakt/inline/lines-pt.jpg" alt="Linhas de transformação cruzando o chão na frente do carro, que vira poeira por onde elas passam" width="1600" height="900" loading="lazy" /></figure>
+<figure><img src="/work/splatdeck/inline/lines-pt.jpg" alt="Linhas de transformação cruzando o chão na frente do carro, que vira poeira por onde elas passam" width="1600" height="900" loading="lazy" /></figure>
 
 ## Glitch
 
 O glitch tem três tipos: um desloca pedaços da captura, outro faz os pedaços aparecerem em outro lugar, e o terceiro desliza os blocos dentro deles. Dá para marcar um objeto na imagem, e então o glitch quebra o objeto inteiro.
 
-<figure><img src="/work/interakt/inline/glitch-pt.jpg" alt="O glitch puxando faixas da mata e do chão pela imagem" width="1600" height="900" loading="lazy" /></figure>
+<figure><img src="/work/splatdeck/inline/glitch-pt.jpg" alt="O glitch puxando faixas da mata e do chão pela imagem" width="1600" height="900" loading="lazy" /></figure>
 
 ## Câmera, cenas e MIDI
 

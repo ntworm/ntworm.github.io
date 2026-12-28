@@ -133,11 +133,11 @@ const copy = {
   },
 }[locale];
 
-const [interakt] = getProducts(locale, 'splats');
-const interaktLinks = [
-  { url: interakt.app, label: interakt.appLabel },
-  { url: interakt.page, label: copy.appPage },
-  { url: interakt.repo, label: copy.appRepo },
+const [splatdeck] = getProducts(locale, 'splats');
+const splatdeckLinks = [
+  { url: splatdeck.app, label: splatdeck.appLabel },
+  { url: splatdeck.page, label: copy.appPage },
+  { url: splatdeck.repo, label: copy.appRepo },
 ];
 
 // fxhash profile shows "Created (30)" as the count for nt_worm.
@@ -281,8 +281,8 @@ const SPLATS = [
     </section>
 
     <div class="code__splat-app">
-      <ProductCard product={interakt} detailsLabel={copy.appDetails} links={interaktLinks}>
-        <p class="code__splat-app-facts mono">{interakt.system}<br />{interakt.status}<br />{interakt.license}</p>
+      <ProductCard product={splatdeck} detailsLabel={copy.appDetails} links={splatdeckLinks}>
+        <p class="code__splat-app-facts mono">{splatdeck.system}<br />{splatdeck.status}<br />{splatdeck.license}</p>
       </ProductCard>
     </div>
 

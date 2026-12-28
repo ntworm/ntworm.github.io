@@ -136,7 +136,7 @@ export const PRODUCTS = Object.freeze([
   },
   {
     // Shown beside the Gaussian Splatting captures, not in the software list.
-    id: 'interakt',
+    id: 'splatdeck',
     group: 'splats',
     name: 'SplatDeck',
     kind: { en: 'Browser app for Gaussian splats', pt: 'App de navegador para Gaussian splats' },
@@ -144,7 +144,7 @@ export const PRODUCTS = Object.freeze([
       en: 'Opens Gaussian splatting captures in the browser, moves a camera through them and puts light, fog, lines, expansion and glitch on their points. You play it from the panel, from a tap on the image or from MIDI, and save a PNG photo or a WebM video. It comes with three captures and opens yours.',
       pt: 'Abre capturas em Gaussian splatting no navegador, move uma câmera por dentro delas e põe luz, névoa, linhas, expansão e glitch nos pontos delas. Você toca pelo painel, por um toque na imagem ou por MIDI, e salva foto em PNG ou vídeo em WebM. Vem com três capturas e abre a sua.',
     },
-    shot: { en: '/work/interakt/inline/card-en.jpg', pt: '/work/interakt/inline/card-pt.jpg' },
+    shot: { en: '/work/splatdeck/inline/card-en.jpg', pt: '/work/splatdeck/inline/card-pt.jpg' },
     shotSize: [1560, 1128],
     shotAlt: {
       en: 'SplatDeck: an abandoned car captured in 3D, lit by an orange beam, with the light controls on the right',
