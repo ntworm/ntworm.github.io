@@ -13,7 +13,7 @@ O SplatDeck abre capturas em Gaussian splatting no navegador, move uma câmera p
 
 O desenho é feito com o <a class="entity-link" href="https://sparkjs.dev" target="_blank" rel="noopener noreferrer">Spark</a> sobre o three.js, e os efeitos mudam os próprios pontos da captura: a cor, o brilho e a posição. As imagens desta página são o app rodando em *Carro*, uma captura que fiz de um carro abandonado.
 
-<figure><video src="/work/interakt/splatdeck.mp4" poster="/work/interakt/splatdeck.jpg" controls playsinline preload="none" width="1920" height="1080" aria-label="Showreel do SplatDeck: um carro e duas pessoas capturados em 3D, com luz, névoa e glitch" style="display:block;width:100%;height:auto"></video></figure>
+<figure><video poster="/work/interakt/splatdeck.jpg" controls playsinline preload="none" width="1920" height="1080" aria-label="Showreel do SplatDeck: um carro e duas pessoas capturados em 3D, com luz, névoa e glitch" style="display:block;width:100%;height:auto"><source src="https://ntworm.github.io/splatdeck/assets/showreel-4k.mp4" type='video/mp4; codecs="av01.0.13M.10"' media="(min-width: 900px)"><source src="/work/interakt/splatdeck.mp4" type="video/mp4"></video></figure>
 
 ## Zonas
 
